@@ -1,0 +1,105 @@
+/* Statistiques du serveur (Kelav) : mêmes bandeaux, tableaux et boutons que le Kolizéum. */
+#server-stats {
+  position:fixed;inset:0 calc(100vw - var(--map-left) - var(--retro-game-width)) max(0px,calc(100dvh - var(--retro-map-height))) var(--map-left);
+  margin:auto;box-sizing:border-box;width:min(64em,96vw,var(--retro-game-width));height:min(42em,97dvh,var(--retro-map-height));
+  padding:0;border:.3em solid white;border-radius:1.2em;overflow:hidden;color-scheme:only light;background:#d5cfaa;color:#514a3c;
+  font:clamp(10px,calc(var(--retro-game-width) * 9.5 / 742),25px)/1.25 Verdana,sans-serif;box-shadow:0 .25em .6em #20180d60;
+  text-align:left;white-space:normal;
+  &[open] {display:flex;flex-direction:column}
+  & > * {flex:none}
+  & [hidden] {display:none!important}
+  & :is(header,nav,footer,.stats-choices,.stats-buttons) {display:flex;align-items:center}
+  & header {justify-content:space-between;height:2.2em;padding:0 .45em;background:#514a3c;color:white;& strong {font-size:1.15em}}
+  & button {min-width:0;min-height:0;height:2em;padding:0 .8em;font:inherit;white-space:nowrap;cursor:pointer;color:white;
+    border:.12em solid #514a3c;border-radius:1.3em;background:linear-gradient(#f60 45%,#e05700);box-shadow:inset 0 .12em #ffffff66}
+  & button:enabled:hover {filter:brightness(1.1)}
+  & button:disabled {color:#dbd3b4;background:#8f856c;cursor:default}
+  & :is(button,select,.stats-bar,section):focus-visible {outline:.15em solid #7a2e00;outline-offset:-.1em}
+  & header button {width:1.5em;height:1.5em;padding:0;line-height:1}
+  & nav {gap:.12em}
+  & nav button {flex:1;height:2.1em;border:0;border-radius:0;box-shadow:none;background:linear-gradient(#514a3c 40%,#413a2e)}
+  & nav button[aria-pressed=true] {color:#514a3c;font-weight:bold;background:linear-gradient(#b4ac8d,#beb998 28%)}
+  & .stats-choices {flex-wrap:wrap;gap:.45em;padding:.6em .9em;background:#beb998}
+  & .stats-buttons {flex-wrap:wrap;gap:.35em}
+  & .stats-buttons button[aria-pressed=true] {background:#393227;color:#eee6d0}
+  & select {height:2em;min-width:13em;max-width:100%;padding:0 .4em;font:inherit;color:#514a3c;background:white;border:.1em solid #8f7d5a;border-radius:.32em}
+  & section {flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 .9em .6em;background:#beb998;scrollbar-color:#514a3c #b4ac8d}
+  & section > p {margin:4em 1em;text-align:center}
+  & footer {gap:.8em;min-height:2.9em;padding:.25em .9em;box-sizing:border-box;& p {flex:1;margin:0;font-size:.92em} & output {font-size:.92em;white-space:nowrap}}
+  & h3 {margin:0;padding:0 .8em;font:bold 1em/2 Verdana,sans-serif;color:white;background:#514a3c}
+
+  & table {width:100%;border-collapse:collapse;background:#c9bf9d}
+  & table+:is(table,h3) {margin-top:.7em}
+  & th {height:1.9em;padding:0 .55em;text-align:left;color:white;background:#514a3c}
+  & thead {position:sticky;top:0;z-index:2}
+  & td {height:2.05em;padding:.12em .55em}
+  & tbody tr:nth-child(odd) td {background:#b4ac8d}
+  & tbody tr:nth-child(even) td {background:#c9bf9d}
+  & .koli-face {display:inline-block;flex:none;vertical-align:middle;width:1.7em;height:1.7em;margin-right:.4em;
+    background:url('/converted/hud/profile-icons.png') no-repeat;background-size:700% 400%}
+  & .stats-player {height:auto;padding:0;border:0;border-radius:0;background:none;box-shadow:none;color:inherit;text-align:left;
+    max-width:calc(100% - 2.2em);white-space:normal;overflow-wrap:anywhere;vertical-align:middle;&:hover {text-decoration:underline}}
+  & [data-mine],& [data-mine] td {background:#ffb066!important}
+
+  & .stats-pair {display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:.8em}
+  & .stats-numbers th {white-space:nowrap}
+  & .stats-numbers td+td {text-align:right;font-weight:bold;color:#3a2a14}
+  & .stats-metrics {table-layout:fixed;
+    & :is(th,td):first-child {width:32%} & :is(th,td):nth-child(2) {width:23%}
+    & td:first-child {font-weight:bold} & td:nth-child(2) {font-weight:bold;color:#7a2e00}
+    & td {overflow-wrap:anywhere}
+    &[data-compare] :is(th,td) {width:auto} &[data-compare] td:nth-child(3) {font-weight:bold;color:#7a2e00}}
+  & .stats-players {
+    & :is(th,td):first-child {width:2em;text-align:center;font-weight:bold}
+    & td:nth-child(3) {white-space:nowrap;font-weight:bold;color:#3a2a14}
+    & tr:nth-child(-n+3) td:first-child {color:#7a2e00}}
+  & .stats-classes {
+    & td {white-space:nowrap} & .stats-player {max-width:none;white-space:nowrap}
+    & :is(th,td):is(:nth-child(2),:nth-child(3),:nth-child(5),:nth-child(6)) {text-align:right}
+    & td:last-child {color:#7a2e00} & td:last-child small {margin-left:.5em;font-weight:bold;color:#514a3c}}
+  & .stats-rate {display:flex;align-items:center;gap:.5em;min-width:9em;
+    & i {position:relative;flex:1;height:.95em;border:.1em solid #93866c;border-radius:.3em;
+      background:linear-gradient(90deg,#4e8a3a var(--rate),#a89e7f 0)}
+    & i[data-low=true] {background:linear-gradient(90deg,#b43a2e var(--rate),#a89e7f 0)}
+    & i::after {content:"";position:absolute;left:50%;top:-.15em;bottom:-.15em;border-left:.1em solid #514a3c}
+    & span {min-width:3.2em;margin-left:auto;text-align:right;font-weight:bold}}
+  & .stats-note {flex:0 0 100%;font-weight:bold;color:#7a2e00}
+  & .stats-clashes {
+    border-collapse:separate;border-spacing:.08em;table-layout:fixed;min-width:54em;
+    & th {padding:0;text-align:center;font-weight:normal} & :is(th,td):first-child {width:9.5em;text-align:left;padding-left:.4em}
+    & td:not(:first-child) {padding:0;text-align:center;cursor:pointer}
+    & td[data-games] {font-weight:bold;color:white;background:color-mix(in srgb,#8a641c calc(2 * var(--rate)),#a8301f)!important}
+    & td[data-high=true] {background:color-mix(in srgb,#35712a calc(2 * var(--rate) - 100%),#8a641c)!important}
+    & td[data-on] {outline:.18em solid #251c10;outline-offset:-.12em}}
+  /* Au doigt ou dans une fenêtre étroite, ces deux tableaux défilent : la classe reste visible à gauche. */
+  & :is(.stats-classes,.stats-clashes) :is(th,td):first-child {position:sticky;left:-.9em;z-index:1}
+
+  & .stats-cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(7.6em,1fr));gap:.45em;margin:.1em 0 .7em;
+    & div {padding:.4em .5em;text-align:center;border:.1em solid #93866c;border-left:.35em solid var(--tone,#514a3c);border-radius:.35em;background:#d7d1b0}
+    & span {display:block;font-size:.92em} & b {display:block;font-size:1.25em;color:var(--tone,#3a2a14)}}
+  & h3+.stats-cards {margin-top:.5em}
+  & .stats-chart {display:flex;flex-direction:column;border:.1em solid #93866c;background:#c9bf9d;
+    & output {min-height:2em;padding:0 .8em;font-size:.95em;line-height:2.1;font-weight:bold;color:#7a2e00}}
+  & .stats-key {float:right;margin-left:1em;font-weight:normal}
+  & .stats-key::before {content:"";display:inline-block;width:.8em;height:.8em;margin-right:.35em;background:var(--tone);border:.08em solid white}
+  & .stats-plot {position:relative;flex:1;display:flex;align-items:stretch;min-height:15em;margin:.6em .8em 2em 3em;border-bottom:.12em solid #514a3c;
+    & p {position:absolute;inset:40% 0 auto;text-align:center}}
+  & .stats-scale {position:absolute;inset:0;pointer-events:none;
+    & span {position:absolute;left:0;right:0;border-top:.08em solid #a89e7f;height:0;line-height:0;text-indent:-2.6em;font-size:.88em}}
+  & .stats-bar {position:relative;flex:1;min-width:0;display:flex;flex-direction:column;justify-content:end;align-items:center;cursor:pointer;
+    & i {width:84%;border-radius:.12em .12em 0 0;min-height:.18em}
+    & small {position:absolute;top:100%;left:50%;transform:translateX(-50%);white-space:nowrap;padding-top:.35em;font-size:.86em}
+    &:last-of-type small {left:auto;right:0;transform:none}
+    &[data-on],&:hover {background:#ffffff4d}
+    &[data-strong] small {font-weight:bold}}
+}
+#game-view #server-stats[open] {z-index:4;max-width:var(--retro-game-width);max-height:var(--retro-map-height)}
+/* Fenêtre étroite : le graphique passe sous les chiffres. */
+@media (max-width:480px) {#server-stats .stats-cards {grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:760px) {
+  #server-stats {
+    & .stats-pair {grid-template-columns:minmax(0,1fr)}
+    & footer {flex-wrap:wrap;& p {flex-basis:100%} & output {flex:1}}
+    & .stats-metrics {& :is(th,td):first-child {width:36%} & :is(th,td):nth-child(2) {width:25%}}
+  }
+}

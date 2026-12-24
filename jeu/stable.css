@@ -1,0 +1,115 @@
+/* Enclos public et « Ta monture » : disposition du client officiel, étable et enclos à gauche, fiche au centre,
+   monture équipée et certificats à droite. */
+:is(#stable,#own-mount) {
+  position:fixed;inset:auto;margin:0;padding:0;box-sizing:border-box;border:0;background:transparent;
+  color:#514a3c;color-scheme:only light;max-width:none;max-height:none;overflow:hidden;font-family:Verdana,sans-serif;
+}
+:is(#stable,#own-mount)[open] {display:grid;place-items:center}
+:is(#stable,#own-mount)::backdrop {background:transparent}
+.stable-card {display:flex;flex-direction:column;max-width:98%;max-height:98%;overflow:hidden;font-size:max(.88em,12px)}
+#stable .stable-card {width:44em;height:96%}
+#own-mount .stable-card {width:25em;overflow:hidden auto}
+.stable-card>header {flex:none}
+.stable-card :is(p,h3) {margin:0}
+.stable-zones {
+  flex:1;min-height:0;display:grid;gap:.45em;padding:.5em;
+  grid-template:"shed sheet worn" auto "shed sheet certificate" minmax(0,1fr) "park sheet certificate" minmax(0,1fr)/minmax(0,11.4em) minmax(0,1fr) minmax(0,11.4em);
+}
+.stable-zone {display:flex;flex-direction:column;min-width:0;min-height:0;background:#beb998;border:.09em solid #93866c;border-radius:.4em;overflow:hidden}
+.stable-zone[data-zone=shed] {grid-area:shed}
+.stable-zone[data-zone=park] {grid-area:park}
+.stable-zone[data-zone=worn] {grid-area:worn}
+.stable-zone[data-zone=certificate] {grid-area:certificate}
+.stable-zone h3 {display:flex;justify-content:space-between;align-items:baseline;gap:.4em;padding:.35em .55em;background:#514a3c;color:white;font-size:max(.92em,11px)}
+.stable-zone h3 small {font-size:max(.9em,11px);font-weight:400;color:#e6dfbb}
+.stable-zone select {flex:none;margin:.25em .3em;padding:.12em .3em;font-size:max(.88em,11px)}
+.stable-list {flex:1;min-height:0;overflow:hidden auto;scrollbar-color:#514a3c #bdb898;scrollbar-width:thin}
+.stable-zone .stable-list button {
+  display:grid;grid-template-columns:1.7em minmax(0,1fr) auto;align-items:center;gap:.4em;width:100%;min-height:2em;margin:0;padding:.1em .4em;
+  border:0;border-radius:0;background:#c9bf9d;box-shadow:none;color:#332c23;text-align:left;font-size:max(.92em,11px);text-shadow:none;
+}
+.stable-zone .stable-list button:nth-child(even) {background:#b4ac8d}
+.stable-zone .stable-list button[aria-selected=true] {background:#ff8a1f;color:#231c12}
+.stable-list button>span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.stable-list button>:is(img,.item-icon,:first-child) {width:1.6em;height:1.6em;object-fit:contain}
+.stable-list p {padding:.6em;font-size:max(.88em,11px)}
+.stable-zone .stable-list .mount-male {color:#17426f;font:bold 1.15em sans-serif}
+.stable-zone .stable-list .mount-female {color:#861b49;font:bold 1.15em sans-serif}
+.stable-sheet {grid-area:sheet;display:flex;flex-direction:column;gap:.4em;min-width:0;min-height:0}
+.stable-actions {flex:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:.35em;min-height:2em}
+.stable-actions button {min-height:2em;font-weight:700;padding-inline:.2em}
+.mount-view {
+  flex:1;min-height:0;display:grid;gap:.35em .6em;padding:.55em;align-content:start;overflow:hidden auto;background:#d4cea9;border:.09em solid #93866c;border-radius:.4em;
+  grid-template-columns:5.6em minmax(0,1fr);grid-auto-rows:max-content;scrollbar-color:#514a3c #bdb898;scrollbar-width:thin;
+}
+.mount-view>:is(header,nav,.mount-rows,.mount-tree,.mount-none) {grid-column:1/-1}
+.mount-view.mount-view>header {display:flex;position:static;justify-content:space-between;gap:.6em;padding:0;background:none;color:#332c23;min-height:0}
+.mount-view h3 {font-size:1em;overflow-wrap:anywhere}
+.mount-view header strong {white-space:nowrap;font-size:max(.92em,11px)}
+.mount-art {display:flex;flex-direction:column;gap:.3em;align-items:stretch}
+.mount-art>:first-child {width:5.4em;height:5.4em;object-fit:contain;box-sizing:border-box;background:#f2ebd3;border:.09em solid #877b63;border-radius:.4em}
+.mount-art button {font-size:max(.82em,11px)}
+.mount-bars {display:flex;flex-direction:column;gap:.3em;font-size:max(.88em,11px)}
+.mount-gauge {display:grid;grid-template-columns:5.8em minmax(0,1fr);align-items:center;gap:.4em}
+.mount-gauge i {height:1.25em}
+.mount-gauge small {
+  position:absolute;inset:0;display:grid;place-items:center;color:white;font-style:normal;font-weight:700;font-size:max(.86em,11px);line-height:1;white-space:nowrap;
+  text-shadow:0 0 .2em #231c12,0 0 .2em #231c12,0 0 .3em #231c12;
+}
+.mount-mood i {height:.72em}
+.mount-gauge i,.mount-mood i {position:relative;background:#6d6049;border:.08em solid #514a3c;border-radius:.4em;overflow:hidden}
+.mount-gauge b {display:block;height:100%;background:linear-gradient(#ff9d3d,#ec6200)}
+.mount-good {color:#35531c}
+.mount-bad {color:#8d1f1f}
+.mount-view nav {display:grid;grid-template-columns:repeat(4,auto);gap:.15em;background:#93866c;padding:.18em .18em 0}
+.mount-view nav button {margin:0;padding:.3em .2em;font-size:max(.82em,11px);border:0;border-radius:.25em .25em 0 0;background:#514a3c;color:white;box-shadow:none;text-shadow:none}
+.mount-view nav button[aria-pressed=true] {background:#beb998;color:#332c23;font-weight:700}
+.mount-rows {display:flex;flex-direction:column;font-size:max(.9em,11px)}
+.mount-rows>* {padding:.32em .5em;background:#c9bf9d}
+.mount-rows>:nth-child(even) {background:#b4ac8d}
+.mount-rows p {display:flex;justify-content:space-between;gap:.8em}
+.mount-rows .mount-capacity {display:block}
+.mount-capacity small {display:block;line-height:1.3}
+.mount-mood {display:grid;grid-template-columns:auto minmax(3em,1fr) auto;align-items:center;gap:.5em}
+.mount-mood i {background:linear-gradient(90deg,#b4442c 40%,#7b8a3c 40% 60%,#3f7fae 60%);overflow:visible}
+.mount-mood b {position:absolute;top:-.28em;width:.34em;height:1.2em;margin-left:-.17em;background:#f7f1dc;border:.08em solid #332c23;border-radius:.2em}
+.mount-tree {display:flex;flex-direction:column;gap:.45em}
+.mount-tree>div {display:flex;justify-content:space-around;gap:.15em;padding-top:1.15em;position:relative}
+.mount-tree>div::before {content:attr(data-row);position:absolute;inset:0 0 auto;text-align:center;font-size:max(.78em,11px)}
+.mount-tree span {display:grid;place-items:center;width:2.3em;height:2.3em;background:#f2ebd3;border:.09em solid #877b63;border-radius:.35em;font-weight:700;overflow:hidden}
+.mount-tree span>* {display:block;width:100%;height:100%;min-height:0;border:0;object-fit:contain}
+.mount-none {align-self:center;text-align:center;padding:2em 1em}
+.stable-card>output {flex:none;min-height:1.3em;padding:.35em .8em;text-align:center;font-weight:700;color:#8d1f1f}
+.stable-card>output:empty {visibility:hidden}
+.own-body {display:flex;flex-direction:column;gap:.55em;padding:.6em}
+.own-body .mount-view {flex:none}
+.own-name,.own-xp,.own-actions {display:flex;align-items:center;gap:.5em}
+.own-name label {flex:1;display:flex;align-items:center;gap:.5em}
+.own-name input {flex:1;width:100%;padding:.25em .4em}
+.own-xp input {flex:1;accent-color:#ec6200;padding:0}
+.own-xp b {min-width:3em;text-align:right}
+.own-actions button {flex:1;min-height:2em;font-weight:700}
+.own-confirm:not([hidden]) {display:grid;gap:.5em;padding:.6em;background:#e6dfbb;border:.09em solid #8d1f1f;border-radius:.4em}
+.own-confirm>div {display:flex;gap:.6em}
+.own-confirm button {flex:1;min-height:2em}
+#inventory .mount-more,.mount-sheet .mount-more {margin-top:.35em}
+:is(#stable,#own-mount).bank-compact .stable-card {width:98%;font-size:max(.95em,11.5px)}
+#stable.bank-compact .stable-card {height:98%}
+#own-mount.bank-compact .stable-card {width:min(98%,32em)}
+:is(#stable,#own-mount).bank-compact .stable-card :is(.stable-list,.stable-actions,.own-actions,.own-name,.own-confirm,.mount-view nav,.mount-art) button,
+:is(#stable,#own-mount).bank-compact .stable-card :is(select,.own-name input) {min-height:32px}
+:is(#stable,#own-mount).bank-compact .stable-card header button {min-height:0;width:2em;height:2em}
+#stable.bank-compact .stable-zones {grid-template-columns:minmax(0,1fr) minmax(0,1.75fr) minmax(0,1fr);gap:.3em;padding:.3em}
+#stable.bank-compact .stable-card>output:empty {display:none}
+@media (pointer:coarse) {
+  :is(#stable,#own-mount) .stable-card :is(.stable-list,.stable-actions,.own-actions,.own-name,.own-confirm,.mount-view nav,.mount-art) button,
+  :is(#stable,#own-mount) .stable-card :is(select,.own-name input) {min-height:32px}
+  :is(#stable,#own-mount)[open] .stable-card.stable-card header button {width:32px;height:32px;min-height:32px;padding:0}
+}
+@media (max-width:600px) and (orientation:portrait) {
+  :is(#stable,#own-mount)[open] {left:0!important;top:0!important;width:100vw!important;height:100dvh!important;font-size:13px!important}
+  :is(#stable,#own-mount)[open] .stable-card {width:98%;font-size:1em}
+  #stable[open] .stable-zones,#stable.bank-compact[open] .stable-zones {
+    grid-template:"shed park" minmax(0,1.15fr) "worn certificate" minmax(0,.8fr) "sheet sheet" minmax(20em,2fr)/minmax(0,1fr) minmax(0,1fr);
+  }
+}

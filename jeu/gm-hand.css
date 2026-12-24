@@ -1,0 +1,35 @@
+#vekah-gm .gm-hand-start svg { width:27px; height:24px; }
+#vekah-gm .gm-hand { user-select:none; -webkit-user-select:none; }
+#vekah-gm .gm-hand-surface { position:absolute; inset:0; cursor:grab; touch-action:none; }
+#vekah-gm .gm-hand-surface.gm-carrying { cursor:grabbing; }
+#vekah-gm .gm-hand-cell {
+  position:fixed; pointer-events:none; background:#fff6a85e; filter:drop-shadow(0 1px 2px #473316);
+  clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%);
+}
+#vekah-gm .gm-hand-cell:before {
+  content:""; position:absolute; inset:0; background:#ffed82;
+  clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%,50% 0,50% 8%,9% 50%,50% 92%,91% 50%,50% 8%);
+}
+#vekah-gm .gm-hand .gm-pick-bar { width:min(636px,97%); gap:6px; cursor:default; }
+#vekah-gm .gm-hand .gm-pick-bar strong { flex:auto; white-space:normal; }
+#vekah-gm .gm-hand .gm-pick-bar button { flex:none; }
+.vekah-grip { position:fixed; left:0; top:0; z-index:13; pointer-events:none; }
+.vekah-grip.vekah-observer { transition:transform .12s ease-out; }
+.vekah-grip svg {
+  display:block; width:100%; overflow:visible; transform-origin:42% 77%; filter:drop-shadow(0px 2px 2px #46260099);
+  animation:vekahCatch .22s ease-out,vekahSway .72s .22s ease-in-out infinite alternate;
+}
+.vekah-grip.vekah-release svg { animation:vekahLetGo .3s ease-out both; }
+@keyframes vekahCatch { from { opacity:.2; transform:translateY(-28px) rotate(25deg); } 75% { transform:translateY(3px) rotate(-8deg); } }
+@keyframes vekahSway { from { transform:rotate(-7deg); } to { transform:rotate(7deg); } }
+@keyframes vekahLetGo { to { opacity:0; transform:translateY(-34px) rotate(24deg); } }
+@media(prefers-reduced-motion:reduce) {
+  .vekah-grip svg,.vekah-grip.vekah-release svg { animation:none; }
+  .vekah-grip.vekah-observer { transition:none; }
+}
+@media(max-width:600px) {
+  #vekah-gm .gm-hand-start { font-size:0; gap:0; }
+  #vekah-gm .gm-hand .gm-pick-bar { flex-wrap:wrap; justify-content:center; padding:4px; }
+  #vekah-gm .gm-hand .gm-pick-bar strong { width:100%; text-align:center; }
+  #vekah-gm .gm-hand .gm-pick-bar button { padding-inline:5px; }
+}

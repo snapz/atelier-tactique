@@ -1,0 +1,57 @@
+/* Contrôle anti-robot de la Vigie (web/vigie-client.js), aux couleurs des fenêtres du jeu. */
+.vigie-check {
+  position: fixed;
+  z-index: 2147483000;
+  width: min(360px, calc(100vw - 32px));
+  box-sizing: border-box;
+  padding: 0 0 14px;
+  border: 3px solid #fff;
+  border-radius: 8px;
+  background: #d5cfaa;
+  color: #272218;
+  font: 14px/1.45 Verdana, sans-serif;
+  box-shadow: 0 10px 34px #000a, 0 0 0 9999px #0006;
+  outline: none;
+}
+.vigie-check h2 {
+  margin: 0 0 10px;
+  padding: 8px 14px;
+  border-radius: 5px 5px 0 0;
+  background: #514a3c;
+  color: #fff;
+  font: bold 14px Verdana, sans-serif;
+}
+.vigie-check p {
+  margin: 0 14px 10px;
+}
+.vigie-check strong {
+  color: #8a2b00;
+}
+.vigie-check-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  margin: 0 14px 10px;
+}
+.vigie-check-options button {
+  min-height: 44px;
+  padding: 6px 8px;
+  border: 1px solid #4e4028;
+  border-radius: 14px;
+  background: linear-gradient(#ff6100 50%, #cf4f00);
+  color: #fff;
+  font: bold 13px Verdana, sans-serif;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.vigie-check-options button:hover {
+  filter: brightness(1.08);
+}
+.vigie-check-options button:focus-visible {
+  outline: 3px solid #272218;
+  outline-offset: 2px;
+}
+.vigie-check-time {
+  font-size: 12px;
+  color: #5b5140;
+}

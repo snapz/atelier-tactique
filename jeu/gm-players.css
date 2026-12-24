@@ -1,0 +1,73 @@
+body[data-observation] #vekah-gm { display:none; }
+#vekah-gm .gm-players { container-type:inline-size; }
+#vekah-gm .gp-line { display:flex; align-items:center; gap:7px; }
+#vekah-gm .gp-strip button.gp-metric {
+  flex:1; flex-direction:column; padding:6px; gap:2px; min-height:54px;
+  background:#eee5c6; border:1px solid #a79873; border-radius:8px;
+  color:var(--titre); text-shadow:none; font-size:12px; font-weight:normal;
+}
+#vekah-gm .gp-strip .gp-metric strong { font-size:17px; }
+#vekah-gm .gp-strip .gp-metric[aria-pressed=true] {
+  background:linear-gradient(#ffe69f,#efb447); color:#452e15; border-color:#92601c; box-shadow:inset 0 1px 3px #8f57194a;
+}
+#vekah-gm .gp-columns {
+  display:grid; grid-template-columns:1fr 1fr; gap:10px; min-height:360px; flex:1;
+}
+#vekah-gm .gp-card {
+  min-width:0; min-height:0; border:1px solid #9a8b67; border-radius:10px;
+  display:flex; flex-direction:column; background:var(--fenetre); overflow:hidden;
+}
+#vekah-gm .gp-heading {
+  min-height:44px; padding:7px 10px; background:var(--titre); color:white; flex:none;
+}
+#vekah-gm .gp-heading strong, #vekah-gm .gp-info { flex:1; font-size:14px; min-width:0; }
+#vekah-gm .gp-heading strong, #vekah-gm .gp-info strong {
+  display:block; white-space:nowrap; text-overflow:ellipsis; overflow:hidden;
+}
+#vekah-gm .gp-heading small { color:#eee0bc; }
+#vekah-gm .gp-info { display:block; text-align:left; }
+#vekah-gm .gp-info small, #vekah-gm .gp-location small { display:block; margin-top:3px; font-size:11px; font-weight:normal; }
+#vekah-gm .gp-filters { padding:8px; flex:none; }
+#vekah-gm .gp-filters input { width:0; flex:1; min-width:80px; }
+#vekah-gm .gp-filters select { max-width:48%; }
+#vekah-gm .gp-scroll {
+  overflow:auto; min-height:96px; padding:0 6px; flex:1; overscroll-behavior:contain;
+}
+#vekah-gm .gp-scroll .gp-entry {
+  border-radius:4px; background:transparent; color:#473b27; border:1px solid transparent;
+  padding:4px 8px; gap:9px; display:flex; width:100%; min-height:45px; text-shadow:none; box-shadow:none;
+}
+#vekah-gm .gp-scroll .gp-entry:nth-child(even) { background:#7c70452b; }
+#vekah-gm .gp-scroll .gp-entry:hover { background:#fff0bd; filter:none; }
+#vekah-gm .gp-scroll .gp-entry[aria-pressed=true] { border-color:#c88224; background:#f6cb75; }
+#vekah-gm .gp-scroll img, #vekah-gm .gp-face { width:35px; height:35px; object-fit:contain; }
+#vekah-gm .gp-location { text-align:right; font-size:11px; }
+#vekah-gm .gp-fighting, #vekah-gm .gp-reason { color:#962d0e; }
+#vekah-gm .gp-pages { flex:none; justify-content:space-between; padding:7px 9px; }
+#vekah-gm .gp-status {
+  background:#352f25; color:#ffe4a3; font-size:11px; border-radius:12px; padding:4px 9px;
+}
+#vekah-gm .gp-detail { overflow:auto; }
+#vekah-gm .gp-place {
+  display:flex; justify-content:space-between; margin:15px 13px;
+  padding:11px; background:#eee6c7; border-radius:6px;
+}
+#vekah-gm .gp-actions { display:grid; gap:9px; grid-template-columns:1fr 1fr; padding:0 13px; }
+#vekah-gm .gp-history { margin:9px 13px; }
+#vekah-gm .gp-note, #vekah-gm .gp-footnote { margin:10px 15px; line-height:1.55; }
+#vekah-gm .gp-footnote { border-top:1px solid #a69973; padding-top:10px; margin-top:auto; }
+#vekah-gm .gp-item:not(:empty) {
+  display:grid; gap:5px; background:#f5edcf; margin:6px 8px 0; border-radius:7px; padding:9px;
+}
+#vekah-gm .gp-stats { white-space:pre-line; overflow-wrap:anywhere; overflow:auto; max-height:66px; font-size:12px; }
+#vekah-gm .gp-remove input { width:85px; }
+#vekah-gm .gp-remove button { margin-left:auto; }
+@container (max-width:640px) {
+  #vekah-gm .gp-columns { grid-template-columns:1fr; grid-template-rows:330px 410px; flex:none; }
+  #vekah-gm .gp-strip { flex-wrap:wrap; }
+}
+
+#world-atlas #atlas-population { background:#e9dfbc; color:#4d412d; font-size:.86em; white-space:nowrap; }
+#atlas-occupants:not(:empty) { font-size:.9em; text-align:center; border-top:1px solid #aa997a; padding:.45em 0; color:#514a3b; }
+#atlas-occupants small { display:block; font-size:.88em; font-weight:normal; margin-top:.3em; }
+#atlas-go:not([data-context]) #atlas-occupants button { border-radius:.4em; background:#426242; padding:.5em; }

@@ -1,0 +1,102 @@
+/* UI_DocumentBook, UI_DocumentParchment et UI_DocumentRoadSign : positions du client d'origine, en 742 × 432 (--doc-u). */
+#document-reader {
+  color-scheme:only light;
+  position:fixed;inset:var(--doc-y) auto auto var(--doc-x);transform:translate(-50%,-50%);margin:0;padding:0;border:0;
+  width:var(--doc-w);height:var(--doc-h);max-width:100vw;max-height:100dvh;overflow:hidden;
+  background:#000;color:#000;font:max(12px,calc(var(--doc-u)*9))/1.45 Verdana,sans-serif;
+}
+#document-reader::backdrop {background:#24160654}
+#document-reader [hidden] {display:none!important}
+#document-reader :is(button,input) {
+  position:absolute;margin:0;padding:0;border:0;border-radius:0;background:none;color:inherit;font:inherit;box-shadow:none;cursor:pointer;
+}
+#document-reader :is(button,input):focus-visible {outline:2px solid #f58200;outline-offset:1px}
+#document-reader .doc-art {position:absolute;inset:0;background:url("/converted/documents/book.webp") 0 0/100% 100% no-repeat}
+#document-reader h2 {position:absolute;margin:0;color:#514a3c;font:bold max(13px,calc(var(--doc-u)*13))/1.25 Verdana,sans-serif}
+#document-reader .doc-page {
+  position:absolute;top:calc(var(--doc-u)*47);width:calc(var(--doc-u)*270);height:calc(var(--doc-u)*268);box-sizing:border-box;
+  overflow:hidden auto;overscroll-behavior:contain;overflow-wrap:break-word;outline:none;scrollbar-width:thin;scrollbar-color:#8a7a58 transparent;
+}
+#document-reader .doc-page {left:calc(var(--doc-u)*94)}
+#document-reader .doc-page+.doc-page {left:calc(var(--doc-u)*391)}
+#document-reader .doc-page:focus-visible {box-shadow:inset 0 0 0 1px #b19a6b}
+#document-reader .doc-page p {margin:0;min-height:1.45em}
+#document-reader .doc-page img {
+  display:block;width:calc(var(--w)*100%/268);max-width:100%;height:auto;margin:0 auto .4em;
+}
+#document-reader .doc-page img.doc-left {float:left;margin:0 .6em .2em 0}
+#document-reader .doc-page img.doc-right {float:right;margin:0 0 .2em .6em}
+#document-reader .doc-m {font-size:1.22em}
+#document-reader .doc-g {font-size:1.67em}
+#document-reader .doc-t1,#document-reader .doc-chapter {font-size:1.44em;font-weight:bold}
+#document-reader .doc-t2 {font-size:1.22em;font-weight:bold}
+#document-reader .doc-page .doc-chapter {line-height:1.25;margin:.55em 0}
+
+#document-reader .doc-page[data-kind=title] {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.5em;text-align:center}
+#document-reader [data-kind=title] strong {font-size:1.67em;line-height:1.25}
+#document-reader [data-kind=title] span {font-size:1.22em;font-weight:bold}
+#document-reader [data-kind=index] h3 {margin:.4em 0 1em;font-size:1.67em;line-height:1.2;text-align:center}
+#document-reader [data-kind=index] button {
+  position:static;display:flex;justify-content:space-between;gap:1em;width:100%;min-height:calc(var(--doc-u)*17);
+  font-size:1.15em;line-height:1.3;text-align:left;
+}
+#document-reader [data-kind=index] button:hover {background:#ff9900}
+
+#document-reader .doc-number {
+  top:calc(var(--doc-u)*317);left:calc(var(--doc-u)*199);width:calc(var(--doc-u)*60);height:calc(var(--doc-u)*17);
+  font-size:max(12px,calc(var(--doc-u)*10));text-align:center;
+}
+#document-reader .doc-number~.doc-number {left:calc(var(--doc-u)*496)}
+#document-reader :is(.doc-previous,.doc-next) {background:center/100% 100% no-repeat}
+#document-reader .doc-previous {
+  left:calc(var(--doc-u)*81);top:calc(var(--doc-u)*308);width:calc(var(--doc-u)*46);height:calc(var(--doc-u)*41);
+  background-image:url("/converted/documents/previous.webp");
+}
+#document-reader .doc-next {
+  left:calc(var(--doc-u)*651);top:calc(var(--doc-u)*315);width:calc(var(--doc-u)*26);height:calc(var(--doc-u)*34);
+  background-image:url("/converted/documents/next.webp");
+}
+/* Le coin dessiné est petit : la zone de clic déborde un peu. */
+#document-reader :is(.doc-previous,.doc-next)::after {content:"";position:absolute;inset:-.7em}
+#document-reader :is(.doc-previous,.doc-next):hover {filter:brightness(1.08)}
+#document-reader :is(.doc-previous,.doc-next):active {filter:brightness(.8)}
+#document-reader .doc-close {
+  left:calc(var(--doc-u)*690);top:calc(var(--doc-u)*8);width:max(1.7em,calc(var(--doc-u)*18));aspect-ratio:1;transform:translateX(-50%);
+  background:url("/converted/hud/window-close.png") center/contain no-repeat;
+}
+#document-reader:is([data-type=book]) h2 {opacity:0;pointer-events:none}
+
+#document-reader[data-type=parchment] .doc-art {background-image:url("/converted/documents/parchment.webp")}
+#document-reader[data-type=parchment] h2 {left:calc(var(--doc-u)*102);top:calc(var(--doc-u)*55);width:calc(var(--doc-u)*560)}
+#document-reader[data-type=parchment] .doc-page {
+  left:calc(var(--doc-u)*104);top:calc(var(--doc-u)*92);width:calc(var(--doc-u)*586);height:calc(var(--doc-u)*279);
+}
+#document-reader[data-type=parchment] .doc-page img {width:calc(var(--w)*100%/586)}
+
+#document-reader[data-type^=roadsign] {background:none;color:#453b29}
+#document-reader[data-type^=roadsign] .doc-art {background-image:url("/converted/documents/sign.webp")}
+#document-reader[data-type^=roadsign]:has(h2:not([hidden])) .doc-art {
+  background-image:url("/converted/documents/sign.webp"),url("/converted/documents/sign-title.webp");
+}
+#document-reader[data-type=roadsignright] .doc-art {transform:scaleX(-1)}
+#document-reader[data-type^=roadsign] h2 {left:calc(var(--doc-u)*432);top:calc(var(--doc-u)*65);width:calc(var(--doc-u)*200);text-align:center}
+#document-reader[data-type=roadsignright] h2 {left:calc(var(--doc-u)*111)}
+#document-reader[data-type^=roadsign] .doc-page {
+  left:calc(var(--doc-u)*238);top:calc(var(--doc-u)*130);width:calc(var(--doc-u)*366);height:calc(var(--doc-u)*156);
+  overflow:hidden;font-size:calc(var(--doc-u)*12);text-align:center;
+}
+#document-reader[data-type=roadsignright] .doc-page {left:calc(var(--doc-u)*145)}
+#document-reader[data-type^=roadsign] .doc-s {font-size:max(10px,1em)}
+#document-reader[data-type^=roadsign] .doc-n {font-size:2.92em;line-height:1.25;min-height:0}
+#document-reader[data-type^=roadsign] .doc-close {left:calc(var(--doc-u)*622);top:calc(var(--doc-u)*108)}
+#document-reader[data-type=roadsignright] .doc-close {left:calc(var(--doc-u)*120)}
+
+/* Petit écran : la page de droite du livre, agrandie, avec les commandes sur la tranche. */
+#document-reader[data-single] {background:#1c0b04;font-size:15px}
+#document-reader[data-single] .doc-art {background-size:223.5% 111.3%;background-position:92.7% 50%}
+#document-reader[data-single] .doc-page {inset:5% 14% 21% 5%;width:auto;height:auto}
+#document-reader[data-single] [data-kind=index] button {min-height:36px}
+#document-reader[data-single] .doc-number {inset:auto auto 3.2% 50%;width:4em;height:40px;transform:translateX(-50%);font-size:16px;color:#f6efd8}
+#document-reader[data-single] :is(.doc-previous,.doc-next) {inset:auto auto 3.2% 7%;width:52px;height:46px}
+#document-reader[data-single] .doc-next {left:auto;right:16%;width:35px}
+#document-reader[data-single] .doc-close {left:auto;right:1.5%;top:1.5%;width:34px;transform:none}

@@ -1,0 +1,54 @@
+/* On narrow screens the map can be shorter than the controls alone. */
+#spectate-directory[data-gamepad-spectating] {
+  --directory-height: min(100dvh, max(31em, var(--retro-map-height)));
+  bottom: calc(100dvh - var(--directory-height));
+  max-height: calc(var(--directory-height) - 1em);
+}
+#spectate-directory[data-gamepad-spectating] #spectate-list .spectate-row[data-gamepad-fight] {
+  outline: 2px solid #f70;
+  outline-offset: -2px;
+  box-shadow: inset .36em 0 #f70;
+  background: #ffedba;
+}
+#gamepad-spectate-help {
+  display: flex;
+  flex: none;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: .3em 1.2em;
+  padding: .38em .6em;
+  background: #514a3c;
+  color: #fff8df;
+  font: bold clamp(11px, .8em, 15px)/1.2 Verdana, sans-serif;
+  pointer-events: none;
+  user-select: none;
+}
+#gamepad-spectate-help > span:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: .32em;
+  white-space: nowrap;
+}
+#gamepad-spectate-help kbd {
+  min-width: 1.45em;
+  padding: .1em .33em;
+  box-sizing: border-box;
+  background: #ffd178;
+  color: #38260f;
+  border: 1px solid #ffebb2;
+  border-radius: 1em;
+  box-shadow: 0 1px #21170d;
+  font: inherit;
+  text-align: center;
+}
+@container (max-width: 40em) {
+  #gamepad-spectate-help { column-gap: .75em; }
+}
+@container (max-width: 32em) {
+  #gamepad-spectate-help { padding-inline: max(.6em, calc((100cqw - 26em) / 2)); }
+}
+@media (max-height: 500px) {
+  #spectate-directory[data-gamepad-spectating] > :is(header, footer, #spectate-tools) { padding-block: .28em; }
+  #spectate-directory[data-gamepad-spectating] #spectate-message { padding-block: .6em; }
+}

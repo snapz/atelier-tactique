@@ -1,0 +1,1764 @@
+<!doctype html>
+<html lang="fr" data-client="native" data-release="1d0df15b" data-mode="arena">
+<head><meta name="robots" content="noindex, nofollow">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dofus Rétro Forever</title>
+  <link rel="icon" href="data:,">
+  <script src="/vigie-client.js"></script>
+  <link rel="stylesheet" href="/vigie-client.css">
+  <link rel="stylesheet" href="/prototype.css">
+  <link rel="stylesheet" href="/gamepad-inventory.css">
+  <link rel="stylesheet" href="/gamepad-dialogs.css">
+  <link rel="stylesheet" href="/gamepad-travel.css">
+  <link rel="stylesheet" href="/gamepad-spectating.css">
+  <link rel="stylesheet" href="/quests.css">
+  <link rel="stylesheet" href="/jobs.css">
+  <link rel="stylesheet" href="/challenges.css">
+  <link rel="stylesheet" href="/pvm-ranking.css">
+  <link rel="stylesheet" href="/pvm-profile.css">
+  <link rel="stylesheet" href="/pvm-achievements.css">
+  <link rel="stylesheet" href="/server-stats.css">
+  <link rel="stylesheet" href="/market.css">
+  <link rel="stylesheet" href="/crafters.css">
+  <link rel="stylesheet" href="/gladiatrool-shop.css">
+  <link rel="stylesheet" href="/stable.css">
+  <link rel="stylesheet" href="/encyclopedia.css">
+  <link rel="stylesheet" href="/documents.css">
+  <script defer src="/vendor/pixi.js"></script>
+  <script defer src="/vendor/pixi-csp.js"></script>
+  <link rel="stylesheet" href="/character-equipment.css">
+  <script defer src="/character-equipment.js"></script>
+  <link rel="stylesheet" href="/inscription/inscription.css">
+  <link rel="stylesheet" href="/motdepasse/motdepasse.css">
+  <script defer src="/inscription/code.js"></script>
+  <script defer src="/inscription/captcha.js"></script>
+  <script defer src="/inscription/pseudo.js"></script>
+  <script defer src="/inscription/inscription.js"></script>
+  <script defer src="/motdepasse/motdepasse.js"></script>
+  <link rel="stylesheet" href="/arcade/arcade.css">
+  <script defer src="/arcade/arcade.js"></script>
+  <script defer src="/arcade/bouftris.js"></script>
+  <script defer src="/arcade/hockey.js"></script>
+  <!-- Panneau Maître de jeu de la version Flash, relié par gm-native.ts. -->
+  <link rel="stylesheet" href="/gm.css">
+  <link rel="stylesheet" href="/gm-incarnation.css">
+  <link rel="stylesheet" href="/gm-world.css">
+  <link rel="stylesheet" href="/gm-looks.css">
+  <link rel="stylesheet" href="/gm-hand.css">
+  <link rel="stylesheet" href="/gm-bots.css">
+  <link rel="stylesheet" href="/gm-players.css">
+  <script defer src="/gm-bridge.js"></script>
+  <script defer src="/gm-incarnation.js"></script>
+  <script defer src="/gm-tools.js"></script>
+  <script defer src="/gm-hand.js"></script>
+  <script defer src="/gm-looks.js"></script>
+  <script defer src="/gm-powers.js"></script>
+  <script defer src="/gm-world.js"></script>
+  <script defer src="/gm-maps.js"></script>
+  <script defer src="/gm-animations.js"></script>
+  <script defer src="/gm-gladiadefi.js"></script>
+  <script defer src="/gm-bots-settings.js"></script>
+  <script defer src="/gm-bots.js"></script>
+  <script defer src="/gm-players.js"></script>
+  <script defer src="/gm.js"></script>
+  <script type="module" src="/client.js"></script>
+  <link rel="stylesheet" href="/small-touch.css">
+<link rel="modulepreload" href="/m-5QJDHL5Z.js">
+<link rel="modulepreload" href="/m-ZZSZ3Q7B.js">
+<link rel="modulepreload" href="/m-7B446ZAP.js">
+<link rel="modulepreload" href="/m-RUSPRM2Y.js">
+<link rel="modulepreload" href="/m-YHRPT3U5.js">
+<link rel="modulepreload" href="/m-ASOFFI7N.js">
+</head>
+<body class="login-active">
+  <dialog id="incarnam-intro" aria-label="Les origines d’Incarnam">
+    <video playsinline disablepictureinpicture aria-label="Introduction sous-titrée en français"></video>
+    <button type="button" autofocus>Passer <span aria-hidden="true">»</span></button>
+  </dialog>
+  <svg width="0" height="0" class="resistance-defs" aria-hidden="true">
+    <defs>
+      <filter id="map-edge-light" color-interpolation-filters="sRGB"><feColorMatrix type="matrix"/></filter>
+      <filter id="map-storm-light-west" color-interpolation-filters="sRGB"><feColorMatrix type="matrix"/></filter>
+      <filter id="map-storm-light-east" color-interpolation-filters="sRGB"><feColorMatrix type="matrix"/></filter>
+      <g id="hero-orb">
+        <circle cx="50" cy="50" r="49.5" fill="var(--rim)"/>
+        <circle cx="50" cy="50" r="47" fill="var(--ink)"/>
+        <circle cx="50" cy="50" r="44" fill="var(--orb)"/>
+      </g>
+      <linearGradient id="hero-glass" x1=".2" y1="0" x2=".8" y2="1">
+        <stop stop-color="#fff" stop-opacity=".34"/>
+        <stop offset=".55" stop-color="#fff" stop-opacity="0"/>
+        <stop offset="1" stop-color="#351900" stop-opacity=".13"/>
+      </linearGradient>
+      <g id="hero-glint">
+        <circle cx="50" cy="50" r="47" fill="url(#hero-glass)"/>
+        <path fill="white" opacity=".88" d="M16 35C18 25 29 15 38 14C44 13 44 17 38 20Q28 26 21 37C18 42 15 40 16 35"/>
+      </g>
+      <linearGradient id="hero-gold" x2="0" y2="1"><stop stop-color="#ffe677"/><stop offset=".42" stop-color="#ffa900"/><stop offset="1" stop-color="#ffcf00"/></linearGradient>
+      <linearGradient id="hero-flame" x2="0" y2="1"><stop stop-color="#ed0000"/><stop offset=".5" stop-color="#ff0000"/><stop offset="1" stop-color="#ff9900"/></linearGradient>
+    </defs>
+  </svg>
+  <main>
+    <header>
+      <h1>Cartes du jeu</h1>
+      <label for="map">Carte</label>
+      <select id="map">
+        <option value="952">Village</option>
+        <option value="10131">Arène 10131</option>
+        <option value="10132">Arène 10132</option>
+        <option value="10133">Arène 10133</option>
+        <option value="10134">Arène 10134</option>
+      </select>
+    </header>
+    <section id="login-screen" aria-labelledby="login-title">
+      <div class="login-window illustrated login-art-pending">
+        <img class="login-frame" src="/converted/hud/login-frame.png" alt="" decoding="async" fetchpriority="high">
+        <header class="login-banner">
+          <h1 id="login-title"><img src="/brand/dofus-retro-forever.png" alt="Dofus Rétro Forever"></h1>
+        </header>
+        <div class="login-columns">
+          <section class="login-account" aria-label="Connexion">
+            <form id="login" method="post" autocomplete="off">
+              <label>Identifiant <input name="account" required minlength="3" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
+              <label>Mot de passe <input name="password" type="password" required autocomplete="current-password"></label>
+              <button id="login-recover" type="button">Mot de passe oublié ?</button>
+              <button type="submit" aria-label="Connexion locale" disabled>OK</button>
+
+              <div class="login-feedback">
+                <output id="login-status" role="status"></output>
+                <button id="login-reconnect" type="button" aria-describedby="login-status" hidden>Se reconnecter</button>
+              </div>
+            </form>
+            <div class="login-links">
+              <output id="login-online" hidden></output>
+              <button id="login-register" type="button">S’inscrire</button>
+            </div>
+            <div class="login-remember">
+              <label title="Connexion rapide pendant 30 jours sur cet appareil privé"><input id="login-remember" type="checkbox" autocomplete="off">Retenir mon identifiant</label>
+              <button id="login-quick" type="button" hidden>Connexion rapide</button>
+              <button id="login-resume" type="button" hidden>Reprendre</button>
+              <button id="login-accounts" type="button" popovertarget="remembered-accounts" hidden>Mes comptes</button>
+            </div>
+            <div id="remembered-accounts" popover role="dialog" aria-labelledby="accounts-title">
+              <header><strong id="accounts-title">Mes comptes</strong>
+                <button type="button" aria-label="Fermer" popovertarget="remembered-accounts" popovertargetaction="hide">×</button>
+              </header>
+              <ul></ul>
+              <button id="login-add" type="button">+ Ajouter un compte</button>
+            </div>
+            <div id="login-options" popover>
+              <strong>Options avancées</strong>
+              <button type="button" id="login-fullscreen">Plein écran</button>
+              <button id="show-demo" type="button">Voir les cartes de démo</button>
+              <button type="button" popovertarget="login-options" popovertargetaction="hide">Retour</button>
+            </div>
+          </section>
+          <section class="login-news" aria-labelledby="login-news-title" tabindex="0">
+            <h2 id="login-news-title">Nouveautés</h2>
+            <div class="login-discord">
+              <div><strong>Discord</strong><p>Entraide, duels et annonces de la communauté.</p></div>
+              <a href="https://discord.gg/v53kKqF29" target="_blank" rel="noopener noreferrer">Rejoindre le Discord</a>
+            </div>
+            <nav class="login-news-links" aria-label="Site et actualités">
+              <a href="/site/" target="_blank" rel="noopener noreferrer">Voir le site</a>
+              <a href="/site/nouveautes" target="_blank" rel="noopener noreferrer">Notes de mise à jour</a>
+            </nav>
+            <div id="login-news-items"></div>
+          </section>
+        </div>
+        <div class="login-tools">
+          <button type="button" aria-label="Options" popovertarget="login-options"></button>
+          <button type="button" aria-label="Aide" popovertarget="login-help"></button>
+          <button type="button" aria-label="Effacer la saisie" id="login-clear" title="Effacer la saisie"></button>
+        </div>
+        <div id="login-help" popover>
+          <strong>Connexion</strong>
+          <p>Crée ton compte avec « S’inscrire ». Si tu as oublié ton mot de passe, saisis ton identifiant puis clique sur « Mot de passe oublié ? ».</p>
+          <button type="button" popovertarget="login-help" popovertargetaction="hide">Retour</button>
+        </div>
+        <small class="login-version">Projet de fans non officiel. Dofus et ses images appartiennent à Ankama.</small>
+      </div>
+    </section>
+    <script type="module" async src="/login-screen.js"></script>
+    <div id="connection-lost" role="alert" popover="manual" hidden>Connexion perdue, en attente du serveur…</div>
+    <aside id="trip-progress" hidden><span role="status"></span><button type="button" aria-label="Arrêter le trajet">Arrêter</button></aside>
+    <dialog id="world-atlas" aria-labelledby="atlas-title">
+      <header>
+        <strong id="atlas-title">Carte du monde</strong>
+        <button type="button" id="world-arenas">Arènes et donjons</button>
+        <button type="button" id="atlas-close" aria-label="Fermer la carte">×</button>
+      </header>
+      <div id="atlas-window">
+        <canvas aria-label="Carte du monde. Clique ou touche une case pour choisir une destination."></canvas>
+        <div id="atlas-tools">
+          <button type="button" aria-label="Zoom avant">+</button>
+          <button type="button" aria-label="Zoom arrière">−</button>
+          <button type="button" aria-label="Recentrer sur mon personnage" title="Ma position">◎</button>
+        </div>
+        <section id="atlas-go" hidden>
+          <strong></strong>
+          <button type="button" id="atlas-tp">Se téléporter</button>
+          <button type="button" id="atlas-walk">Y aller à pied</button>
+        </section>
+      </div>
+      <footer>
+        <output></output>
+        <form><input type="text" aria-label="Coordonnées de destination" placeholder="−2, 0" maxlength="24" autocomplete="off"><button type="submit">Localiser</button></form>
+      </footer>
+    </dialog>
+    <dialog id="world-picker" aria-labelledby="world-title">
+      <section id="realm-screen">
+        <strong id="realm-account"></strong>
+        <header class="realm-banner">
+          <h1 id="world-title">Choisis un serveur</h1>
+          <span>Accès libre</span><button type="button" class="realm-bevel" id="realm-switch">Retour</button>
+        </header>
+        <div id="realm-list">
+          <form id="realm-search">
+            <label for="realm-query">Chercher un serveur</label>
+            <input id="realm-query" placeholder="Nom ou type" autocomplete="off" maxlength="30">
+            <button type="submit">Ok</button>
+          </form>
+          <div class="realm-table">
+            <div class="realm-head"><span>Nom</span><span>Type</span><span>État</span><span>Communauté</span><span>Population</span></div>
+            <div id="realm-rows"></div>
+            <p id="realm-none" role="status" hidden>Aucun serveur ne correspond à ta recherche.</p>
+          </div>
+          <label class="realm-filter">Afficher uniquement les serveurs en ligne <input type="checkbox" id="realm-online"></label>
+        </div>
+        <div id="realm-cards" hidden></div>
+        <footer>
+          <button type="button" id="world-back">Retour</button>
+          <button type="button" id="world-select">Sélectionner</button>
+        </footer>
+      </section>
+      <section id="realm-detail" role="dialog" aria-modal="true" aria-labelledby="realm-heading" hidden>
+        <div class="realm-sheet">
+          <h2 id="realm-heading">Serveur sélectionné <b></b></h2>
+          <img alt="" class="realm-art">
+          <div class="realm-story">
+            <h3></h3>
+            <p tabindex="0"></p>
+            <button type="button" id="realm-rules" aria-pressed="false">Règles</button>
+          </div>
+          <dl>
+            <dt>État du serveur</dt><dd id="realm-status"></dd>
+            <dt>Population</dt><dd id="realm-population"></dd>
+            <dt>Communauté</dt><dd>Internationale</dd>
+            <dt>Personnages</dt><dd id="realm-count"></dd>
+          </dl>
+          <div class="realm-actions">
+            <button type="button" class="realm-bevel" id="realm-return">Retour</button>
+            <button type="button" class="realm-bevel" id="world-play">Ok</button>
+          </div>
+        </div>
+      </section>
+    </dialog>
+    <section id="resume-screen" aria-labelledby="resume-title" hidden>
+      <div class="resume-card">
+        <strong id="resume-title">Retour en jeu</strong>
+        <p><b class="resume-name"></b><span class="resume-world"></span></p>
+        <div class="resume-track" aria-hidden="true"><i></i></div>
+        <output role="status"></output>
+        <button type="button">Annuler</button>
+      </div>
+    </section>
+    <section id="gateway" aria-labelledby="selection-title" hidden>
+      <div id="selection-panel">
+        <header>
+          <h1 id="selection-title">Choisis ton personnage</h1>
+          <span id="selection-subscription">Accès libre</span>
+        </header>
+        <div id="character-grid" role="group" aria-label="Personnages du compte"></div>
+        <output id="selection-status" role="status"></output>
+        <footer>
+          <button id="selection-logout" type="button">Changer de serveur</button>
+          <button id="enter" type="button">Jouer</button>
+          <button id="create-character" type="button" aria-expanded="false" aria-controls="character-form">Créer un personnage</button>
+        </footer>
+      </div>
+      <dialog id="delete-character" aria-labelledby="delete-character-title">
+        <header id="delete-character-title">Supprimer le personnage</header>
+        <form>
+          <p></p>
+          <label>Réponse secrète <input type="password" autocomplete="off"></label>
+          <output role="status"></output>
+          <footer><button type="submit">Supprimer</button><button type="button" data-cancel>Annuler</button></footer>
+        </form>
+      </dialog>
+      <form id="character-form" hidden autocomplete="off" spellcheck="false">
+        <h1>Crée ton personnage</h1>
+        <select hidden name="breed" required aria-label="Classe"></select>
+        <select hidden name="sex" aria-label="Apparence"><option value="0">Masculine</option><option value="1">Féminine</option></select>
+        <div id="class-wheel"></div>
+        <div class="class-navigation">
+          <button type="button" data-step="-1" aria-label="Classe précédente"></button>
+          <button type="button" data-sex="0" aria-label="Masculin"></button>
+          <button type="button" id="class-star" aria-label="Sorts de classe"></button>
+          <button type="button" data-sex="1" aria-label="Féminin"></button>
+          <button type="button" data-step="1" aria-label="Classe suivante"></button>
+        </div>
+        <dialog id="creation-detail" aria-labelledby="creation-heading">
+          <header><strong id="creation-heading"></strong><button type="button" aria-label="Fermer">×</button></header>
+          <button type="button" id="creation-more" aria-controls="creation-spells" hidden></button>
+          <nav id="creation-spells" aria-label="Sorts de la classe"></nav>
+          <img alt="" hidden><article></article>
+        </dialog>
+        <article id="class-story">
+          <header><img alt=""><strong></strong></header><div></div>
+          <footer><button type="button" id="class-history">Histoire</button><button type="button" id="class-spells">Sorts</button></footer>
+        </article>
+        <canvas id="creation-preview"></canvas>
+        <div id="creation-colors">
+          <strong>Couleurs du personnage</strong>
+          <div class="swatches"></div>
+          <div class="creation-spectrum"><canvas width="256" height="170" aria-label="Nuancier"></canvas><i class="color-marker"></i></div>
+          <button type="button" id="creation-reset" aria-label="Réinitialiser les couleurs">×</button>
+          <button type="button" id="creation-random" aria-label="Couleurs aléatoires"></button>
+          <input type="range" min="0" max="100" value="50" aria-label="Luminosité">
+        </div>
+        <label class="creation-level"><span>Niveau (1 à 200)</span><input name="level" type="number" min="1" max="200" value="200" required></label>
+        <button type="button" id="creation-back">Retour</button>
+        <label class="creation-name">Nom du personnage<input name="hero-alias" required minlength="3" maxlength="20" pattern="[A-Za-z\-]{3,20}" title="3 à 20 lettres sans accent, tiret autorisé" autocomplete="off" autocorrect="off" autocapitalize="off"></label>
+        <button type="button" id="random-name" aria-label="Nom aléatoire"></button>
+        <button type="submit">Valider</button>
+        <output role="status"></output>
+      </form>
+    </section>
+    <div id="game-view">
+      <section id="chat" aria-label="Chat" hidden>
+        <svg width="0" height="0" aria-hidden="true" class="chat-art">
+          <defs>
+            <linearGradient id="chat-steel" x2="0" y2="1" gradientTransform="rotate(45 .5 .5)">
+              <stop stop-color="#ac916d"/><stop offset=".5" stop-color="#fffbe2"/><stop offset="1" stop-color="#c8ad82"/>
+            </linearGradient>
+            <linearGradient id="chat-lime" x2="0" y2="1">
+              <stop stop-color="#ffef85"/><stop offset="1" stop-color="#80b229"/>
+            </linearGradient>
+            <g id="chat-blade" stroke="#301906" stroke-width="1.3" stroke-linejoin="round">
+              <path d="M11 28 32 6 41 3 38 12 16 33Z" fill="url(#chat-steel)"/>
+              <path d="m14 30 25-25" stroke="#fffce6"/>
+              <path d="M3 38 11 30 7 26 9 23 21 35 18 38 14 34 6 42 2 42 1 39Z" fill="#f4aa27"/>
+            </g>
+            <symbol id="chat-duel" viewBox="0 0 44 44">
+              <use href="#chat-blade"/><use href="#chat-blade" transform="translate(44 0) scale(-1 1)"/>
+            </symbol>
+            <symbol id="chat-bubbles" viewBox="0 0 48 36">
+              <g stroke="#393226" stroke-width="1.4" fill="#f6f2e5" stroke-linejoin="round">
+                <path d="M15 9C2 9-2 21 8 26L2 33Q12 33 17 29L30 26Z"/>
+                <path d="M13 23C2 11 15 2 29 2 50 2 54 27 30 28L15 32 19 26Z"/>
+              </g>
+              <path d="M21 15h.1m7 0h.1m7 0h.1" stroke="#514a3c" stroke-linecap="round" stroke-width="4"/>
+            </symbol>
+            <symbol id="chat-loss" viewBox="0 0 32 32">
+              <g stroke="#41521f" stroke-width="1.7" stroke-linejoin="round">
+                <path fill="url(#chat-lime)" d="M10 24Q1 23 3 15C6-1 26-1 29 15Q31 23 22 24L20 28H12Z"/>
+                <path d="M15 25v3m3-3v3M15 22l1-2 1 2" fill="none"/>
+              </g>
+              <g fill="#354521"><circle cx="10" cy="16" r="3"/><circle cx="22" cy="16" r="3"/></g>
+            </symbol>
+            <symbol id="chat-cast" viewBox="0 0 32 32">
+              <path fill="#735630" stroke="#402a11" stroke-linejoin="round" d="M2 28 7 23 6 19 9 20 19 10 15 8 30 3 25 17 23 13 12 23 13 26 9 25 4 30Z"/>
+            </symbol>
+            <symbol id="chat-presence" viewBox="0 0 32 32">
+              <g fill="#629514" stroke="#fff9c6" stroke-width="1.2">
+                <circle cx="22" cy="10" r="6"/><path d="M14 25Q14 14 22 14T31 25Z"/>
+                <circle cx="11" cy="12" r="7"/><path d="M1 29Q1 18 11 18T21 29Z"/>
+              </g>
+            </symbol>
+            <symbol id="chat-gain" viewBox="0 0 32 32">
+              <path fill="url(#chat-lime)" stroke="#426122" stroke-linejoin="round" stroke-width="2" d="M12 4H20V12H28V20H20V28H12V20H4V12H12Z"/>
+            </symbol>
+          </defs>
+        </svg>
+        <button id="chat-resize" type="button" aria-controls="chat-logs" aria-expanded="true" aria-label="Replier le chat" hidden>
+          <svg aria-hidden="true" viewBox="0 0 20 34" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="3">
+            <path d="M7 4h6M7 30h6" opacity=".65"/><path d="M13 11l-6 6 6 6"/>
+          </svg>
+        </button>
+        <div id="chat-grip" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Largeur du chat" aria-controls="chat-logs" title="Glisse pour régler la largeur du chat"></div>
+        <div id="chat-logs">
+          <section class="chat-panel chat-combat" aria-label="Journal de combat">
+            <header>
+              <div id="chat-filters" role="group" aria-label="Filtres des canaux"></div>
+              <div id="chat-tools" role="group" aria-label="Outils du chat">
+                <button id="chat-search-toggle" type="button" aria-expanded="false" aria-controls="chat-search" title="Rechercher dans le chat"><img src="/converted/hud/search.svg" alt="Rechercher dans le chat"></button>
+                <button id="chat-clear" type="button" title="Effacer le chat"><img src="/converted/hud/redtrash.svg" alt="Effacer le chat"></button>
+                <button id="chat-side" type="button" title="Déplacer le chat à droite" aria-label="Déplacer le chat à droite"></button>
+                <button id="chat-fold" type="button" aria-controls="chat-logs" title="Replier le chat en bas" aria-label="Replier le chat en bas"></button>
+              </div>
+            </header>
+            <input id="chat-search" type="search" aria-label="Rechercher dans le chat" placeholder="Rechercher dans le chat" hidden>
+            <ol id="fight-messages" role="log" aria-label="Événements du combat"></ol>
+          </section>
+          <section class="chat-panel chat-discussion" aria-label="Discussion">
+            <header>
+              <svg aria-hidden="true"><use href="#chat-bubbles"/></svg>
+              <output id="chat-online" hidden></output>
+              <button id="chat-expand" type="button" aria-controls="chat-logs" title="Déplier le chat" aria-label="Déplier le chat"></button>
+            </header>
+            <ol id="messages" role="log" aria-label="Messages"></ol>
+            <form id="chat-form">
+              <label class="chat-picker">
+                <span aria-hidden="true">/s</span>
+                <select id="chat-channel" aria-label="Canal d’envoi"></select>
+              </label>
+              <input id="chat-input" aria-label="Message" maxlength="220" autocomplete="off">
+              <button type="submit" class="chat-submit" title="Envoyer" aria-label="Envoyer">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 9h11L9 5l3-3 10 10-10 10-3-3 4-4H2Z"/></svg>
+              </button>
+            </form>
+          </section>
+        </div>
+      </section>
+      <template id="turn-artwork">
+        <div id="turn-illustration" hidden>
+          <svg viewBox="0 0 1364 620" aria-hidden="true">
+            <defs>
+              <radialGradient id="turn-paper">
+                <stop stop-color="#fff1d0"/><stop offset="1" stop-color="#f2d6aa"/>
+              </radialGradient>
+              <linearGradient id="turn-wood" x2="0" y2="1">
+                <stop stop-color="#502f1c"/><stop offset="1" stop-color="#2a170f"/>
+              </linearGradient>
+              <linearGradient id="turn-life">
+                <stop stop-color="#ff9c00"/><stop offset="1" stop-color="#ffdf00"/>
+              </linearGradient>
+              <linearGradient id="turn-gold">
+                <stop stop-color="#ff9c00"/><stop offset="1" stop-color="#ffdf00"/>
+              </linearGradient>
+              <g id="turn-blade" stroke="#321608" stroke-width="4" stroke-linejoin="round">
+                <path fill="#fff8e8" d="M532 161l17 6 49 46-10 10-51-43Z"/>
+                <path fill="#d5bca5" stroke="none" d="M536 167l56 51-4 4-49-43Z"/>
+                <path fill="url(#turn-gold)" d="M589 221l8-8 18 16a8 8 0 1 1-9 9Z"/>
+                <path fill="#ffbd08" d="M579 229l27-27 7 7-27 27Z"/>
+              </g>
+            </defs>
+            <path fill="url(#turn-paper)" stroke="#452816" stroke-width="10" d="M280 136H1203L1322 313 1208 462H280Z"/>
+            <path fill="url(#turn-wood)" d="M280 148H1196L1270 257H280Z"/>
+            <path fill="none" stroke="#704c31" stroke-width="4" d="M280 265H1276M280 450H1202L1306 313 1197 146H280"/>
+            <path fill="url(#turn-gold)" stroke="#3c200e" stroke-width="6" d="M1286 292l18 21-18 21-18-21Z"/>
+            <use href="#turn-blade"/><use href="#turn-blade" transform="translate(1148 0) scale(-1 1)"/>
+            <path fill="#f11e05" stroke="#39190c" stroke-width="6" d="M578 434Q543 409 546 392C548 374 568 370 578 384C590 368 610 376 610 394Q610 409 578 434Z"/>
+            <path fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" d="M555 394q0-6 7-9"/>
+            <rect x="622" y="389" width="577" height="34" rx="17" fill="#603e2a" stroke="#30170b" stroke-width="6"/>
+            <rect class="turn-fill" x="626" y="393" width="0" height="26" rx="13" fill="url(#turn-life)"/>
+            <circle cx="280" cy="338" r="254" fill="#ffe9ae" stroke="#412312" stroke-width="12"/>
+            <circle cx="280" cy="338" r="241" fill="#84511e" stroke="url(#turn-gold)" stroke-width="7"/>
+          </svg>
+          <div class="turn-portrait"></div>
+          <strong></strong><span></span>
+        </div>
+      </template>
+      <div id="game-stage">
+        <div id="board" aria-label="Carte du jeu">
+          <div id="edge-lesson" hidden role="note">
+            <i class="lesson-arrow" aria-hidden="true"></i>
+            <p><b>Plus besoin de soleil !</b><span></span></p>
+          </div>
+          <div id="map-edge-arrow" hidden aria-hidden="true">
+            <svg viewBox="0 0 64 64" width="100%" height="100%">
+              <defs>
+                <linearGradient id="exit-gold" x2="0" y2="1">
+                  <stop stop-color="#ffe371"/><stop offset=".46" stop-color="#ffad16"/><stop offset="1" stop-color="#ef6803"/>
+                </linearGradient>
+              </defs>
+              <path d="M6 22 Q6 19 10 19 H31 V9 Q31 4 35 7 L58 28 Q62 31 58 35 L35 56 Q31 59 31 54 V44 H10 Q6 44 6 40Z"
+                    fill="url(#exit-gold)" stroke="#623009" stroke-width="3.3" stroke-linejoin="round"/>
+              <path d="M9 34 L12 39 H35 V50 L56 32 L34 54 V42 H10Z" fill="#be4800"/>
+              <path d="M10 26 V23 H35 V12 L54 29 L38 18 V26Z" fill="#fff3aa"/>
+            </svg>
+          </div>
+        </div>
+        <aside id="map-location" hidden><span id="map-region"></span><span id="map-coordinates"></span></aside>
+        <div id="active-bonuses" role="group" aria-label="Bonus en cours" hidden></div>
+        <div id="game-tools">
+          <template id="weather-tools">
+            <div id="weather-tabs" role="group" aria-label="Météo locale">
+              <button id="weather-toggle" type="button" aria-expanded="true" aria-label="Réduire la météo">
+                <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"><path d="m9 5 7 7-7 7"/></svg>
+              </button>
+              <div id="weather-clock">
+                <output for="weather-hour"></output>
+                <input id="weather-hour" type="range" min="0" max="1439" step="1" value="720" aria-label="Heure de la simulation">
+                <button type="button" id="weather-auto" title="Revenir à l’heure et à la météo automatiques">Auto</button>
+                <button type="button" id="weather-apply" hidden>Appliquer à tous</button>
+                <div id="weather-storm" hidden>
+                  <strong id="storm-stage"></strong>
+                  <input id="storm-age" type="range" min="0" max="1800" step="1" value="0" aria-label="Déroulé de l’orage">
+                </div>
+              </div>
+              <button type="button" data-weather="night" aria-label="Nuit"><svg aria-hidden="true" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="#a8c5fb" stroke="#344679" d="M16 2A10 10 0 1 0 22 16Q14 19 11 12T16 2Z"/><path fill="#ffca2e" stroke="none" d="M18 4l1 3 3 1-3 1-1 3-1-3-3-1 3-1Z"/></svg><span>Nuit</span></button>
+              <button type="button" data-weather="day" aria-label="Jour"><svg aria-hidden="true" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g stroke="#b16a0a" fill="#ffce30"><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6m12.8 12.8L20 20M4 20l1.6-1.6M18.4 5.6L20 4"/><circle cx="12" cy="12" r="6.5"/></g></svg><span>Jour</span></button>
+              <button type="button" data-weather="nightRain" aria-label="Pluie nuit"><svg aria-hidden="true" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(9 0) scale(.6)"><path fill="#a8c5fb" stroke="#344679" d="M16 2A10 10 0 1 0 22 16Q14 19 11 12T16 2Z"/><path fill="#ffca2e" stroke="none" d="M18 4l1 3 3 1-3 1-1 3-1-3-3-1 3-1Z"/></g><path fill="#9daed6" stroke="#506380" d="M5 16a3.5 3.5 0 0 1 0-7A6 6 0 0 1 16 8a4 4 0 1 1 2 8Z"/><path stroke="#2280d1" d="M7 18l-2 4m7-4-2 4m7-4-2 4"/></svg><span>Pluie nuit</span></button>
+              <button type="button" data-weather="rain" aria-label="Pluie jour"><svg aria-hidden="true" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g transform="translate(9 0) scale(.6)"><g stroke="#b16a0a" fill="#ffce30"><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l1.6 1.6m12.8 12.8L20 20M4 20l1.6-1.6M18.4 5.6L20 4"/><circle cx="12" cy="12" r="6.5"/></g></g><path fill="#eef5ff" stroke="#506380" d="M5 16a3.5 3.5 0 0 1 0-7A6 6 0 0 1 16 8a4 4 0 1 1 2 8Z"/><path stroke="#2280d1" d="M7 18l-2 4m7-4-2 4m7-4-2 4"/></svg><span>Pluie jour</span></button>
+              <button type="button" data-weather="gust" aria-label="Bourrasque"><svg aria-hidden="true" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path stroke="#38827e" fill="none" d="M3 8h10a3 3 0 1 0-3-3M1 12h18a3 3 0 1 0-2.3-5M5 16h9a3 3 0 1 1-3 3"/></svg><span>Bourrasque</span></button>
+              <button type="button" data-weather="overcast" aria-label="Ciel gris"><svg aria-hidden="true" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="#c3ccd6" stroke="#6d7c90" transform="translate(5.5 -4) scale(.82)" d="M5 16a3.5 3.5 0 0 1 0-7A6 6 0 0 1 16 8a4 4 0 1 1 2 8Z"/><path fill="#9aa8b8" stroke="#506380" transform="translate(-1 4.5) scale(1)" d="M5 16a3.5 3.5 0 0 1 0-7A6 6 0 0 1 16 8a4 4 0 1 1 2 8Z"/></svg><span>Ciel gris</span></button>
+              <button type="button" data-weather="distant" aria-label="Orage au loin"><svg aria-hidden="true" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="#8c9bb0" stroke="#506380" transform="translate(0 -3)" d="M5 16a3.5 3.5 0 0 1 0-7A6 6 0 0 1 16 8a4 4 0 1 1 2 8Z"/><path stroke="#85530e" stroke-width="1.3" fill="#ffce22" d="M12.5 13.5h2.6l-2 2.6h1.6l-4.4 4 1.1-3.3H9.8Z"/><path stroke="#6d7c90" fill="none" d="M3 22q2.5-1.6 5 0M16 22q2.5-1.6 5 0"/></svg><span>Orage au loin</span></button>
+              <button type="button" data-weather="storm" aria-label="Orage"><svg aria-hidden="true" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path fill="#7286a6" stroke="#506380" d="M5 16a3.5 3.5 0 0 1 0-7A6 6 0 0 1 16 8a4 4 0 1 1 2 8Z"/><path stroke="#85530e" fill="#ffce22" d="M12 11h5l-4 5h3l-8 7 2-6H7Z"/></svg><span>Orage</span></button>
+              <button type="button" data-weather="snow" aria-label="Neige"><svg aria-hidden="true" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><g stroke="#318abc" fill="none"><path transform="rotate(0 12 12)" d="M12 1v22M9 3l3 3 3-3M9 21l3-3 3 3"/><path transform="rotate(60 12 12)" d="M12 1v22M9 3l3 3 3-3M9 21l3-3 3 3"/><path transform="rotate(120 12 12)" d="M12 1v22M9 3l3 3 3-3M9 21l3-3 3 3"/></g></svg><span>Neige</span></button>
+              <button type="button" id="weather-mist" aria-label="Brume" aria-pressed="false" title="Brume locale · Auto rétablit la brume de la carte"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke-linecap="round" stroke-width="2.3"><path stroke="#7aaeb7" d="M3 8h9a3 3 0 1 0-3-3M6 16h14M3 20h10"/><path stroke="#527987" d="M2 12h17a2.5 2.5 0 1 0-2.5-2.5M16 8h1"/></svg><span>Brume</span></button>
+              <button type="button" id="weather-camera" aria-label="Caméra" aria-pressed="false" hidden><svg aria-hidden="true" viewBox="0 0 24 24" stroke="#584022" stroke-width="1.6" stroke-linejoin="round"><path fill="#ffba48" d="M2 7h5l1.8-3h6.4L17 7h5v13H2Z"/><circle cx="12" cy="13" r="4.6" fill="#67c2d4"/><path stroke="#fff" stroke-linecap="round" d="M10 12.5q.2-1.2 1.6-1.6"/><circle cx="19" cy="9.5" r="1" fill="#fff" stroke="none"/></svg><span class="weather-last">Caméra</span></button>
+              <div id="weather-compare" role="group" aria-label="Comparer les graphismes">
+                <button type="button" data-render="original" aria-pressed="false" title="Décors d’origine en 4:3, sans météo">Avant</button>
+                <button type="button" data-render="current" aria-pressed="true" title="Rétablir les graphismes et la météo">Après</button>
+              </div>
+              <div id="weather-fps" title="Images rendues par seconde">— FPS</div>
+            </div>
+          </template>
+          <button id="map-settings" type="button" data-menu-art="options" popovertarget="map-settings-panel" aria-label="Options du jeu" title="Options"><span>Options</span></button>
+          <button id="map-help" type="button" data-menu-art="help" popovertarget="map-help-panel" aria-label="Aide du jeu" title="Aide"><span>Aide</span></button>
+          <button id="disconnect" type="button" data-menu-art="disconnect" aria-label="Menu principal" title="Menu principal" aria-haspopup="dialog" aria-controls="game-session-menu"><span>Menu principal</span></button>
+          <button id="top-tools-toggle" type="button" hidden aria-expanded="true" aria-controls="map-location map-settings map-help disconnect" aria-label="Masquer la barre du haut">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 15 7-7 7 7"/></svg>
+          </button>
+        </div>
+        <div id="map-settings-panel" class="map-popover" popover>
+          <header>Options<button type="button" class="opts-close" popovertarget="map-settings-panel" popovertargetaction="hide" aria-label="Fermer"></button></header>
+          <nav class="opts-tabs"><button aria-pressed="true">Général</button><button aria-pressed="false">Audio</button><button aria-pressed="false">Affichage</button><button aria-pressed="false">Optimisations</button><button aria-pressed="false" aria-controls="gamepad-settings">Expérimental</button></nav>
+          <section>
+            <strong>Combat</strong>
+            <label><input id="combat-glow" type="checkbox">Afficher une aura sur son personnage en combat</label>
+            <label><input id="cell-selection" type="checkbox">Activer la sélection par case des combattants</label>
+            <label><input id="show-fixed" type="checkbox" checked>Afficher les résistances fixes</label>
+            <label><input id="spell-self" type="checkbox" checked>Utiliser le clic droit pour s’auto-cibler avec un sort</label>
+            <label><input id="background-notifications" type="checkbox">Notifications en arrière-plan</label>
+            <label><input id="show-login-ip" type="checkbox">Afficher mon adresse IP dans les messages de connexion</label>
+            <div id="touch-options" hidden>
+              <strong>Écran tactile</strong>
+              <label><input id="touch-double-attack" type="checkbox" checked>Double appui sur une attaque : viser l’ennemi le plus proche</label>
+              <label><input id="touch-double-self" type="checkbox" checked>Double appui sur un sort de soutien : le lancer sur soi</label>
+            </div>
+            <strong>Compte</strong>
+            <div class="opts-actions">
+              <button type="button" data-account="P">Changer de mot de passe</button>
+              <button type="button" data-account="R">Code de récupération</button>
+              <span id="account-address">E-mail · …</span>
+              <button type="button" data-account="M">Changer d’e-mail</button>
+            </div>
+            <div class="opts-actions opts-tools">
+              <button type="button" data-tool="cache">Vider le cache</button>
+              <button type="button" data-tool="keys">Clavier et souris</button>
+            </div>
+            <strong>Carte</strong>
+            <label><input id="map-grid" type="checkbox">Afficher la grille</label>
+            <label title="Maintiens le clic gauche et glisse rapidement le décor. Glisse vers le haut pour aller au sud."><input id="mouse-map-swipe" type="checkbox" checked>Changer de carte par glisser de souris</label>
+            <label><input id="map-show-location" type="checkbox" checked>Afficher les coordonnées</label>
+            <label><input id="map-transparency" type="checkbox">Afficher les joueurs en transparence</label>
+            <label><input id="map-monster-groups" type="checkbox">Afficher tous les monstres d’un groupe</label>
+            <label><input id="spell-sight" type="checkbox" checked>Mettre en valeur les cases ciblables</label>
+            <strong>Points de vie</strong>
+            <label><input id="health-bars" type="checkbox" checked>Afficher les PV en barre au survol</label>
+            <label><input id="animate-health" type="checkbox" checked>Animer les variations de PV</label>
+          </section>
+          <section hidden id="audio-settings">
+            <div class="audio-mixer">
+              <label for="volume-music">Musiques</label>
+              <div class="volume-meter">
+                <input type="range" id="volume-music" min="0" max="100" value="60" aria-label="Volume · Musiques">
+              </div>
+              <input type="checkbox" class="channel-switch" id="map-music" checked aria-label="Musiques">
+              <label for="volume-effects">Sons</label>
+              <div class="volume-meter">
+                <input type="range" id="volume-effects" min="0" max="100" value="100" aria-label="Volume · Sons">
+              </div>
+              <input type="checkbox" class="channel-switch" id="map-effects" checked aria-label="Sons">
+              <label for="volume-ambient">Sons d'ambiance</label>
+              <div class="volume-meter">
+                <input type="range" id="volume-ambient" min="0" max="100" value="60" aria-label="Volume · Sons d'ambiance">
+              </div>
+              <input type="checkbox" class="channel-switch" id="map-ambient" checked aria-label="Sons d'ambiance">
+              <label for="volume-footsteps">Bruits de pas</label>
+              <div class="volume-meter">
+                <input type="range" id="volume-footsteps" min="0" max="100" value="25" aria-label="Volume · Bruits de pas">
+              </div>
+              <input type="checkbox" class="channel-switch" id="map-footsteps" checked aria-label="Bruits de pas">
+            </div>
+            <label><input type="checkbox" id="sound-guild">Jouer un son lors des messages de guilde</label>
+            <label><input type="checkbox" id="sound-turn" checked>Jouer un son au début de son tour en combat</label>
+            <label><input type="checkbox" id="sound-achievement" checked>Jouer un son lorsqu'un succès est déverrouillé</label>
+            <button id="game-sound" type="button" aria-pressed="true" title="Activer ou couper les bruitages">Son</button>
+            <label class="restore-audio"><input id="map-audio" type="checkbox" checked>Réactiver le son du jeu</label>
+          </section>
+          <section hidden id="display-settings" tabindex="0" aria-label="Affichage">
+            <strong><label for="spell-pack">Icônes de sorts</label></strong>
+            <select id="spell-pack">
+              <option value="classic">Classique (Noir et blanc)</option><option value="default" selected>Par défaut</option><option value="contrast">Contrasté</option>
+            </select>
+            <strong>Écran</strong>
+            <label class="screen-choice">Qualité graphique<select id="render-quality">
+              <option value="low">Faible</option><option value="medium">Moyenne</option><option value="high" selected>Haute</option>
+            </select></label>
+            <label class="screen-choice">Fluidité<select id="frame-limit">
+              <option value="display" selected>Fréquence de l’écran</option><option value="60">60 FPS</option>
+            </select></label>
+            <label class="screen-choice">Style d'affichage<select id="screen-style">
+              <option value="classic">Classique (4/3)</option><option value="modern" selected>Moderne (16/9)</option>
+            </select></label>
+            <div class="display-children">
+              <label><input type="checkbox" id="dark-chat">Appliquer le mode sombre sur le chat</label>
+              <label><input type="checkbox" id="limit-chat" checked>Limiter la largeur du chat sur un grand écran</label>
+            </div>
+            <strong>Carte</strong>
+            <label><input type="checkbox" id="day-night" checked>Activer le cycle jour/nuit sur les cartes</label>
+            <label><input type="checkbox" id="player-auras" checked>Afficher les auras des joueurs</label>
+            <strong>Combat</strong>
+            <label><input type="checkbox" id="combat-chat" checked>Afficher les infos de combat dans le chat</label>
+            <label><input type="checkbox" id="illustrated-chat">Afficher le journal de combat illustré</label>
+            <label><input type="checkbox" id="turn-art" checked>Illustration en début de tour</label>
+            <label class="kelav-only"><input type="checkbox" id="crowd-reactions" checked>Afficher les réactions des spectateurs</label>
+            <label><input type="checkbox" id="damage-colors" checked>Afficher la couleur des dégâts</label>
+            <label><input type="checkbox" id="colored-tactics" checked>Utiliser le mode tactique coloré</label>
+            <div class="display-children">
+              <label><input type="checkbox" id="forever-tactics">Utiliser le plateau Forever</label>
+            </div>
+            <label><input type="checkbox" id="display-points" checked>Afficher les valeurs au-dessus des personnages</label>
+            <div class="display-children">
+              <label class="point-choice">Style des valeurs<select id="point-style">
+                <option value="classic">Classique</option><option value="advanced" selected>Avancé</option>
+              </select></label>
+              <label><input type="checkbox" id="group-hits" checked>Regrouper les dégâts</label>
+            </div>
+          </section>
+          <div class="display-rail">
+            <button type="button" aria-label="Défiler vers le haut"></button>
+            <input type="range" aria-label="Défilement des options d'affichage" min="0" max="1000" value="0">
+            <button type="button" aria-label="Défiler vers le bas"></button>
+          </div>
+          <section hidden id="optimizations">
+            <strong>Optimisations</strong>
+            <label><input type="checkbox" id="opt-spells">Masquer les animations de sorts</label>
+            <label><input type="checkbox" id="opt-hit">Masquer les réactions aux dégâts</label>
+            <label><input type="checkbox" id="opt-critical">Masquer l’animation des coups critiques</label>
+            <label><input type="checkbox" id="opt-death">Masquer les animations de mort</label>
+            <label><input type="checkbox" id="opt-points">Masquer les points au-dessus des personnages</label>
+            <label><input type="checkbox" id="opt-timeline">Masquer la timeline</label>
+            <label><input type="checkbox" id="opt-emotes">Masquer les émotes et les smileys</label>
+            <label><input type="checkbox" id="opt-lightning">Adoucir les éclairs d’orage</label>
+          </section>
+          <section hidden id="gamepad-settings" aria-label="Manette de jeu">
+            <div class="pad-controls">
+              <label class="pad-title"><input type="checkbox" id="gamepad-enabled">Activer la manette</label>
+              <div id="gamepad-device" role="status">Aucune manette détectée</div>
+              <select id="gamepad-choice" hidden aria-label="Manette à utiliser"></select>
+              <svg class="pad-diagram" viewBox="0 0 220 104" aria-hidden="true">
+                <path d="M37 18 Q43 3 55 5 H75 L83 18 M137 18 L145 5 H165 Q177 3 183 18" fill="#514a3c" stroke="#362f26" stroke-width="2"/>
+                <path d="M42 16 Q55 12 70 14 L86 19 H134 L150 14 Q183 10 191 33 L207 80 Q211 101 193 100 Q181 99 161 76 L147 71 H73 L59 76 Q39 99 27 100 Q9 101 13 80 L29 33 Q32 20 42 16Z" fill="#a29674" stroke="#514a3c" stroke-width="2.5"/>
+                <path d="M45 16 Q55 13 70 15 L86 20 H134 L150 15 Q181 11 189 33 L203 77 Q207 95 192 94 Q183 93 164 70 L147 66 H73 L56 70 Q37 93 28 94 Q13 95 17 77 L31 33 Q34 21 45 16Z" fill="#f3edcf" stroke="#fff9e4" stroke-width="1.5"/>
+                <g fill="#615844" stroke="#3f382c" stroke-width="1.5">
+                  <circle cx="55" cy="41" r="17"/><circle cx="130" cy="60" r="17"/>
+                  <circle class="pad-stick" data-pad="10" cx="55" cy="41" r="11"/>
+                  <circle class="pad-stick" data-pad="11" cx="130" cy="60" r="11"/>
+                  <path data-pad="12" d="M82 57V45H92V57Z"/><path data-pad="13" d="M82 63V75H92V63Z"/>
+                  <path data-pad="14" d="M84 55H72V65H84Z"/><path data-pad="15" d="M90 55H102V65H90Z"/>
+                  <rect x="83" y="30" width="13" height="6" rx="3" data-pad="8"/>
+                  <rect x="124" y="30" width="13" height="6" rx="3" data-pad="9"/>
+                  <circle data-pad="0" cx="164" cy="54" r="8" fill="#529429"/>
+                  <circle data-pad="1" cx="178" cy="40" r="8" fill="#c4422c"/>
+                  <circle data-pad="2" cx="150" cy="40" r="8" fill="#3972aa"/>
+                  <circle data-pad="3" cx="164" cy="26" r="8" fill="#bf7c08"/>
+                </g>
+                <rect x="82" y="55" width="10" height="10" fill="#615844"/>
+                <g fill="white" text-anchor="middle" font-family="Verdana" font-size="10" font-weight="bold">
+                  <text x="164" y="57">A</text><text x="178" y="43">B</text><text x="150" y="43">X</text><text x="164" y="29">Y</text>
+                </g>
+              </svg>
+              <div class="pad-sticks"><span title="En combat, choisis une case puis valide avec Interagir. Retour annule le trajet.">Stick gauche<b>Marche · PM</b></span><span title="Déplace le curseur librement, même dans les menus.">Stick droit<b>Curseur</b></span></div>
+              <label class="pad-slider">Zone morte<output for="gamepad-zone">20 %</output>
+                <input type="range" id="gamepad-zone" min="10" max="40" step="1" value="20"></label>
+              <label class="pad-slider">Sensibilité<output for="gamepad-speed">100 %</output>
+                <input type="range" id="gamepad-speed" min="50" max="200" step="5" value="100"></label>
+              <label class="pad-snap"><input type="checkbox" id="gamepad-snap" checked>Aimanter le curseur aux cases</label>
+            </div>
+            <div class="pad-mapping">
+              <div class="pad-title">Raccourcis</div>
+              <p>Choisis une action, puis appuie sur le bouton de la manette à lui attribuer.</p>
+              <div id="gamepad-bindings"></div>
+              <p id="gamepad-message" role="status"></p>
+            </div>
+          </section>
+          <footer class="opts-foot"><button id="opts-reset" class="opts-button">Défaut</button><button id="gamepad-reset" class="opts-button" hidden>Réinitialiser</button><button id="gamepad-save" class="opts-button" hidden>Enregistrer</button><button class="opts-button" popovertarget="map-settings-panel" popovertargetaction="hide">Fermer</button></footer>
+          <dialog id="shortcut-reset" aria-labelledby="shortcut-reset-title" aria-describedby="shortcut-reset-warning">
+            <header id="shortcut-reset-title">Rétablir les raccourcis par défaut ?</header>
+            <form method="dialog">
+              <p id="shortcut-reset-warning">Tu vas remplacer toutes tes touches personnalisées, y compris celles des sorts et des objets. Les changements seront enregistrés quand tu cliqueras sur « Valider ».</p>
+              <div class="opts-buttons">
+                <button value="yes">Oui</button>
+                <button value="no" autofocus>Non</button>
+              </div>
+            </form>
+          </dialog>
+          <dialog id="settings-detail" aria-labelledby="settings-title">
+            <header><span id="settings-title"></span><button type="button" class="opts-close" aria-label="Fermer"></button></header>
+            <form method="dialog" autocomplete="off" novalidate>
+              <div id="settings-fields"></div>
+              <p id="settings-message" role="status"></p>
+              <div class="opts-buttons">
+                <button type="submit">Valider</button>
+                <button type="button" id="settings-back">Annuler</button>
+              </div>
+            </form>
+          </dialog>
+        </div>
+        <div id="map-help-panel" class="map-popover" popover>
+          <strong>Aide du jeu</strong>
+          <button id="spectate-open" type="button" hidden popovertarget="map-help-panel" popovertargetaction="hide">Combats en cours</button>
+          <p>Clique sur le sol pour te déplacer. À partir de trois cases, ton personnage court.</p>
+          <p>Survole un personnage pour voir son nom. Clique dessus pour ouvrir ses actions.</p>
+          <p class="kelav-only">Pour t’entraîner, clique sur le Poutch du village. En combat, sélectionne un sort puis sa cible.</p>
+          <p class="hakef-only">Pour combattre, clique sur un groupe de monstres. En combat, sélectionne un sort puis sa cible. À Incarnam, l’épouvantail te laisse essayer tes sorts sans risque.</p>
+          <button type="button" popovertarget="map-help-panel" popovertargetaction="hide">Retour au jeu</button>
+        </div>
+        <button id="spectators-eye" type="button" aria-label="Spectateurs" aria-controls="spectators-list" aria-expanded="false" hidden>
+          <svg viewBox="0 0 100 100" aria-hidden="true"><path fill="#fff" d="M16 50Q50 8 84 50Q50 92 16 50Z"/><circle cx="50" cy="50" r="13" fill="#d9590b"/><circle cx="50" cy="50" r="5.5" fill="#3a2a10"/><circle cx="54.5" cy="45.5" r="2.5" fill="#fff"/></svg>
+          <small hidden></small>
+        </button>
+        <section id="spectators-list" aria-label="Liste des spectateurs" hidden><header></header><ul></ul></section>
+        <output id="spectators-toast" role="status" hidden></output>
+        <output id="assault-alert" role="alert" hidden>Tu es entré en combat !</output>
+        <button id="smileys-toggle" type="button" aria-label="Smileys et émotes" aria-expanded="false" aria-controls="smileys-panel" title="Smileys et émotes" data-menu-art="smileys" hidden><span>Smileys et émotes</span></button>
+        <section id="smileys-panel" aria-label="Smileys et émotes" hidden>
+          <button id="smileys-sound" type="button" aria-label="Son des émotes" aria-pressed="true" title="Couper le son des émotes"></button>
+        </section>
+        <dialog id="alignment-panel" aria-labelledby="alignment-title">
+          <header><strong id="alignment-title">Conquête et Traque</strong><button type="button" aria-label="Fermer">×</button></header>
+          <img class="camp-banner" alt="">
+          <dl><dt>Grade</dt><dd>–</dd><dt>Balance</dt><dd>–</dd></dl>
+          <nav aria-label="Conquête">
+            <button type="button" aria-controls="camp-stats" aria-pressed="true">Statistiques</button>
+            <button type="button" aria-controls="camp-regions" aria-pressed="false">Régions</button>
+            <button type="button" aria-controls="camp-defense" aria-pressed="false">Défendre</button>
+          </nav>
+          <div class="camp-mode"><span></span><img alt=""></div>
+          <section id="camp-stats">
+            <div class="camp-gauges">
+              <label for="camp-honor">Points d'honneur</label>
+              <div><progress id="camp-honor"></progress><button type="button" aria-label="Détail de l’honneur">?</button></div>
+              <label for="camp-disgrace">Points de déshonneur</label>
+              <div><progress id="camp-disgrace"></progress><button type="button" aria-label="Sanctions liées à tes points de déshonneur">?</button></div>
+              <strong>Modificateurs en zones alignées</strong>
+            </div>
+            <table>
+              <thead><tr><th>Type</th><th>Bonus</th></tr></thead>
+              <tbody>
+                <tr><th>Expérience</th><td>–</td></tr>
+                <tr><th>Récolte</th><td>–</td></tr>
+                <tr><th>Butin</th><td>–</td></tr>
+              </tbody>
+            </table>
+            <footer><button type="button" hidden></button></footer>
+            <h3>Recherche de traque</h3>
+            <div class="camp-hunt">
+              <img alt="" hidden>
+              <strong>Ton commanditaire :</strong>
+              <span></span>
+              <button type="button">Démarrer une recherche</button>
+            </div>
+          </section>
+          <section id="camp-regions" hidden>
+            <h3>Territoires</h3><p></p>
+            <div class="camp-list"><table><thead><tr><th>Région</th><th>Alignement</th></tr></thead><tbody></tbody></table></div>
+          </section>
+          <section id="camp-defense" hidden>
+            <h3>Défense de prisme</h3><p></p>
+            <button type="button" hidden>Rejoindre la défense</button>
+          </section>
+          <output role="status"></output>
+        </dialog>
+        <dialog id="admin-console" aria-labelledby="admin-title">
+          <header><strong id="admin-title">Console administrateur</strong><button type="button" aria-label="Fermer">×</button></header>
+          <div role="log"></div>
+          <form><input type="text" aria-label="Commande" autocomplete="off" spellcheck="false" maxlength="256" autofocus><button>Envoyer</button></form>
+        </dialog>
+        <dialog id="leave-confirm" aria-labelledby="leave-title" aria-describedby="leave-description">
+          <header id="leave-title">Abandonner le combat ?</header>
+          <div class="session-actions">
+            <p id="leave-description">Si tu abandonnes, tu seras considéré comme perdant du combat. Le veux-tu vraiment ?</p>
+            <button type="button" data-stay autofocus>Annuler</button>
+            <button type="button" data-abandon>Abandonner</button>
+          </div>
+        </dialog>
+        <dialog id="game-session-menu" aria-labelledby="game-session-title">
+          <header id="game-session-title" tabindex="-1" autofocus>Menu principal</header>
+          <div class="session-actions">
+            <button id="game-fullscreen" type="button" hidden>Plein écran</button>
+            <button id="game-switch-character" type="button">Changer de perso</button>
+            <button id="game-logout" type="button">Déconnecter</button>
+            <button id="game-quit" type="button">Quitter Dofus</button>
+            <button type="button" data-cancel>Annuler</button>
+          </div>
+        </dialog>
+        <div class="map-overhead" hidden>
+          <img class="map-wings" alt="" hidden>
+          <aside id="map-player-label" role="tooltip">
+            <span class="map-crest" aria-hidden="true"><i></i></span>
+            <span class="map-player-guild"></span><span class="map-stars"></span>
+            <strong></strong>
+            <span class="map-player-title"></span>
+            <span class="quest-goals"></span>
+          </aside>
+          <img class="map-wing-tips" alt="" hidden>
+        </div>
+        <section id="zaap-use" aria-label="Zaap" hidden>
+          <strong>Zaap</strong>
+          <button type="button">Utiliser</button>
+          <button type="button" hidden>Sauvegarder</button>
+        </section>
+        <section id="object-use" aria-label="Objet interactif" hidden>
+          <strong></strong>
+          <div></div>
+        </section>
+        <section id="duel-menu" aria-label="Interactions" hidden>
+          <strong></strong>
+          <ul hidden></ul>
+          <button type="button" data-social="ignore">Ignorer pour la session</button>
+          <button type="button" data-social="BW">Informations</button>
+          <button type="button" data-social="report" disabled title="Signalement indisponible sur ce serveur">Signaler le joueur</button>
+          <button type="button" data-social="FA">Ajouter à mes amis</button>
+          <button type="button" data-social="iA">Ajouter à mes ennemis</button>
+          <button id="player-whisper" type="button" hidden>Message privé</button>
+          <button type="button" data-social="PI">Inviter dans mon groupe</button>
+          <button type="button" data-social="gJR" hidden>Inviter dans ma guilde</button>
+          <button type="button" data-social="ER">Échange</button>
+          <button id="duel-challenge" type="button"></button>
+          <button id="player-assault" type="button" hidden>Agresser</button>
+          <button id="gladia-challenge" type="button" hidden>Défier en Gladiadéfi</button>
+          <button id="player-profile" type="button" hidden>Voir le profil</button>
+        </section>
+        <aside id="party-roster" aria-label="Membres du groupe" hidden>
+          <button type="button" id="party-toggle" aria-controls="party-portraits" aria-expanded="true" title="Réduire le groupe"></button>
+          <div id="party-portraits"></div>
+        </aside>
+        <dialog id="party-alert" aria-labelledby="party-title-alert" aria-describedby="party-message">
+          <header><strong id="party-title-alert">Groupe</strong></header>
+          <p><span id="party-message" role="status"></span></p>
+          <footer>
+            <button id="party-accept" type="button" hidden>Accepter</button>
+            <button id="party-refuse" type="button" hidden>Refuser</button>
+            <button id="party-cancel" type="button" hidden>Annuler</button>
+          </footer>
+        </dialog>
+        <dialog id="duel-request" aria-labelledby="duel-title">
+          <header><strong id="duel-title">Défi</strong></header>
+          <p></p>
+          <footer>
+            <button id="duel-accept" type="button">Accepter</button>
+            <button id="duel-cancel" type="button">Refuser</button>
+          </footer>
+        </dialog>
+        <dialog id="assault-request" aria-labelledby="assault-title">
+          <header><strong id="assault-title">Attention</strong></header>
+          <p></p>
+          <footer>
+            <button type="button">Oui</button>
+            <button type="button">Non</button>
+          </footer>
+        </dialog>
+        <dialog id="wedding-request" aria-labelledby="wedding-title">
+          <header><strong id="wedding-title">Mariage</strong></header>
+          <p></p>
+          <footer>
+            <button type="button">Oui</button>
+            <button type="button">Non</button>
+          </footer>
+        </dialog>
+        <dialog id="soul-request" aria-labelledby="soul-title">
+          <header><strong id="soul-title"></strong></header>
+          <p></p>
+          <footer><button type="button"></button></footer>
+        </dialog>
+        <dialog id="trade-request" aria-labelledby="trade-title">
+          <header><strong id="trade-title">Échange</strong></header>
+          <p></p>
+          <section hidden>
+            <article id="trade-sheet" hidden><header><span></span><button type="button" aria-label="Fermer la fiche objet"></button></header><div></div><aside></aside><footer><button type="button"></button></footer></article>
+            <article id="trade-bag">
+              <header><b></b><button type="button" aria-label="Fermer l’échange"></button></header>
+              <nav aria-label="Catégories"></nav>
+              <div class="trade-filter">
+                <select aria-label="Type d’objet"></select><input type="search" placeholder="Rechercher" hidden>
+                <button type="button" title="Rechercher" aria-label="Rechercher"></button><output id="trade-wallet"></output>
+              </div>
+              <ul aria-label="Inventaire"></ul>
+            </article>
+            <svg id="trade-link" viewBox="0 0 48 32" aria-hidden="true"><path d="M24 10h-8V2L2 16l14 14v-8h8"/><path d="M24 10h8V2l14 14-14 14v-8h-8"/></svg>
+            <article id="trade-mine"><header><input id="trade-local-money" type="text" inputmode="numeric" autocomplete="off" maxlength="18" value="0"><b></b><i class="trade-face"></i></header><ul aria-label="Ton offre"></ul><small></small></article>
+            <article id="trade-peer"><header><i class="trade-face"></i><b></b><output id="trade-remote-money" aria-live="polite">0</output></header><ul aria-label="Offre reçue"></ul><small aria-live="polite"></small></article>
+            <button type="button" id="trade-whisper">Message privé</button>
+            <form hidden>
+              <label><span>Quantité</span><input type="number" inputmode="numeric" required min="1" value="1"></label>
+              <button type="button">Max</button><button type="submit">OK</button><button type="button">Annuler</button>
+            </form>
+          </section>
+          <footer>
+            <button id="trade-accept" type="button">Accepter</button>
+            <button id="trade-cancel" type="button" autofocus>Refuser</button>
+          </footer>
+        </dialog>
+        <dialog id="craft-request" aria-labelledby="craft-request-title">
+          <header><strong id="craft-request-title">Atelier</strong></header>
+          <p></p>
+          <footer>
+            <button type="button">Accepter</button>
+            <button type="button" autofocus>Refuser</button>
+            <button type="button">Ignorer</button>
+          </footer>
+        </dialog>
+        <dialog id="gladia-invite" aria-labelledby="gladia-title">
+          <header><strong id="gladia-title">Gladiadéfi</strong><output></output></header>
+          <p></p>
+          <small>Trois sorts au hasard pour commencer, puis une carte par tour. Ton équipement compte, sauf ton arme.</small>
+          <footer>
+            <button id="gladia-accept" type="button">Accepter</button>
+            <button id="gladia-refuse" type="button" autofocus>Refuser</button>
+          </footer>
+        </dialog>
+        <section id="gladia-offer" aria-label="Choix de carte du Gladiadéfi" hidden>
+          <header><strong></strong><button id="gladia-hide" type="button">Voir le terrain</button></header>
+          <div id="gladia-cards"></div>
+          <footer><button id="gladia-reroll" type="button">Relancer</button></footer>
+        </section>
+        <button id="gladia-resume" type="button" hidden>Choisir ma carte</button>
+        <details id="gladia-board" hidden>
+          <summary>Cartes du Gladiadéfi</summary>
+          <div id="gladia-fighters"></div>
+          <div id="gladia-card-detail" hidden></div>
+        </details>
+        <dialog id="hero-reset-confirm" aria-labelledby="reset-points-title" aria-describedby="reset-points-question reset-points-note" closedby="any">
+          <header>
+            <strong id="reset-points-title">Réinitialiser les caractéristiques</strong>
+            <button type="button" data-cancel aria-label="Fermer">×</button>
+          </header>
+          <div class="reset-points-body">
+            <svg viewBox="0 0 80 80" aria-hidden="true">
+              <defs>
+                <linearGradient id="reset-gold" x2="0" y2="1">
+                  <stop stop-color="#ffeb6c"/><stop offset=".52" stop-color="#ffb218"/><stop offset="1" stop-color="#ec6601"/>
+                </linearGradient>
+              </defs>
+              <circle cx="40" cy="40" r="36" fill="#7b4920" stroke="#513822" stroke-width="3"/>
+              <circle cx="40" cy="38.5" r="34" fill="url(#reset-gold)" stroke="#ffeba1" stroke-width="2"/>
+              <circle cx="40" cy="39" r="29" fill="#634528" stroke="#9a5012" stroke-width="2"/>
+              <path d="M58 54a23 23 0 1 1 2-27l7-5-2 20-19-7 7-4a14 14 0 1 0 -2 17Z" fill="url(#reset-gold)" stroke="#382613" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M19 37q2-17 20-19" fill="none" stroke="#fff5bb" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M40 29l3 7 8 1-6 5 2 8-7-4-7 4 2-8-6-5 8-1Z" fill="#fff2a7" stroke="#3d2613" stroke-width="1.5" stroke-linejoin="round"/>
+            </svg>
+            <div>
+              <p id="reset-points-question">Veux-tu récupérer tous tes points investis ?</p>
+              <p id="reset-points-note">Tu conserves les bonus de tes parchemins.</p>
+            </div>
+          </div>
+          <footer>
+            <button type="button" data-reset>Réinitialiser</button>
+            <button type="button" data-cancel autofocus>Annuler</button>
+          </footer>
+        </dialog>
+        <dialog id="world-welcome" aria-labelledby="welcome-title" aria-describedby="welcome-story">
+          <header id="welcome-title"></header>
+          <div class="welcome-content">
+            <img alt="">
+            <div id="welcome-story">
+              <strong></strong>
+              <p></p>
+              <p></p>
+            </div>
+          </div>
+          <form method="dialog"><button type="submit" autofocus>Ok</button></form>
+        </dialog>
+        <dialog id="level-up" aria-labelledby="level-message" aria-describedby="level-reward">
+          <p id="level-message"></p>
+          <p id="level-reward"></p>
+          <form method="dialog"><button type="submit" autofocus><span>Continuer</span></button></form>
+        </dialog>
+        <dialog id="npc-dialog" class="npc-bubble" aria-labelledby="npc-name">
+          <img id="npc-art" class="bubble-art" alt="" hidden>
+          <section class="bubble-body">
+            <svg class="bubble-tail" viewBox="304 -44 116 60" aria-hidden="true">
+              <path d="M342 6V2C348-12 334-28 308-40C354-37 398-24 416 2V6Z" fill="#e3dfae"/>
+              <path d="M340 2H342C348-12 334-28 308-40C354-37 398-24 416 2H418" fill="none" stroke="#14110a" stroke-width="4" stroke-linejoin="round"/>
+              <path d="M349 16V12C358-4 352-17 341-26C370-20 396-8 409 12V16Z" fill="#fffff0"/>
+            </svg>
+            <header><b id="npc-name"></b><span hidden></span></header>
+            <button id="npc-close" class="bubble-close" type="button" aria-label="Fermer le dialogue"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2L14 14M14 2L2 14" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg></button>
+            <div id="npc-text" class="bubble-scroll"><p id="npc-question"></p><ul id="npc-answers"></ul></div>
+          </section>
+        </dialog>
+        <dialog id="poutch-training" aria-labelledby="poutch-title">
+          <header><strong id="poutch-title" tabindex="-1">Poutch d'entraînement</strong><button id="poutch-close" type="button" aria-label="Fermer l’entraînement">×</button></header>
+          <form>
+            <fieldset class="poutch-count">
+              <legend>Nombre de Poutchs</legend>
+              <label><input type="radio" name="poutch-count" value="1" checked><span>1</span></label>
+              <label><input type="radio" name="poutch-count" value="2"><span>2</span></label>
+              <label><input type="radio" name="poutch-count" value="4"><span>4</span></label>
+            </fieldset>
+            <div class="poutch-health">
+              <label for="poutch-health">Vitalité</label>
+              <div>
+                <button id="poutch-health-less" type="button" aria-label="Diminuer la vitalité">−</button>
+                <span class="poutch-track"><input id="poutch-health" type="range" min="0" max="1000"></span>
+                <button id="poutch-health-more" type="button" aria-label="Augmenter la vitalité">+</button>
+                <output id="poutch-health-value" for="poutch-health"></output>
+              </div>
+              <div class="poutch-ticks" aria-hidden="true"><span>100</span><span>1 000</span><span>10 000</span><span>100 000</span></div>
+            </div>
+            <div class="poutch-resistance-head"><strong>Résistances</strong><span>En % (de -50 à 100)</span><span>Fixes (de 0 à 100)</span></div>
+            <div id="poutch-resistances"></div>
+            <output id="poutch-summary"></output>
+            <footer>
+              <button id="poutch-reset" type="button">Réinitialiser</button>
+              <button type="submit">Lancer le combat</button>
+            </footer>
+          </form>
+        </dialog>
+        <div id="ready-panel">
+          <button id="launch" type="button" data-menu-art="ready" title="Prêt" aria-pressed="false" hidden><span class="fight-word">Prêt</span></button>
+        </div>
+        <div id="fight-controls" hidden>
+          <dialog id="fighter-info" aria-labelledby="effects-title">
+            <header><strong id="effects-title"></strong><button type="button" aria-label="Fermer les effets"></button></header>
+            <ul></ul>
+          </dialog>
+          <div id="fight-options">
+            <button id="fight-team-lock" type="button" aria-pressed="false" data-menu-art="team-lock" aria-label="Verrouiller l’équipe" title="Verrouiller l’équipe"><span>Verrouiller l’équipe</span></button>
+            <button id="fight-group-lock" type="button" aria-pressed="false" data-menu-art="group-lock" aria-label="Réserver au groupe" title="Réserver au groupe"><span>Réserver au groupe</span></button>
+            <button id="fight-request-help" type="button" aria-pressed="false" data-menu-art="request-help" aria-label="Demander de l’aide" title="Demander de l’aide"><span>Demander de l’aide</span></button>
+            <button id="tactical" type="button" aria-pressed="true" data-menu-art="tactical" aria-label="Mode tactique" title="Mode tactique"><span>Mode tactique</span></button>
+            <button id="fight-sprites" type="button" aria-pressed="false" data-menu-art="toggle" aria-label="Afficher les combattants simplifiés" title="Afficher les combattants simplifiés"><span>Combattants simplifiés</span></button>
+            <button id="fight-spectators" type="button" aria-pressed="false" data-menu-art="spectators" aria-label="Bloquer les spectateurs" title="Bloquer les spectateurs"><span>Bloquer les spectateurs</span></button>
+            <button id="fight-flag" type="button" aria-pressed="false" data-menu-art="placement-cells" aria-label="Signaler une case" title="Signaler une case"><span>Signaler une case</span></button>
+          </div>
+          <dialog id="fight-spectator-confirm" aria-labelledby="spectator-confirm-title" aria-describedby="spectator-confirm-question">
+            <header id="spectator-confirm-title">Spectateurs</header>
+            <form method="dialog">
+              <p id="spectator-confirm-question"></p>
+              <div>
+                <button value="confirm">Oui</button>
+                <button value="cancel" autofocus>Non</button>
+              </div>
+            </form>
+          </dialog>
+          <div id="timeline-strip">
+            <ol id="timeline" aria-label="Ordre des tours"></ol>
+            <div id="timeline-tools">
+              <button type="button" id="timeline-move" aria-label="Monter la timeline"></button>
+              <button type="button" id="timeline-fold" aria-label="Ordre des tours" aria-expanded="true" aria-controls="timeline"></button>
+              <output id="timeline-round" aria-label="Tour">1</output>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div id="game-hud">
+        <div id="hud-info">
+          <canvas id="hud-map" width="360" height="160" role="button" tabindex="0" aria-label="Mini-carte"></canvas>
+          <output id="summon-count" aria-label="Invocations"></output>
+          <output id="turn-clock" aria-label="Temps restant"></output>
+          <section id="fighter-effects" aria-label="Effets du combattant" hidden></section>
+          <footer class="hud-foot">
+            <div id="hud-chat-tools" role="group" aria-label="Raccourcis du chat">
+              <button id="hud-channels" type="button" popovertarget="channel-options" title="Canaux du chat" aria-label="Canaux du chat"></button>
+              <button id="hud-smileys" type="button" aria-controls="smileys-panel" aria-expanded="false" title="Smileys et émotes" aria-label="Ouvrir les smileys" hidden></button>
+              <button id="hud-sit" type="button" aria-label="S’asseoir" title="S’asseoir" hidden></button>
+            </div>
+            <div id="channel-options" popover aria-label="Canaux du chat"></div>
+            <output id="hud-online" hidden></output>
+            <output id="status" role="status">Chargement des cartes…</output>
+
+            <output id="timing"></output>
+          </footer>
+        </div>
+        <div id="hud-secondary" aria-label="Raccourcis supplémentaires">
+          <div id="spell-reserve" role="group" aria-label="Sorts supplémentaires"></div>
+          <div id="item-reserve" role="group" aria-label="Objets supplémentaires"></div>
+        </div>
+        <div id="hud-character" hidden>
+          <output id="fight-stats" aria-label="Points de combat"></output>
+          <div id="hud-counters">
+            <span data-hud-stat="pa"></span><span data-hud-stat="hp" role="button" tabindex="0" aria-label="Changer l’affichage des PV"><span data-current-hp></span><span data-max-hp></span></span><span data-hud-stat="pm"></span>
+          </div>
+          <div id="hud-medallion">
+            <canvas id="hud-portrait" width="384" height="384" aria-hidden="true"></canvas>
+            <div id="turn-finale" aria-hidden="true" hidden>
+              <svg viewBox="-80 -60 220 220" focusable="false">
+                <defs>
+                  <linearGradient id="finale-ink" x2="0" y2="1">
+                    <stop stop-color="#fff"/><stop offset=".52" stop-color="#fff3cc"/>
+                    <stop offset="1" stop-color="var(--flare)"/>
+                  </linearGradient>
+                  <!-- Condensed numerals share a 60 × 100 box centered on the dial. -->
+                  <path id="finale-1" d="M6 15Q21 12 25 0H42V83H54V100H6V83H19V30H6Z"/>
+                  <path id="finale-2" d="M1 36V27Q1 0 30 0Q59 0 59 26C59 43 49 55 25 81H59V100H1V83C27 48 37 38 37 25Q37 16 30 16Q23 16 23 26V36Z"/>
+                  <path id="finale-3" d="M1 33V25Q1 0 30 0Q59 0 59 25V30Q59 44 47 48Q60 52 60 68V73Q60 100 30 100Q0 100 0 74V65H23V74Q23 84 30 84Q37 84 37 74V67Q37 57 27 57H19V41H27Q36 41 36 31V25Q36 16 30 16Q23 16 23 25V33Z"/>
+                  <path id="finale-4" fill-rule="evenodd" d="M25 0H53V61H60V79H53V100H32V79H0V60ZM32 25 18 61H32Z"/>
+                  <path id="finale-5" d="M3 0H57V18H23L22 38Q28 32 38 32Q59 32 59 57V73Q59 100 30 100Q1 100 1 74V66H23V75Q23 84 30 84Q37 84 37 75V57Q37 48 30 48Q23 48 22 57H1Z"/>
+                </defs>
+              </svg>
+            </div>
+          </div>
+          <button id="spectate-hud" type="button" hidden title="Combats en cours" aria-label="Combats en cours" aria-controls="spectate-directory">
+            <svg viewBox="0 0 40 30" aria-hidden="true" fill="#514a3c">
+              <path d="M1 17Q20 -6 39 17Q20 41 1 17Z"/>
+              <path d="M6 17Q20 1 34 17Q20 33 6 17Z" fill="#fff"/>
+              <path d="M14 10Q20 7 26 10V15A6 6 0 0 1 14 15Z"/>
+              <path d="M6 14 2 11M10 10 6 6M15 8 13 3M20 7V2M25 8 27 3M30 10 34 6M34 14 38 11" fill="none" stroke="#514a3c" stroke-width="3.4"/>
+            </svg>
+          </button>
+          <div id="combat-actions" class="fight-buttons" hidden>
+            <button id="pass" type="button" data-menu-art="pass" aria-label="Passer le tour" title="Passer le tour"><span class="fight-word">Passer le tour</span></button>
+            <div id="leave-clip"><button id="leave" type="button" data-menu-art="leave" aria-label="Quitter le combat" title="Quitter le combat"><span class="fight-word">Quitter le combat</span></button></div>
+          </div>
+        </div>
+        <div id="hud-menu">
+          <section id="fighter-details" aria-label="Fiche du combattant" hidden></section>
+          <div id="hud-tools">
+            <button type="button" id="hero-stats" data-menu-art="stats" title="Caractéristiques" aria-label="Caractéristiques"><span>Caractéristiques</span></button>
+            <dialog id="hero-sheet" aria-labelledby="hero-name">
+              <section class="hero-advanced">
+                <header>Caractéristiques avancées<button type="button" aria-label="Fermer les caractéristiques avancées">×</button></header>
+                <div>
+                  <table>
+                    <thead>
+                      <tr>
+                        <th scope="col">Caractéristique</th>
+                        <th scope="col">Base</th>
+                        <th scope="col">Équipement</th>
+                        <th scope="col">Boost</th>
+                        <th scope="col">Total</th>
+                      </tr>
+                    </thead>
+                    <tbody></tbody>
+                  </table>
+                </div>
+              </section>
+              <dialog id="hero-boost" aria-label="Ajouter des points de caractéristique">
+                <form>
+                  <div aria-live="polite">
+                    <p><u>Coût :</u> <span data-cost></span></p>
+                    <p>Capital investi : <span data-spent></span>.<br>Restant après boost : <span data-left></span>.</p>
+                    <p>Points de caractéristiques<br>obtenus : <span data-gain></span>.</p>
+                  </div>
+                  <footer>
+                    <button type="button" data-min>min</button>
+                    <button type="button" data-max>max</button>
+                    <input aria-label="Quantité" type="text" inputmode="numeric" autocomplete="off" required>
+                    <button type="submit" aria-label="Valider"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10 10 14 22 3 10 21Z" fill="currentColor"/></svg></button>
+                  </footer>
+                </form>
+              </dialog>
+              <section class="hero-summary">
+                <header class="hero-title"><strong id="hero-name"></strong><button type="button" aria-label="Fermer les caractéristiques">×</button></header>
+                <button type="button" class="hero-badge" aria-label="Voir mon profil">
+                  <svg viewBox="0 0 100 94" aria-hidden="true">
+                    <defs>
+                      <linearGradient id="placement-gold" x2=".3" y2="1">
+                        <stop stop-color="#ffdd77"/><stop offset=".4" stop-color="#f4ac36"/><stop offset="1" stop-color="#ffd96a"/>
+                      </linearGradient>
+                      <linearGradient id="placement-brown" x2=".7" y2="1">
+                        <stop stop-color="#593920"/><stop offset="1" stop-color="#321d12"/>
+                      </linearGradient>
+                      <g id="placement-laurel" fill="#ffca31">
+                        <path d="M38 88Q12 79 10 58" fill="none" stroke="#ffbf26" stroke-width="1.6"/>
+                        <path d="M10 65Q5 61 8 50Q14 56 10 65M14 71Q6 72 4 64Q11 65 14 71M15 72Q11 65 14 59Q20 66 15 72M21 79Q13 82 8 75Q16 74 21 79M22 79Q16 73 19 67Q25 71 22 79M32 85Q24 91 17 85Q23 81 32 85M31 85Q24 83 24 76Q31 78 31 85"/>
+                      </g>
+                    </defs>
+                    <g class="hero-shield" stroke-linejoin="round">
+                      <path fill="#40240f" d="M50 2Q66 8 90 10V40C90 67 68 71 50 91C32 71 10 67 10 40V10Q34 8 50 2"/>
+                      <path fill="url(#placement-brown)" stroke="url(#placement-gold)" stroke-width="3.5" d="M50 8Q66 13 85 15V40C85 63 65 68 50 83C35 68 15 63 15 40V15Q34 13 50 8Z"/>
+                    </g>
+                    <use href="#placement-laurel"/><use href="#placement-laurel" transform="translate(100 0) scale(-1 1)"/>
+                  </svg>
+                  <span></span>
+                </button>
+                <template id="hero-rating-icons">
+                  <svg viewBox="0 0 32 32" aria-hidden="true">
+                    <g stroke="#4b270d" stroke-width="1.7" stroke-linejoin="round" fill="#ffc734">
+                      <path fill="none" stroke-width="4.6" d="M8 6H3V9Q3 15 10 15M24 6H29V9Q29 15 22 15"/>
+                      <path fill="none" stroke="#ffca3a" stroke-width="1.9" d="M8 6H3V9Q3 15 10 15M24 6H29V9Q29 15 22 15"/>
+                      <path d="M7 2H25V11Q25 18 18 19V24H21L23 26V29H9V26L11 24H14V19Q7 18 7 11Z"/>
+                    </g>
+                    <path fill="#fff39c" d="M9 4H23V6H12V12L10 10Z"/>
+                  </svg>
+                  <svg viewBox="0 0 32 32" aria-hidden="true">
+                    <g stroke="#51270f" stroke-width="1.6" stroke-linejoin="round">
+                      <path fill="#d62616" d="M10 15L5 28L11 26L14 31L16 22L19 31L22 26L27 28L22 15Z"/>
+                      <circle cx="16" cy="11" r="10" fill="#ffc136"/>
+                    </g>
+                    <circle cx="16" cy="11" r="7.5" fill="#ffda56"/>
+                    <path fill="none" stroke="#fff2a0" stroke-width="1.5" d="M10 10Q11 5 16 5"/>
+                  </svg>
+                </template>
+                <strong class="hero-level"></strong>
+                <button id="lineage-toggle" type="button" hidden></button>
+                <dl class="hero-rows"></dl>
+                <section aria-labelledby="hero-resist-title">
+                  <h3 id="hero-resist-title">
+                    <svg viewBox="0 0 48 52" aria-hidden="true">
+                      <path fill="url(#hero-gold)" stroke="#8f5400" d="M24 1Q15 8 1 9C1 32 7 43 24 51C41 43 47 32 47 9Q33 8 24 1Z"/>
+                      <path fill="#eee" stroke="#41352c" stroke-width="2" d="M24 8Q16 13 7 14Q7 36 24 44Q41 36 41 14Q32 13 24 8Z"/>
+                      <path fill="#bbb" d="M24 9Q32 14 40 15Q40 35 24 43Z"/>
+                      <path fill="#000" opacity=".12" d="M10 30Q24 24 38 30Q34 39 24 43Q14 39 10 30Z"/>
+                    </svg>
+                    Résistances
+                  </h3>
+                  <div class="hero-resists">
+                    <div data-element="neutre" role="group" aria-label="Neutre" title="Neutre">
+                      <svg viewBox="0 0 100 100" aria-hidden="true">
+                        <use href="#hero-orb"/>
+                        <circle cx="50" cy="50" r="45" fill="#000"/>
+                        <path fill="white" d="M50 5a45 45 0 0 0 0 90a22.5 22.5 0 0 1 0-45a22.5 22.5 0 0 0 0-45"/>
+                        <circle cx="50" cy="27" r="7"/><circle cx="50" cy="73" r="7" fill="white"/>
+                        <use href="#hero-glint"/>
+                      </svg>
+                      <b></b><i aria-hidden="true"></i><small></small>
+                    </div>
+                    <div data-element="terre" role="group" aria-label="Terre" title="Terre">
+                      <svg viewBox="0 0 100 100" aria-hidden="true">
+                        <use href="#hero-orb"/>
+                        <path fill="#f9f4ec" d="M5 57A46 46 0 0 1 95 54L69 31L62 41L50 33L38 38L21 55L14 53Z"/>
+                        <path fill="#783500" opacity=".44" d="M5 57L24 72L42 62L51 42L59 55L66 50L95 61Q85 95 50 97Q15 95 5 57"/>
+                        <use href="#hero-glint"/>
+                      </svg>
+                      <b></b><i aria-hidden="true"></i><small></small>
+                    </div>
+                    <div data-element="feu" role="group" aria-label="Feu" title="Feu">
+                      <svg viewBox="0 0 100 100" aria-hidden="true">
+                        <use href="#hero-orb"/>
+                        <path fill="url(#hero-flame)" d="M49 95Q8 85 24 40Q24 48 31 49C23 31 60 22 49 5Q78 24 69 48L80 38C89 60 82 91 49 95"/>
+                        <path fill="#ffcd00" d="M50 90Q30 85 39 66Q38 74 45 72Q54 66 51 56Q61 63 58 78L65 74Q66 88 50 90"/>
+                        <use href="#hero-glint"/>
+                      </svg>
+                      <b></b><i aria-hidden="true"></i><small></small>
+                    </div>
+                    <div data-element="eau" role="group" aria-label="Eau" title="Eau">
+                      <svg viewBox="0 0 100 100" aria-hidden="true">
+                        <use href="#hero-orb"/>
+                        <path fill="#0083f8" stroke="#0056af" stroke-width="2" d="M51 7C54 35 18 44 24 70C30 98 77 91 78 63Q80 40 51 7Z"/>
+                        <path fill="#0055ba" d="M51 9Q98 75 55 86C76 89 100 56 51 9"/>
+                        <path fill="white" d="M48 41C36 46 27 66 36 67Q43 67 48 41M48 38Q51 30 51 36Q51 40 48 38"/>
+                        <use href="#hero-glint"/>
+                      </svg>
+                      <b></b><i aria-hidden="true"></i><small></small>
+                    </div>
+                    <div data-element="air" role="group" aria-label="Air" title="Air">
+                      <svg viewBox="0 0 100 100" aria-hidden="true">
+                        <use href="#hero-orb"/>
+                        <path fill="#00862c" d="M14 78C56 95 57 30 32 44C22 52 16 22 46 12Q34 20 36 30C43 2 74 7 82 26Q70 18 58 23C105 28 73 116 14 78"/>
+                        <path fill="#13b94d" d="M20 80C70 95 87 28 45 37C66 37 54 95 20 80"/>
+                        <use href="#hero-glint"/>
+                      </svg>
+                      <b></b><i aria-hidden="true"></i><small></small>
+                    </div>
+                  </div>
+                </section>
+              </section>
+            </dialog>
+            <dialog id="lineage" aria-labelledby="lineage-name">
+              <header><strong id="lineage-name">Lignée du Bellaphone</strong><button type="button" aria-label="Fermer la lignée">×</button></header>
+              <div id="lineage-tiles"></div>
+              <h3 id="lineage-dragon"></h3>
+              <div><b>Alliés</b><span id="lineage-allies"></span></div>
+              <div><b>Ennemis</b><span id="lineage-enemies"></span></div>
+              <h3 id="lineage-ultimate"></h3>
+              <section><strong id="lineage-value"></strong><small id="lineage-cost"></small><span id="lineage-summary"></span></section>
+              <footer><strong id="lineage-status"></strong><button id="lineage-apply" type="button">Choisir</button></footer>
+            </dialog>
+
+            <dialog id="spectate-directory" aria-labelledby="spectate-title">
+              <header>
+                <img src="/converted/hud/kolizeum.png" alt="">
+                <strong id="spectate-title">Combats en cours</strong>
+                <output id="spectate-count"></output>
+                <button id="spectate-close" type="button" aria-label="Fermer les combats en cours">×</button>
+              </header>
+              <div id="spectate-tools">
+                <div class="spectate-filters" role="group" aria-label="Type de combat">
+                  <button type="button" data-mode="all" aria-pressed="true">Tous</button>
+                  <button type="button" data-mode="pvm" aria-pressed="false">PvM</button>
+                  <button type="button" data-mode="pvp" aria-pressed="false">PvP</button>
+                </div>
+                <label class="spectate-search">
+                  <input id="spectate-find" type="search" autocomplete="off" aria-label="Rechercher un joueur, un monstre ou une carte" placeholder="Joueur, monstre, carte…">
+                </label>
+              </div>
+              <div class="spectate-columns"><span>Combat</span><span>Équipes</span><span>Carte</span><span>Progression</span></div>
+              <div id="spectate-list"></div>
+              <div id="spectate-tip" role="tooltip" hidden></div>
+              <output id="spectate-message" role="status">Chargement…</output>
+              <footer>
+                <button id="spectate-village" type="button" class="spectate-action">Retour au village</button>
+                <div class="spectate-pagination">
+                  <button id="spectate-prev" type="button" aria-label="Page précédente" hidden>‹</button>
+                  <output id="spectate-page" hidden></output>
+                  <button id="spectate-next" type="button" aria-label="Page suivante" hidden>›</button>
+                </div>
+                <button id="spectate-watch" type="button" class="spectate-action" disabled><img src="/converted/hud/combat-eye.png" alt="">Regarder</button>
+              </footer>
+            </dialog>
+            <section id="inventory" hidden aria-label="Inventaire du personnage">
+              <button id="inventory-open" type="button" data-menu-art="inventory" aria-label="Inventaire" title="Inventaire"><span>Inventaire</span></button>
+              <dialog aria-labelledby="inventory-title">
+                <div class="bag-sidebar">
+                  <section class="bag-left">
+                    <header>
+                      <button id="bag-preview" aria-pressed="true">Aperçu</button>
+                      <button id="bag-people" aria-pressed="false">Personnages</button>
+                      <button id="bag-palette" aria-label="Modifier l’apparence" title="Modifier l’apparence"></button>
+                    </header>
+                    <div id="bag-stage"><canvas width="800" height="620" id="bag-portrait" role="button" tabindex="0" aria-label="Changer la pose du personnage équipé" title="Changer de pose"></canvas></div>
+                    <div id="inventory-characters" hidden></div>
+                  </section>
+                  <section id="living-manager" hidden></section>
+                  <form id="bag-colors" hidden>
+                    <select aria-label="Sexe"><option value="0">Masculin</option><option value="1">Féminin</option></select>
+                    <input type="color" aria-label="Couleur 1"><input type="color" aria-label="Couleur 2"><input type="color" aria-label="Couleur 3">
+                    <button id="bag-natural" type="button" title="Remettre les trois couleurs d’origine de la classe">Couleurs d’origine</button>
+                    <button>Valider</button><button type="reset">Annuler</button>
+                  </form>
+                </div>
+                <section class="bag-window">
+                  <header>
+                    <h2 id="inventory-title">Ton inventaire</h2>
+                    <button id="bag-pick" type="button" aria-pressed="false" aria-label="Sélection multiple" title="Sélection multiple · Ctrl + clic, Ctrl + Maj + survol, Ctrl + A pour tout sélectionner">Sélection</button>
+                    <div class="bag-bonuses"><strong>Bonus Pandala</strong><div id="bag-pandala" role="group" aria-label="Bonus Pandala"></div></div>
+                    <button id="inventory-close" type="button" aria-label="Fermer l’inventaire">×</button>
+                  </header>
+                  <div class="inventory-columns">
+                    <section class="bag-fittings">
+                      <div id="equipped-items" class="gear-view" aria-label="Objets portés"></div>
+                      <div id="bag-money" title="Kamas"></div>
+                      <div id="bag-weight" aria-label="Poids du sac" hidden>
+                        <span>Pods</span><meter min="0" max="1" value="0"></meter><output>—</output>
+                      </div>
+                    </section>
+                    <section class="bag-inspector">
+                      <section id="inventory-item" aria-label="Détails de l’objet"></section>
+                      <section id="inventory-preview-panel" hidden>
+                        <h3>Équipement rapide</h3>
+                        <div id="inventory-build-preview" class="gear-view"></div>
+                      </section>
+                    </section>
+                    <section class="inventory-center">
+                      <div class="bag-controls">
+                        <nav class="bag-tabs" id="arena-bag-tabs" aria-label="Sections de l’inventaire">
+                          <button data-bag-tab="" title="Inventaire" aria-label="Inventaire"><img src="/converted/hud/bag-sword.png" alt=""></button>
+                          <button hidden data-bag-tab="resources" aria-label="Ressources" title="Ressources"><img src="/converted/hud/trade-wood.png" alt=""></button>
+                          <button data-bag-tab="catalog" title="Catalogue" aria-label="Catalogue"><img src="/converted/hud/bag-catalog.png" alt=""><span>Catalogue · Test</span></button>
+                          <button data-bag-tab="quick" title="Équipement rapide" aria-label="Équipement rapide"><img src="/converted/hud/bag-sets.png" alt=""></button>
+                          <button data-bag-tab="cosmetic" title="Apparats" aria-label="Apparats"><img src="/converted/hud/trade-mask.png" alt=""></button>
+                        </nav>
+                        <nav class="bag-tabs" id="adventure-bag-tabs" aria-label="Contenu du sac" hidden>
+                          <button data-kind="gear" title="Équipements" aria-label="Équipements"><img src="/converted/hud/trade-gear.png" alt=""></button>
+                          <button data-kind="use" title="Utilisables" aria-label="Utilisables"><img src="/converted/hud/trade-potion.png" alt=""></button>
+                          <button data-kind="resources" title="Ressources" aria-label="Ressources"><img src="/converted/hud/trade-wood.png" alt=""></button>
+                          <button data-kind="quest" title="Objets de quête" aria-label="Objets de quête"><img src="/converted/hud/trade-quest.png" alt=""></button>
+                          <button data-kind="souls" title="Pierres d’âme" aria-label="Pierres d’âme"><img src="/converted/hud/trade-stone.png" alt=""></button>
+                          <button data-kind="runes" title="Runes" aria-label="Runes"><img src="/converted/hud/trade-rune.png" alt=""></button>
+                          <button data-kind="cards" title="Cartes" aria-label="Cartes"><img src="/converted/hud/trade-card.png" alt=""></button>
+                          <button data-kind="cosmetic" title="Apparats" aria-label="Apparats"><img src="/converted/hud/trade-mask.png" alt=""></button>
+                          <button data-kind="favorites" title="Favoris" aria-label="Favoris"><img src="/converted/hud/trade-favorites.png" alt=""></button>
+                        </nav>
+                        <div id="adventure-bag-filter" hidden>
+                          <select aria-label="Type dans le sac"></select>
+                          <input type="search" aria-label="Rechercher dans le sac" placeholder="Rechercher…" maxlength="80">
+                          <button type="button" aria-label="Tout le sac" title="Tout le sac">Tout</button>
+                        </div>
+                        <select id="inventory-category" aria-label="Catégorie"><option value="">Tous types</option><option value="gear">Équipements</option><option value="use">Utilisables</option><option value="bag">Sac</option><option value="resources" hidden>Ressources</option><option value="search">Rechercher…</option><option value="cosmetic">Apparats</option><option value="catalog">Catalogue</option><option value="quick">Équipement rapide</option></select>
+                        <nav id="bag-catalog-tools" hidden>
+                          <select id="catalog-type" aria-label="Type d’objet"><option value="">Tous types</option></select>
+                          <details id="bag-filters"><summary aria-label="Filtres" title="Filtres"><span class="equipment-button-icon" data-icon="filter" aria-hidden="true"></span></summary><div id="bag-criteria"></div></details>
+                          <input id="inventory-search" type="search" aria-label="Rechercher un objet">
+                        </nav>
+                      </div>
+                      <ul id="inventory-items"></ul>
+                      <section id="quick-panel" hidden>
+                        <h3>Équipement rapide</h3>
+                        <select id="inventory-build" hidden aria-label="Équipement rapide"><option value="">Choisir un build</option></select>
+                        <div id="quick-grid"></div>
+                        <nav><button id="quick-prev" aria-label="Page précédente">‹</button><span id="quick-page"></span><button id="quick-next" aria-label="Page suivante">›</button></nav>
+                        <div class="quick-actions">
+                          <button id="inventory-build-equip" hidden>Équiper</button>
+                          <button id="quick-save" title="Enregistrer" aria-label="Enregistrer"><svg viewBox="0 0 20 20"><path d="M2 2h13l3 3v13H2zM6 2v5h8V2M6 18v-7h8v7"/></svg></button>
+                          <button id="quick-rename" title="Personnaliser" aria-label="Personnaliser"><svg viewBox="-6 -6 12 12" aria-hidden="true"><path fill="white" stroke-width="1.25" stroke-linejoin="round" d="M-5 5l1-4 6-6 3 3-6 6z"/><path stroke="#c36b27" stroke-width=".8" d="M-3 0L0 3"/></svg></button>
+                        </div>
+                        <div id="quick-stats"></div>
+                      </section>
+                    </section>
+                  </div>
+                </section>
+                <dialog id="bag-cosmetics" aria-label="Personnaliser">
+                  <h3>Personnaliser</h3>
+                  <label>Équipement <select id="bag-target"></select></label>
+                  <label>Apparence <select id="bag-appearance"></select></label>
+                  <div id="bag-skin"></div>
+                  <button id="bag-dismiss" type="button" aria-label="Fermer le choix d’apparence">×</button><button id="bag-apply">Appliquer</button>
+                </dialog>
+                <dialog id="quick-editor" aria-labelledby="quick-caption">
+                  <form id="quick-form">
+                    <h3 id="quick-caption"></h3><button id="quick-close" type="button" aria-label="Fermer la modification du build">×</button>
+                    <input id="quick-name" maxlength="30" placeholder="Nom de l’équipement" aria-label="Nom" required>
+                    <div id="quick-icons"></div>
+                    <button id="quick-delete" type="button">Supprimer</button>
+                    <button type="submit">Valider</button>
+                    <button id="quick-cancel" type="button">Annuler</button>
+                  </form>
+                </dialog>
+                <dialog id="bag-use" aria-labelledby="bag-use-title" aria-describedby="bag-use-question">
+                  <header id="bag-use-title">Utiliser un objet</header>
+                  <form>
+                    <div class="bag-destroy-summary">
+                      <span class="bag-destroy-icon" aria-hidden="true"></span>
+                      <p id="bag-use-question"></p>
+                    </div>
+                    <label>Quantité <input type="number" min="1" step="1" required> <button type="button" data-max>Max</button></label>
+                    <footer><button type="submit">Utiliser</button><button type="button" data-cancel>Annuler</button></footer>
+                  </form>
+                </dialog>
+                <dialog id="bag-unlink" class="bag-question" aria-labelledby="bag-unlink-title" aria-describedby="bag-unlink-question">
+                  <header>
+                    <strong id="bag-unlink-title">Dissocier l’apparence</strong>
+                    <button type="button" data-close aria-label="Fermer">×</button>
+                  </header>
+                  <form>
+                    <div class="bag-question-summary">
+                      <span class="bag-question-icon" aria-hidden="true"></span>
+                      <p id="bag-unlink-question"></p>
+                    </div>
+                    <footer>
+                      <button type="submit">Dissocier</button>
+                      <button type="button" data-cancel autofocus>Annuler</button>
+                    </footer>
+                  </form>
+                </dialog>
+                <dialog id="bag-destroy" class="bag-question" aria-labelledby="bag-destroy-title" aria-describedby="bag-destroy-question">
+                  <header id="bag-destroy-title">Question</header>
+                  <form>
+                    <div class="bag-question-summary">
+                      <span class="bag-question-icon" aria-hidden="true"></span>
+                      <p id="bag-destroy-question"></p>
+                    </div>
+                    <label hidden>Quantité <input type="number" min="1" step="1" required></label>
+                    <footer>
+                      <button type="submit">Oui</button>
+                      <button type="button" data-cancel autofocus>Non</button>
+                    </footer>
+                  </form>
+                </dialog>
+                <output id="inventory-status" role="status"></output>
+              </dialog>
+            </section>
+            <button id="group-open" type="button" data-menu-art="friends" aria-label="Social · Amis et Guilde" title="Social · Amis et Guilde" aria-controls="social-panel" hidden><span>Social</span></button>
+            <button id="workshop" type="button" hidden data-menu-art="round" aria-label="Atelier d’équipement" title="Atelier d’équipement"><span>Atelier d’équipement</span></button>
+            <button id="quest-open" type="button" hidden data-menu-art="round" aria-label="Journal de quêtes" title="Journal de quêtes" aria-controls="quest-journal"><span>Quêtes</span></button>
+            <button id="jobs-open" type="button" hidden data-menu-art="round" aria-label="Métiers" title="Métiers" aria-controls="jobs-dialog" aria-haspopup="dialog">
+              <span>Métiers</span>
+              <svg viewBox="18 19 60 60" aria-hidden="true" focusable="false" fill="#aa5321" stroke="#432912" stroke-width="1.15" stroke-linejoin="round">
+                <path d="M32.4 21.3Q31 18.4 35.6 17.9L69 59.7Q70 63.6 64.8 63.4Z"/>
+                <path d="M34 19.8 67 61" stroke="#da8540" fill="none"/>
+                <path d="m31 26 9-6 2 3 4-2 4.8 7.6-6.8-1.3-5.8 6.4Q36 37 35 51 20 44 17 29.5q10 .7 16-1Z" fill="#a3a6a4"/>
+                <path d="M17.5 30q5 11 17 20l-.2-3Q24 39.8 20 30Z" stroke="none" fill="#d2d2c9"/>
+                <path d="m32 26 7-5 4 6-5.5 6Z" fill="#757878" stroke="#504136"/>
+                <path d="m37.6 60 33-41.7q3.7-.5 4.7 3.2L42 63.8q-5 1-4.4-3.8Z"/>
+                <path d="m39.3 60 32.6-40.4" stroke="#d67d3a" fill="none"/>
+                <path d="M56.8 29.1 61.5 20l4 4 2.5.8 5 5.3q11 1.1 12.7 10.1 1.7 7.2-1.9 21.2Q81.7 37.2 75 36.3L68 34l-6-6.1Z" fill="#9ea2a4"/>
+                <path d="M73 31q10 1.5 11.6 9Q82 33.6 72 33Z" stroke="none" fill="#d3d6d5"/>
+                <path d="m67 24-5 5.7 6.9 5.9 4.7-5.8Z" fill="#737775" stroke="#504136"/>
+              </svg>
+            </button>
+            <button id="ranking-open" type="button" hidden data-menu-art="round" aria-label="Classement" title="Classements et statistiques de Hakef" aria-controls="pvm-ranking" aria-haspopup="dialog">
+              <span>Classement</span>
+              <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                <defs><linearGradient id="podium-ink" x2="0" y2="1"><stop stop-color="#f8b4ff"/><stop offset=".37" stop-color="#c578f4"/><stop offset="1" stop-color="#692ba0"/></linearGradient></defs>
+                <g stroke="#402033" stroke-width="1.8" stroke-linejoin="round" fill="url(#podium-ink)">
+                  <path d="M7 36V20l4-3h6v19Z"/><path d="M18 36V9l4-3h7v30Z"/><path d="M30 36V24l4-3h6v15Z"/>
+                  <path d="M6 36h36l-4 4H9Z" fill="#e2bb72"/>
+                </g>
+                <path d="M9 33V21l3-2h3m5 14V10l3-2h4m5 25v-8l3-2h3" stroke="#fff6e3" stroke-width="1.5" opacity=".76" fill="none"/>
+              </svg>
+            </button>
+            <button id="encyclopedia-open" type="button" hidden data-menu-art="round" aria-label="Encyclopédie" title="Encyclopédie" aria-controls="encyclopedia-dialog" aria-haspopup="dialog"><span>Encyclopédie</span></button>
+            <button id="tournaments-open" type="button" data-menu-art="tournament" aria-label="Tournois" title="Tournois"><span>Tournois</span></button>
+            <button id="profile-open" type="button" data-menu-art="round" aria-label="Profil" title="Profil"><span>Profil</span><canvas width="96" height="96" aria-hidden="true"></canvas></button>
+            <button id="success-open" type="button" data-menu-art="round" aria-label="Succès" title="Succès" aria-controls="pvp-achievements" aria-haspopup="dialog"><span>Succès</span></button>
+            <dialog id="hud-directory" aria-labelledby="hud-directory-title">
+              <header class="directory-head"><strong id="hud-directory-title"></strong><button type="button" class="directory-close" aria-label="Fermer">×</button></header>
+              <div role="status"></div>
+              <table></table>
+            </dialog>
+            <button id="alignment-open" type="button" data-menu-art="round" aria-label="Alignement" aria-controls="alignment-panel" aria-haspopup="dialog" title="Alignement"><span>Alignement</span></button>
+            <button id="arena-open" type="button" hidden data-menu-art="arena-maps" title="Carte" aria-label="Carte" aria-controls="world-atlas" aria-haspopup="dialog"><span>Carte</span></button>
+            <button id="server-stats-open" type="button" data-menu-art="round" title="Statistiques du serveur" aria-label="Statistiques du serveur" aria-controls="server-stats" aria-expanded="false">
+              <span>Statistiques</span>
+              <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                <g stroke="#432411" stroke-width="2" stroke-linejoin="round" fill="#f4e6c4">
+                  <path d="M9 35V24h8v11Z"/><path d="M20 35V11h8v24Z" fill="#ffb13b"/><path d="M31 35V18h8v17Z"/>
+                  <path d="M6 35h36v5H6Z"/>
+                </g>
+                <path d="M11 33v-7m11 7V13m11 20V20" stroke="#fffdf2" stroke-width="1.6" opacity=".85" fill="none"/>
+              </svg>
+            </button>
+            <dialog id="arena-picker" aria-labelledby="arena-title">
+              <header>
+                <strong id="arena-title">Cartes</strong>
+                <button id="pvm-open" type="button" aria-controls="pvm-exploration" hidden>Exploration PvM</button>
+                <button id="arena-close" type="button" aria-label="Fermer les cartes">×</button>
+              </header>
+              <div class="arena-body">
+                <section>
+                  <div class="arena-filter"><select id="arena-zone" aria-label="Zone"></select></div>
+                  <div id="arena-list" aria-label="Cartes du serveur"></div>
+                  <footer>
+                    <button id="arena-previous" type="button" aria-label="Page précédente" hidden>‹</button>
+                    <output id="arena-pagination" hidden></output>
+                    <button id="arena-next" type="button" aria-label="Page suivante" hidden>›</button>
+                    <output id="arena-count"></output>
+                  </footer>
+                </section>
+                <section class="arena-preview">
+                  <strong id="arena-preview-title"></strong>
+                  <div>
+                    <canvas width="1216" height="736" aria-label="Aperçu de la carte"></canvas>
+                    <output id="arena-preview-status" role="status"></output>
+                  </div>
+                  <strong id="arena-team-size"></strong>
+                  <p id="arena-hint"></p>
+                  <button id="arena-go" type="button" disabled>S’y rendre</button>
+                </section>
+              </div>
+              <section id="pvm-exploration" aria-label="Exploration PvM" hidden>
+                <nav aria-label="Destinations">
+                  <button type="button" data-kind="Z" aria-pressed="true">Zones</button>
+                  <button type="button" data-kind="D" aria-pressed="false">Donjons</button>
+                </nav>
+                <div class="pvm-search">
+                  <input id="pvm-search" type="search" placeholder="Nom ou coordonnées" aria-label="Filtrer par nom ou coordonnées" autocomplete="off" spellcheck="false">
+                  <output id="pvm-count" role="status"></output>
+                </div>
+                <div class="pvm-row pvm-head" aria-hidden="true">
+                  <span>Destination</span><span>Position</span><span>Monstres</span>
+                </div>
+                <div id="pvm-list" aria-label="Destinations disponibles"></div>
+                <footer>
+                  <span>Clefs illimitées · Combats sans gains</span>
+                  <button id="pvm-home" type="button">Retour au village</button>
+                </footer>
+              </section>
+            </dialog>
+            <dialog id="zaap-menu" aria-labelledby="zaap-title">
+              <section>
+                <header>
+                  <strong id="zaap-title" tabindex="-1">Liste des zaaps connus</strong>
+                  <button id="zaap-close" type="button" aria-label="Fermer la liste des zaaps"></button>
+                </header>
+                <nav id="zaap-tabs" aria-label="Catégories" hidden></nav>
+                <div class="zaap-columns" aria-hidden="true">
+                  <span id="zaap-territory">Territoire</span><span>Région</span><span>Coord.</span><span>Coût</span>
+                </div>
+                <div id="zaap-list" role="listbox" aria-label="Destinations" tabindex="0"></div>
+                <footer>
+                  <span>Clique sur la destination désirée</span>
+                  <input id="zaap-search" type="search" placeholder="Rechercher..." aria-label="Rechercher une destination" autocomplete="off" spellcheck="false">
+                </footer>
+              </section>
+              <button id="zaap-save" type="button" hidden>Sauvegarder ce zaap</button>
+              <button id="zaap-go" type="button" disabled>Se téléporter</button>
+              <button id="zaap-leave" type="button">Fermer</button>
+            </dialog>
+            <section id="matchmaking" aria-label="Matchs classés" hidden>
+              <div class="koli-toolbar">
+                <button id="koli-toggle" type="button" aria-controls="koli-panel" aria-expanded="false" data-menu-art="kolizeum" aria-label="Kolizéum" title="Kolizéum"><span>Kolizéum</span></button>
+                <output id="koli-status" role="status"></output>
+                <button id="koli-cancel" type="button" hidden>Annuler la recherche</button>
+              </div>
+              <div id="koli-offer" class="koli-notice" hidden>
+                <header><strong>Kolizéum</strong><button id="koli-dismiss" type="button" aria-label="Fermer la notification">×</button></header>
+                <div><strong id="koli-deadline"></strong><span></span></div>
+                <div class="koli-actions">
+                  <button id="koli-accept" type="button">Accepter</button>
+                  <button id="koli-decline" type="button">Refuser</button>
+                </div>
+              </div>
+              <dialog id="koli-panel" aria-labelledby="koli-title">
+                <header><strong id="koli-title">Kolizéum</strong><button id="koli-close" type="button" aria-label="Fermer le Kolizéum">×</button></header>
+                <nav aria-label="Vues du Kolizéum">
+                  <button type="button" data-tab="P">Jouer</button>
+                  <button type="button" data-tab="R">Classement</button>
+                  <button type="button" data-tab="H">Mes combats</button>
+                  <button type="button" data-tab="C">Classes</button>
+                  <button type="button" data-tab="I">Infos</button>
+                </nav>
+                <form id="koli-filters">
+                  <button type="button" data-format="1">1c1</button>
+                  <button type="button" data-format="2">2c2</button>
+                  <select id="koli-period" aria-label="Période" hidden>
+                    <option value="0">Depuis toujours</option>
+                    <option value="7">7 derniers jours</option>
+                    <option value="30">30 derniers jours</option>
+                  </select>
+                  <select id="koli-class" aria-label="Classe" hidden>
+                    <option value="0">Toutes les classes</option>
+                    <option value="1">Féca</option><option value="2">Osamodas</option><option value="3">Enutrof</option>
+                    <option value="4">Sram</option><option value="5">Xélor</option><option value="6">Ecaflip</option>
+                    <option value="7">Eniripsa</option><option value="8">Iop</option><option value="9">Crâ</option>
+                    <option value="10">Sadida</option><option value="11">Sacrieur</option><option value="12">Pandawa</option>
+                    <option value="13">Roublard</option><option value="14">Bellaphone</option>
+                  </select>
+                  <select id="koli-bracket" aria-label="Tranche de niveau" hidden>
+                    <option value="-1">Tous niveaux</option><option value="0">Niveau 1</option>
+                    <option value="1">Niveaux 2 à 20</option><option value="2">Niveaux 21 à 40</option>
+                    <option value="3">Niveaux 41 à 60</option><option value="4">Niveaux 61 à 80</option>
+                    <option value="5">Niveaux 81 à 100</option><option value="6">Niveaux 101 à 120</option>
+                    <option value="7">Niveaux 121 à 140</option><option value="8">Niveaux 141 à 160</option>
+                    <option value="9">Niveaux 161 à 179</option><option value="10">Niveaux 180 à 200</option>
+                  </select>
+                  <label id="koli-query">Nom <input id="koli-search" type="search" maxlength="30" aria-label="Personnage ou pseudo public"></label>
+                  <button type="submit">Chercher</button>
+                  <button type="button" id="koli-pairs">Duos de classes</button>
+                </form>
+                <div id="koli-cards">
+                  <button type="button" data-format="1"><strong>1 contre 1</strong><img src="/converted/hud/kolizeum.png" alt=""><b>Un adversaire, en duel</b><small></small></button>
+                  <button type="button" data-format="2"><strong>2 contre 2</strong><img src="/converted/hud/friends.png" alt=""><b>Avec un allié de ton groupe</b><small></small></button>
+                </div>
+                <div id="koli-data" aria-label="Résultats du Kolizéum"></div>
+                <footer>
+                  <button id="koli-join" type="button">Rechercher un combat</button>
+                  <button id="koli-duo" type="button" hidden>Avec mon groupe</button>
+                </footer>
+              </dialog>
+              <dialog id="social-panel" aria-label="Amis, guilde et annuaire">
+                <header>
+                  <button data-scope="F">Amis</button><button data-scope="G">Guilde</button><button data-scope="D">Annuaire</button>
+                  <strong></strong>
+                  <button id="social-group">Groupe</button>
+                  <button aria-label="Fermer la fenêtre sociale">×</button>
+                </header>
+                <section id="guild-summary" hidden>
+                  <span class="map-crest"><i></i></span>
+                  <form id="guild-invite">
+                    <label>Perso ou *pseudo<input autocomplete="off" required maxlength="21"></label>
+                    <button>Inviter</button>
+                  </form>
+                  <section><b>Message de guilde</b><button type="button">Modifier</button><p></p></section>
+                </section>
+                <form id="guild-directory" hidden>
+                  <label for="guild-search">Nom de la guilde</label>
+                  <input id="guild-search" type="search" maxlength="20" placeholder="Guilde" autocomplete="off">
+                  <button type="submit">Chercher</button>
+                  <button type="button" hidden>Toutes</button>
+                  <div class="rating-bar"></div>
+                </form>
+                <nav aria-label="Rubriques"></nav>
+                <section id="social-content"></section>
+                <form id="contact-add">
+                  <label>Perso ou *pseudo <input autocomplete="off" maxlength="31" required></label>
+                  <button>Ajouter</button>
+                  <label><input type="checkbox"> Prévenir à la connexion d’un ami</label>
+                </form>
+                <form id="guild-create" hidden>
+                  <section>
+                    <h3>Fond</h3><div class="crest-grid"></div>
+                    <label>Couleur du fond <input type="color" value="#452c56"></label>
+                  </section>
+                  <section>
+                    <label>Nom de la guilde<input required maxlength="20" minlength="3" autocomplete="off"></label>
+                    <span class="map-crest"><i></i></span>
+                    <button type="button">Aléatoire</button>
+                    <button>Créer la guilde</button>
+                  </section>
+                  <section>
+                    <h3>Emblème</h3><div class="crest-grid"></div>
+                    <label>Couleur du motif <input type="color" value="#f6bc40"></label>
+                  </section>
+                </form>
+                <output role="status"></output>
+              </dialog>
+              <dialog id="social-action" aria-labelledby="social-prompt">
+                <header><strong id="social-prompt" tabindex="-1" autofocus></strong><button aria-label="Fermer la confirmation">×</button></header>
+                <form>
+                  <section></section>
+                  <footer>
+                    <button type="submit">Valider</button>
+                    <button type="button">Annuler</button>
+                  </footer>
+                </form>
+              </dialog>
+              <div id="guild-alert" hidden role="status">
+                <span></span><button>Accepter</button><button>Refuser</button>
+              </div>
+              <dialog id="koli-party" aria-labelledby="party-title">
+                <header><strong id="party-title">Groupe</strong><button type="button" aria-label="Fermer le groupe">×</button></header>
+                <section id="party-panel" hidden>
+                  <div id="party-members" aria-live="polite"></div>
+                  <div id="party-confirm" role="group" aria-labelledby="party-question" hidden>
+                    <strong id="party-question" aria-live="polite"></strong>
+                    <button id="party-remove" type="button">Retirer</button>
+                    <button id="party-keep" type="button">Annuler</button>
+                  </div>
+                  <p id="party-hint"></p>
+                  <form id="party-invite">
+                    <label>Personnage <input name="name" maxlength="30" autocomplete="off" required></label>
+                    <button>Inviter</button>
+                  </form>
+                  <footer>
+                    <button id="party-leave" type="button" hidden>Quitter le groupe</button>
+                    <button id="party-koli" type="button" hidden>Kolizéum 2c2</button>
+                  </footer>
+                </section>
+              </dialog>
+            </section>
+            <button id="spell-book" type="button" hidden data-menu-art="spells" aria-label="Grimoire" title="Grimoire"><span>Grimoire</span></button>
+          </div>
+          <section id="action-bar" aria-label="Raccourcis du personnage" hidden>
+            <div id="action-tabs" role="tablist" aria-label="Type de raccourci">
+              <button id="action-tab-spells" type="button" role="tab" aria-controls="spells" aria-selected="false" aria-label="Sorts">
+                <img src="/converted/hud/creation-wand.png" alt="" draggable="false">
+              </button>
+              <button id="action-tab-items" type="button" role="tab" aria-controls="action-items" aria-selected="true" aria-label="Objets">
+                <img src="/converted/hud/inventory.png" alt="" draggable="false">
+              </button>
+            </div>
+            <section id="spells" role="tabpanel" aria-labelledby="action-tab-spells" hidden>
+              <button id="spell-weapon" type="button" aria-keyshortcuts="² 0" aria-label="Corps à corps"></button>
+              <div id="spell-bar" role="group" aria-label="Raccourcis de sorts"></div>
+              <dialog aria-labelledby="spell-title">
+                <header>
+                  <h2 id="spell-title">Sorts</h2>
+                  <button type="button" data-close aria-label="Fermer">×</button>
+                </header>
+                <div class="spell-book-columns">
+                  <section>
+                    <nav id="spell-filters" aria-label="Filtrer les sorts">
+                      <input id="spell-search" aria-label="Rechercher un sort" type="search">
+                      <button>Tous</button><button>Classe</button><button>Invocations</button><button>Autres</button>
+                    </nav>
+                    <ul id="spell-list"></ul>
+                  </section>
+                  <section class="book-page">
+                    <div id="spell-details"></div>
+                    <div class="book-edit">
+                      <p id="spell-description" class="book-summary" hidden></p>
+                      <div id="spell-invest" hidden>
+                        <div><strong id="spell-budget"></strong><button type="button" id="spell-refund">Réinitialiser</button></div>
+                        <div><button id="spell-lower" type="button" aria-label="Baisser le rang">−</button>
+                          <span id="spell-current-rank"></span>
+                          <button id="spell-boost" type="button" aria-label="Monter le rang">+</button>
+                        </div>
+                      </div>
+                    </div>
+                    <output id="spell-edit-status" aria-live="polite"></output>
+                  </section>
+                </div>
+              </dialog>
+            </section>
+            <section id="action-items" role="tabpanel" aria-labelledby="action-tab-items" hidden>
+              <div id="action-items-slots" role="group" aria-label="Raccourcis d’objets et de builds"></div>
+              <output id="action-items-status" aria-live="polite"></output>
+            </section>
+          </section>
+        </div>
+      </div>
+    </div>
+    <button id="demo" type="button">Revenir à la démo</button>
+  </main>
+</body>
+</html>

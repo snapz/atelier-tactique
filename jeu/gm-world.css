@@ -1,0 +1,210 @@
+/* Monde • la zone de défilement du catalogue reste indépendante de la fiche. */
+#vekah-gm .gw {
+  container:world / inline-size;
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  min-height:100%;
+}
+#vekah-gm .gw-tabs { display:flex; gap:7px; flex-wrap:wrap; }
+#vekah-gm .gw-tabs button { flex:1 1 auto; padding-inline:9px; }
+#vekah-gm .gw-tabs .gw-reload { flex:0 0 38px; font-size:19px; line-height:1; padding-inline:0; }
+#vekah-gm .gw-editor {
+  display:grid;
+  grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);
+  gap:9px;
+  flex:auto;
+}
+#vekah-gm .gw-catalog { display:grid; grid-template-rows:auto auto minmax(0,1fr) auto; gap:7px; }
+#vekah-gm .gw-results {
+  display:flex;
+  flex-direction:column;
+  gap:3px;
+  overflow:auto;
+  height:0;
+  min-height:100%;
+  overscroll-behavior:contain;
+  scrollbar-color:#837456 #d5cfaa;
+  scroll-padding:2px;
+  padding-right:2px;
+}
+#vekah-gm button.gw-row {
+  border-radius:6px;
+  border:1px solid #aa9d74;
+  background:#e9e2c2;
+  color:#443a2d;
+  text-shadow:none;
+  box-shadow:none;
+  min-height:54px;
+  width:100%;
+  padding:4px;
+  justify-content:flex-start;
+  gap:8px;
+  text-align:left;
+  flex:none;
+}
+#vekah-gm button.gw-row:nth-child(even) { background:#cec8a4; }
+#vekah-gm button.gw-row[aria-pressed=true] {
+  border-color:#875022;
+  background:linear-gradient(#ffce74,#e9aa4d);
+  box-shadow:inset 0 1px 3px #8e541fb0;
+  color:#432a10;
+}
+#vekah-gm .gw-copy { display:flex; flex:1; flex-direction:column; gap:3px; }
+#vekah-gm .gw-copy strong { font-size:13px; line-height:1.28; }
+#vekah-gm .gw-copy small { font-size:12px; font-weight:normal; }
+#vekah-gm .gw-row .gw-copy strong { white-space:nowrap; text-overflow:ellipsis; overflow:hidden; }
+#vekah-gm .gw-avatar {
+  display:grid;
+  place-items:center;
+  width:40px;
+  height:40px;
+  flex:none;
+  border-radius:9px;
+  background:radial-gradient(ellipse at 38% 36%,#eee5ac,#b1a270);
+  border:1px solid #9a8b63;
+  box-shadow:inset 0 1px 2px #4e391788,0 1px 0 #fff8;
+  overflow:hidden;
+}
+#vekah-gm .gw-avatar.gw-monster { background:radial-gradient(ellipse at 42% 34%,#fbe490,#cca15b); }
+#vekah-gm .gw-avatar > * { width:100%; height:100%; max-width:100%; max-height:100%; object-fit:contain; }
+#vekah-gm .gw-pages, #vekah-gm .gw-cleanup, #vekah-gm .gw-line {
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+}
+#vekah-gm .gw-pages { font-weight:bold; font-size:12px; }
+#vekah-gm .gw-pages button { font-size:21px; line-height:1; width:42px; }
+#vekah-gm .gw-pane {
+  display:flex;
+  flex-direction:column;
+  gap:9px;
+  padding:9px;
+  background:var(--fenetre);
+  border:1px solid #948869;
+  border-radius:9px;
+}
+#vekah-gm .gw-overview, #vekah-gm .gw-summary {
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+#vekah-gm .gw-overview {
+  border-radius:8px 8px 0 0;
+  background:var(--titre);
+  color:white;
+  margin:-9px -9px 0;
+  padding:7px 9px;
+  min-height:70px;
+}
+#vekah-gm .gw-overview .gw-avatar { width:56px; height:56px; }
+#vekah-gm .gw-overview .gw-copy strong { font-size:15px; }
+#vekah-gm .gw-overview .gw-copy small, #vekah-gm .gw-overview .gm-muted { color:#eee7c6; }
+#vekah-gm .gw-overview .gm-small { padding-inline:7px; }
+#vekah-gm .gw-pills { display:flex; flex-wrap:wrap; align-items:center; gap:3px; }
+#vekah-gm .gw-chip {
+  font-size:11px;
+  font-weight:bold;
+  padding:3px 5px;
+  border-radius:5px;
+  background:#f7edce;
+  color:#58441e;
+  white-space:nowrap;
+}
+#vekah-gm .gw-life { color:#941e0f; background:#ffdfca; }
+#vekah-gm .gw-ap { color:#18478e; background:#dcecff; }
+#vekah-gm .gw-mp, #vekah-gm .gw-saved { color:#285617; background:#e0efbf; }
+#vekah-gm .gw-npc-editor, #vekah-gm .gw-fight, #vekah-gm .gw-map { display:grid; gap:8px; }
+#vekah-gm .gw-npc-editor label { font-weight:bold; }
+#vekah-gm .gw-npc-editor input[type=text], #vekah-gm .gw-npc-editor textarea { flex-basis:100%; }
+#vekah-gm .gw-count { margin-left:auto; font-size:11px; font-weight:normal; }
+#vekah-gm .gw-keep { width:max-content; max-width:100%; cursor:pointer; }
+#vekah-gm .gw-keep:has(input:checked) .gw-keep-name { color:#2f5c1a; }
+#vekah-gm .gw-grade, #vekah-gm .gw-boosts, #vekah-gm .gw-crew, #vekah-gm .gw-actions {
+  display:flex;
+  flex-wrap:wrap;
+  align-items:center;
+  gap:6px;
+}
+#vekah-gm .gw-grade label, #vekah-gm .gw-grade select, #vekah-gm .gw-grade button { flex:auto; }
+#vekah-gm .gw-grade button { padding-inline:8px; }
+#vekah-gm .gw-grade select { max-width:144px; }
+#vekah-gm .gw-grade select.gw-quantity { flex:0 0 68px; min-width:68px; padding-inline:5px; }
+#vekah-gm .gw-crew { padding:7px; border:1px solid #aea37d; border-radius:7px; background:#c1b893; }
+#vekah-gm .gw-crew b { margin-right:auto; }
+#vekah-gm .gw-members { display:flex; gap:4px; align-items:center; flex-wrap:wrap; width:100%; min-height:52px;
+  max-height:165px; overflow-y:auto; padding:4px 3px 3px; overscroll-behavior:contain; }
+#vekah-gm .gw-line .gm-slot-icon + b { margin-right:auto; }
+#vekah-gm button.gw-member {
+  padding:1px;
+  width:43px;
+  border-radius:8px;
+  position:relative;
+  border:1px solid #796949;
+  background:#554730;
+  font-size:11px;
+}
+#vekah-gm .gw-member .gw-avatar { width:39px; height:39px; border:none; }
+#vekah-gm .gw-member small { position:absolute; bottom:0; left:0; padding:0 4px; font-size:11px; background:#3c3325; border-radius:5px; }
+#vekah-gm .gw-member span:last-child {
+  position:absolute;
+  right:-2px;
+  top:-3px;
+  border-radius:50%;
+  font-size:13px;
+  background:#a43516;
+  color:white;
+  line-height:16px;
+  width:16px;
+}
+#vekah-gm .gw-boosts { font-size:12px; }
+#vekah-gm .gw-boosts input { width:60px; padding-inline:4px; }
+#vekah-gm .gw-totals { margin-left:auto; color:#8a2918; }
+#vekah-gm .gw-placement {
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  align-items:center;
+  justify-content:space-between;
+  margin-top:auto;
+  padding-top:8px;
+  border-top:1px solid #aa9e77;
+}
+#vekah-gm .gw-position { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:5px; flex:1 1 190px; }
+#vekah-gm .gw-position label { gap:3px; font-size:12px; }
+#vekah-gm .gw-position input { padding:3px; width:55px; flex:1; }
+#vekah-gm .gw-position button { padding-inline:3px; }
+#vekah-gm .gw-position button:last-child { grid-column:1/-1; }
+#vekah-gm .gw-compass { display:grid; align-items:center; grid-template-columns:auto 34px 34px; gap:3px; font-size:12px; }
+#vekah-gm .gw-compass span { grid-row:1/3; margin-right:4px; }
+#vekah-gm .gw-compass button { font-size:17px; line-height:1; padding-inline:3px; border-radius:8px; }
+#vekah-gm .gw-actions button:first-child { flex:1; }
+#vekah-gm .gw-breakdown { display:grid; gap:5px; }
+#vekah-gm .gw-breakdown h4 { margin-top:4px; }
+#vekah-gm .gw-line { padding:5px 7px; background:#ece5c5; border-radius:4px; font-size:12px; }
+#vekah-gm .gw-line small { font-size:11px; text-align:right; }
+#vekah-gm .gw-stats { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:3px; }
+#vekah-gm .gw-actors { display:grid; gap:7px; }
+#vekah-gm .gw-actor { display:grid; gap:7px; background:#ebe5c7; border-radius:6px; padding:7px; }
+#vekah-gm .gw-actor:nth-child(even) { background:#cec8a4; }
+#vekah-gm .gw-ops select { font-size:12px; padding:3px; }
+#vekah-gm .gw-ops button { padding-inline:7px; }
+#vekah-gm .gw-ops .gm-danger { margin-left:auto; }
+#vekah-gm .gw-cleanup { flex-wrap:wrap; }
+@container world (max-width:619px) {
+  #vekah-gm .gw-editor { grid-template-columns:1fr; }
+  #vekah-gm .gw-catalog { height:295px; }
+  #vekah-gm .gw-tabs { gap:4px; }
+  #vekah-gm .gw-tabs button { font-size:12px; padding-inline:6px; }
+  #vekah-gm .gw-compass span { display:none; }
+  #vekah-gm .gw-overview { gap:6px; }
+  #vekah-gm .gw-overview .gw-avatar { width:43px; height:43px; }
+  #vekah-gm .gw-overview .gw-copy strong { font-size:13px; }
+  #vekah-gm .gw-copy small { font-size:11px; }
+  #vekah-gm .gw-line { flex-wrap:wrap; }
+}
+@media (pointer:coarse) {
+  #vekah-gm .gw-compass { grid-template-columns:auto 40px 40px; }
+  #vekah-gm .gw-compass button, #vekah-gm .gw-pages button { min-height:40px; }
+}

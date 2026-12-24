@@ -1,0 +1,51 @@
+/* Inscription : fenêtre posée au-dessus de Ruffle, au style des fenêtres du jeu. */
+.vi-root { position: fixed; inset: 0; z-index: 2147482000; display: flex; align-items: center; justify-content: center;
+  background: rgba(18, 13, 6, 0.58); font-family: Verdana, Geneva, sans-serif; color: #514a3c; }
+.vi-root[hidden], .vi-root [hidden] { display: none !important; }
+.vi-window { width: min(440px, 94vw); max-height: 94vh; overflow: auto; background: #d5cfaa; border: 2px solid #514a3c;
+  border-radius: 9px; box-shadow: 0 12px 44px rgba(0, 0, 0, 0.6); outline: none; }
+.vi-title { display: flex; align-items: center; justify-content: space-between; height: 30px; padding: 0 6px 0 14px;
+  background: #514a3c; color: #fff; font-weight: bold; font-size: 13px; }
+.vi-close { width: 21px; height: 21px; padding: 0; border-radius: 50%; border: 1px solid #2b1d10; cursor: pointer;
+  background: radial-gradient(circle at 35% 30%, #ffc070, #ff6100 70%); color: #fff; font: bold 12px/19px Verdana, sans-serif; }
+.vi-body { padding: 14px 18px 16px; }
+.vi-intro { margin: 0 0 12px; font-size: 11px; line-height: 1.5; color: #6b6146; }
+.vi-field { display: block; margin-bottom: 10px; }
+.vi-field span, .vi-pseudo label { display: block; margin-bottom: 3px; font-size: 11px; font-weight: bold; }
+.vi-pseudo > div { display: flex; align-items: stretch; gap: 6px; }
+.vi-pseudo input { min-width: 0; }
+.vi-pseudo .vi-btn { padding: 5px 10px; white-space: nowrap; font-size: 11px; }
+.vi-pseudo code { white-space: nowrap; }
+.vi-field small { display: block; margin-top: 2px; font-size: 10px; color: #6b6146; }
+.vi-field input { box-sizing: border-box; width: 100%; padding: 6px 8px; border: 1px solid #8f7d5a; border-radius: 4px;
+  background: #fff8e6; color: #2d2519; font: 13px Verdana, sans-serif; }
+.vi-field input:focus { outline: 2px solid #ff9911; outline-offset: 0; }
+.vi-field input[aria-invalid="true"] { border-color: #aa0000; background: #ffe9e4; }
+.vi-actions { display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px; }
+.vi-btn { padding: 8px 16px; border: 1px solid #8a3a00; border-radius: 5px; cursor: pointer; color: #fff;
+  background: linear-gradient(#ffad3b, #ff6100); font: bold 12px Verdana, sans-serif; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35); }
+.vi-btn:hover:not(:disabled) { filter: brightness(1.1); }
+.vi-btn:disabled { cursor: default; background: #b4ac8d; border-color: #8f7d5a; text-shadow: none; }
+.vi-btn.vi-dark { background: linear-gradient(#6b6146, #514a3c); border-color: #2b1d10; }
+.vi-message { min-height: 18px; margin: 10px 0 0; font-size: 11px; line-height: 1.45; }
+.vi-message.vi-error { color: #aa0000; font-weight: bold; }
+.vi-message.vi-success { color: #006600; font-weight: bold; }
+.vi-done { display: none; text-align: center; padding: 8px 0 4px; }
+.vi-done p { margin: 0 0 14px; font-size: 13px; font-weight: bold; color: #006600; }
+.vi-window.vi-created .vi-form { display: none; }
+.vi-window.vi-created .vi-done { display: block; }
+/* Deuxième étape de l'inscription : saisie du code reçu par e-mail. */
+.vi-code-form { display: none; }
+.vi-window.vi-step-code .vi-form { display: none; }
+.vi-window.vi-step-code .vi-code-form { display: block; }
+.vi-window.vi-created .vi-code-form { display: none; }
+.vi-code, .vm-code { letter-spacing: 0.25em; font-family: Consolas, "Courier New", monospace; text-align: center; }
+.vi-captcha { margin: 6px 0 2px; min-height: 0; }
+.vi-captcha.vk-captcha { min-height: 65px; }
+/* Mot de passe oublié : choix entre code de récupération et code par e-mail. */
+.vm-choice { display: flex; gap: 6px; margin: 0 0 10px; }
+.vm-choice button { flex: 1; padding: 6px 8px; border: 1px solid #8f7d5a; border-radius: 4px; background: #ede7d0; color: #514a3c;
+  font: bold 11px Verdana, sans-serif; cursor: pointer; }
+.vm-choice button[aria-pressed="true"] { background: linear-gradient(#ffad3b, #ff6100); border-color: #8a3a00; color: #fff; text-shadow: 0 1px 0 rgba(0, 0, 0, 0.35); }
+.vm-send { display: block; width: 100%; margin: -4px 0 10px; }
+.vm-hint { margin: -4px 0 10px; font-size: 10px; line-height: 1.45; color: #006600; font-weight: bold; }

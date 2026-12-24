@@ -1,0 +1,97 @@
+:is(#pvm-achievements,#pvp-achievements) {
+  font:clamp(11px,min(1.38vw,2.24dvh),26px) Verdana,sans-serif;
+  width:min(58em,97vw);height:min(38.85em,96dvh);
+  color:#514a3c;background:#d5cfaa;box-sizing:border-box;overflow:hidden;padding:0;
+  border:.3em solid white;border-radius:1.28em;box-shadow:0 .25em .6em #20180d60;
+}
+:is(#pvm-achievements,#pvp-achievements)::backdrop {background:#271f162f}
+:is(#pvm-achievements,#pvp-achievements)[open] {display:grid;grid-template: auto minmax(0,1fr) auto / 29% minmax(0,1fr)}
+:is(#pvm-achievements,#pvp-achievements) :is(button,input,select) {color:inherit;min-width:0;font:inherit}
+:is(#pvm-achievements,#pvp-achievements) button {cursor:pointer;border:none;background:none;padding:0}
+:is(#pvm-achievements,#pvp-achievements) button:hover {filter:brightness(1.11)}
+:is(#pvm-achievements,#pvp-achievements) :is(header,footer,.book-tools,aside div,article,.book-meter) {display:flex;align-items:center;gap:.55em}
+:is(#pvm-achievements,#pvp-achievements) :is(header,footer) {grid-column:1/-1;justify-content:space-between;padding:.38em .6em}
+:is(#pvm-achievements,#pvp-achievements) header {background:#514a3c;color:white;font-size:1.1em}
+:is(#pvm-achievements,#pvp-achievements) header button {width:1.25em;aspect-ratio:1;background:#fb6800;font-weight:bold}
+:is(#pvm-achievements,#pvp-achievements) aside {background:#8c8368;overflow:auto;padding:.65em;margin:1.85em .3em 0 .76em;border-radius:.75em .75em 0 0}
+:is(#pvm-achievements,#pvp-achievements) aside div {height:3.75em;border:.16em solid #af5700;border-radius:.6em;justify-content:center;
+  color:#783200;background:linear-gradient(#ffce12,#ffde00 49%,#ffb000 52%,#ffa206);box-shadow:inset 0 .18em #fff487}
+:is(#pvm-achievements,#pvp-achievements) aside img {width:2.5em}
+:is(#pvm-achievements,#pvp-achievements) strong {font-size:1.65em}
+:is(#pvm-achievements,#pvp-achievements) aside>b {display:block;text-align:center;padding:.5em 0;background:#514a3c;color:white;margin-top:.7em}
+:is(#pvm-achievements,#pvp-achievements) nav button {display:flex;width:100%;padding:.55em .38em;gap:.38em;background:#b9b091;align-items:center}
+:is(#pvm-achievements,#pvp-achievements) nav button:before {content:"";width:.72em;aspect-ratio:1;transform:rotate(45deg);border:.12em solid #514a3c;border-radius:.12em;background:var(--tone,#ffcf33)}
+:is(#pvm-achievements,#pvp-achievements) nav span {margin-left:auto;font-size:.86em}
+:is(#pvm-achievements,#pvp-achievements) nav button:nth-child(odd) {background:#c9c1a0}
+:is(#pvm-achievements,#pvp-achievements) nav button[aria-pressed=true] {background:#ff990a;color:#322812}
+:is(#pvm-achievements,#pvp-achievements) main {display:grid;min-height:0;min-width:0;width:auto;padding:0;grid-template: auto minmax(0,1fr) / minmax(0,1fr);margin:0 .8em 0 .25em}
+:is(#pvm-achievements,#pvp-achievements) .book-tools {padding:.57em .3em}
+:is(#pvm-achievements,#pvp-achievements) .book-tools img {width:1.55em}
+:is(#pvm-achievements,#pvp-achievements) :is(input,select) {border:.1em solid #bca278;background:#fff;padding:.35em;border-radius:.25em}
+:is(#pvm-achievements,#pvp-achievements) input {flex:1}
+:is(#pvm-achievements,#pvp-achievements) select {max-width:45%}
+:is(#pvm-achievements,#pvp-achievements) section {background:#beb898;padding:.6em;overflow:auto;scrollbar-color:#514a3c #d5cfaa}
+:is(#pvm-achievements,#pvp-achievements) .book-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.76em .82em}
+:is(#pvm-achievements,#pvp-achievements) :is(.book-cover,.book-grid button) {display:grid;grid-template-columns:minmax(0,1fr) 3.85em;align-items:center;gap:.14em;text-align:right}
+:is(#pvm-achievements,#pvp-achievements) :is(.book-cover,.book-grid) span {white-space:nowrap;font-variant-numeric:tabular-nums}
+:is(#pvm-achievements,#pvp-achievements) :is(.book-cover,.book-grid) b {position:relative;grid-column:1/-1;display:flex;align-items:end;padding:.4em .5em;
+  color:white;text-shadow:.05em .09em .2em #21160b;text-align:left;font-size:1.14em;border-radius:.57em;overflow:hidden;isolation:isolate;
+  height:3em;box-shadow:inset 0 .12em .25em #4b3b22aa;background:linear-gradient(150deg,#fff3 26%,transparent 26% 76%,#0002 76%),var(--tone)}
+:is(#pvm-achievements,#pvp-achievements) .book-grid img {position:absolute;width:44%;height:204%;object-fit:contain;object-position:center top;right:0;top:-44%;z-index:-1}
+:is(#pvm-achievements,#pvp-achievements) .book-grid [data-group=general] img{top:-12%}
+:is(#pvm-achievements,#pvp-achievements) .book-grid [data-group=exploration] img{top:-27%}
+:is(#pvm-achievements,#pvp-achievements) .book-grid [data-group=monsters] img{top:-20%}
+:is(#pvm-achievements,#pvp-achievements) .book-grid [data-group=elite] img{top:-58%}
+:is(#pvm-achievements,#pvp-achievements) .book-grid [data-group=farm] img{right:-5%}
+:is(#pvm-achievements,#pvp-achievements) .book-cover {margin-bottom:.6em;--tone:#eeae15}
+:is(#pvm-achievements,#pvp-achievements) .book-cover b {background:linear-gradient(90deg,#d59c29 48%,transparent 69%),#d59c29 url("/converted/hud/login-banner-b.png") right center/auto 115% no-repeat;height:2.6em}
+:is(#pvm-achievements,#pvp-achievements) progress {appearance:none;height:.76em;border-radius:1em;background:#514a3c;width:100%;overflow:hidden;border:none}
+:is(#pvm-achievements,#pvp-achievements) progress::-webkit-progress-bar {background:#514a3c}
+:is(#pvm-achievements,#pvp-achievements) progress::-webkit-progress-value {background:var(--tone);border-radius:1em}
+:is(#pvm-achievements,#pvp-achievements) progress::-moz-progress-bar {background:var(--tone)}
+:is(#pvm-achievements,#pvp-achievements) h3 {margin:0;padding:.4em;background:#514a3c;color:white;font-size:1em}
+:is(#pvm-achievements,#pvp-achievements) article {background:#d5cfaa;border-left:.3em solid var(--tone);padding:.6em .7em}
+:is(#pvm-achievements,#pvp-achievements) article:nth-child(odd) {background:#cbc29f}
+:is(#pvm-achievements,#pvp-achievements) article[data-done=true] {background:#d6dd9e}
+:is(#pvm-achievements,#pvp-achievements) article>div {flex:1}
+:is(#pvm-achievements,#pvp-achievements) article strong {font-size:1em;color:#9e4c00}
+:is(#pvm-achievements,#pvp-achievements) article p {margin:.3em 0;font-size:.89em}
+:is(#pvm-achievements,#pvp-achievements) .book-meter small {white-space:nowrap}
+/* Catégorie Farm : une carte par série, palier en cours en chiffres romains. */
+:is(#pvm-achievements,#pvp-achievements) .series-head {display:flex;align-items:center;gap:.5em}
+:is(#pvm-achievements,#pvp-achievements) .series-head b {flex:1;min-width:0}
+:is(#pvm-achievements,#pvp-achievements) .series-rank {min-width:1.9em;padding:.08em .45em;border:.1em solid #af5700;border-radius:.55em;text-align:center;
+  font-weight:bold;color:#783200;background:linear-gradient(#ffce12,#ffde00 49%,#ffb000 52%,#ffa206);box-shadow:inset 0 .12em #fff487}
+:is(#pvm-achievements,#pvp-achievements) .book-series:not(:has(li[data-done=true])) .series-rank {color:#8c8368;background:#c9c1a0;border-color:#a59b7c;box-shadow:none}
+:is(#pvm-achievements,#pvp-achievements) .series-tiers {display:flex;flex-wrap:wrap;gap:.25em;margin:.4em 0 0;padding:0;list-style:none}
+:is(#pvm-achievements,#pvp-achievements) .series-tiers li {min-width:1.8em;padding:.08em .28em;border:.08em solid #a59b7c;border-radius:.3em;text-align:center;
+  font-size:.72em;font-weight:bold;color:#6d6350;background:#c9c1a0}
+:is(#pvm-achievements,#pvp-achievements) .series-tiers li[data-done=true] {color:white;background:var(--tone);border-color:#514a3c55}
+:is(#pvm-achievements,#pvp-achievements) .series-tiers li[data-next=true] {color:#9e4c00;background:#fff;border-color:#ff990a;box-shadow:0 0 0 .08em #ff990a}
+:is(#pvm-achievements,#pvp-achievements) footer {font-size:.92em}
+:is(#pvm-achievements,#pvp-achievements) footer button {border:.1em solid #514a3c;border-radius:1.5em;padding:.35em 1em;color:white;background:linear-gradient(#ff9500,#ff6700 50%,#da4d00)}
+/* Kelav : pictogramme de chaque ligne, titres à porter et boutique. */
+#pvp-achievements aside svg {width:2.3em;height:2.3em}
+#pvp-achievements article {--button:linear-gradient(#ff9500,#ff6700 50%,#da4d00)}
+#pvp-achievements .book-icon {flex:none;display:grid;place-items:center;width:3em;height:3em;box-sizing:border-box;padding:.2em;
+  background:#beb998;border:.1em solid #877b63;border-radius:.3em;overflow:hidden}
+#pvp-achievements .book-icon :is(img,svg) {display:block;width:100%;height:100%;min-height:0;object-fit:contain}
+#pvp-achievements article>div {min-width:0;overflow-wrap:anywhere}
+#pvp-achievements article>:is(strong,small,button) {flex:none;white-space:nowrap}
+#pvp-achievements article>small {color:#6d6350}
+#pvp-achievements article>strong[data-enough=false] {color:#8a7f63}
+#pvp-achievements article>button {min-width:8em;padding:.4em .9em;border:.1em solid #514a3c;border-radius:1.5em;color:white;background:var(--button)}
+#pvp-achievements article>button[data-armed] {--button:linear-gradient(#e0483d,#b52419 55%,#80140d)}
+#pvp-achievements article>button:disabled {--button:#9b9079;color:#e8e3cc;cursor:default;filter:none}
+#pvp-achievements article[data-worn] {background:#f3d9a4}
+#pvp-achievements footer output {text-align:center}
+#pvp-achievements footer button:disabled {background:#9b9079;color:#e8e3cc}
+@media(max-width:680px){
+  :is(#pvm-achievements,#pvp-achievements)[open]{grid-template:auto auto minmax(0,1fr) auto / minmax(0,1fr)}
+  :is(#pvm-achievements,#pvp-achievements) main {margin:0 .3em}
+  :is(#pvm-achievements,#pvp-achievements) aside {display:flex;padding:.2em;margin:.2em;gap:.2em;align-items:center}
+  :is(#pvm-achievements,#pvp-achievements) aside div {height:2em;padding:0 .6em;font-size:.72em}
+  :is(#pvm-achievements,#pvp-achievements) aside>b,:is(#pvm-achievements,#pvp-achievements) nav span {display:none}
+  :is(#pvm-achievements,#pvp-achievements) nav {display:flex;white-space:nowrap}
+  :is(#pvm-achievements,#pvp-achievements) footer {font-size:.83em}
+}

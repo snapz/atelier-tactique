@@ -1,0 +1,186 @@
+
+.jobs-window {
+  font:clamp(11px, min(1.16vw,1.9dvh),20px) Verdana,sans-serif;
+  color-scheme:only light; color:#4e4636; background:#d5cfaa; border:.29em solid white;
+  width:min(62em,97vw);height:min(39em,94dvh);padding:0;box-sizing:border-box;
+  overflow:hidden;border-radius:1.2em;box-shadow:0 .25em .9em #20180d77;
+}
+/* Sans voile : la carte et ce qui s'y passe restent visibles, comme derrière les autres fenêtres. */
+.jobs-window::backdrop {background:transparent}
+.jobs-window[open] {position:fixed;inset:0;z-index:24;margin:auto;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.jobs-window [hidden] {display:none!important}
+.jobs-window h4 {background:#8c8166;color:#fff;padding:.25em .6em;font-size:.89em;margin:0;}
+.jobs-window :is(aside,.jobs-skills,.jobs-recipes) p {padding:.6em;margin:0}
+.jobs-window .job-filter {flex:none;margin:.4em;font-size:.92em}
+.jobs-window :is(button,input,select) {font:inherit;color:inherit;min-width:0}
+.jobs-window button {cursor:pointer}
+.jobs-window button:disabled {cursor:default;filter:grayscale(.65);opacity:.6}
+.jobs-window > header,.jobs-window h3,.jobs-window .jobs-info {
+  background:#514a3c;color:white;margin:0;display:flex;align-items:center;gap:.55em;
+  padding:.45em .7em;font-weight:bold;overflow:hidden;
+}
+.jobs-window > header {font-size:1.16em;padding:.35em .6em}
+.jobs-window > header button {margin-left:auto;background:#ff6500;border:1px solid #ae3714;color:white;font-size:1.08em;
+  font-weight:bold;height:1.45em;width:1.45em;line-height:1em;padding:0}
+.jobs-content {display:grid;grid-template-columns:16em minmax(0,1fr);grid-template-rows:minmax(0,1fr);gap:.6em;min-height:0;padding:.6em}
+.jobs-window aside,.jobs-window section {display:flex;flex-direction:column;min-width:0;min-height:0;background:#c9c19d;
+  border:.08em solid #948869;border-radius:.65em;overflow:hidden}
+.jobs-window :is(h3,.jobs-info) {font-size:1em;flex:none}
+.jobs-window .jobs-list,.jobs-window .jobs-recipes,.jobs-window .jobs-detail {overflow:auto;overscroll-behavior:contain;
+  scrollbar-color:#83775d #ded8b9;scrollbar-width:thin;min-height:0}
+.jobs-window .jobs-list,.jobs-window .jobs-recipes {flex:1}
+.jobs-window .jobs-row {display:flex;align-items:center;gap:.42em;width:100%;text-align:left;
+  min-height:2.55em;border:0;background:none;padding:.25em .5em}
+.jobs-window .jobs-row:nth-child(even) {background:#b8ae8d}
+.jobs-window .jobs-row:hover {background:#f3e7ad}
+.jobs-window .jobs-row[aria-current=true] {background:#e8ae56;color:#463720}
+.jobs-window .jobs-row img {width:2.2em;height:2.2em;object-fit:contain;flex:none}
+.jobs-window .jobs-row span {flex:1;overflow-wrap:anywhere}
+.jobs-window .jobs-row .item-initials,.jobs-product .item-initials {display:grid;place-items:center;flex:none;
+  background:#73694f;color:#fff4cd;border-radius:.32em;width:2.2em;height:2.2em;font-weight:bold}
+.jobs-product {display:flex;align-items:center;gap:.6em;margin-bottom:.3em}
+.jobs-product img {width:3.6em;height:3.6em;object-fit:contain}
+.jobs-product small {margin-left:auto;text-align:right;font-size:.86em;color:#3f6318;white-space:nowrap}
+.jobs-at-station .jobs-content {grid-template-columns:1fr;grid-template-rows:minmax(0,1fr)}
+.jobs-at-station aside {display:none}
+/* À une machine, la seule compétence est déjà dans le titre. */
+.jobs-at-station .jobs-tools select {display:none}
+.jobs-at-station {width:min(50em,97vw)}
+/* Sur un grand écran, l'atelier d'une machine devient un panneau étroit collé au bord de la carte,
+   du côté opposé au personnage : la pièce, la machine et le personnage restent visibles. */
+@media(min-width:761px) and (min-height:621px){
+  #game-view #jobs-dialog.jobs-at-station {
+    font-size:clamp(10px,calc(var(--retro-game-width) * 9.2 / 742),24px);
+    width:min(29em,48vw);height:auto;max-height:calc(var(--retro-map-height) - 2.8em);margin-block:2.2em auto;
+  }
+  #game-view #jobs-dialog.jobs-at-station[data-dock=right] {margin-inline:auto .6em}
+  #game-view #jobs-dialog.jobs-at-station[data-dock=left] {margin-inline:.6em auto}
+  #jobs-dialog.jobs-at-station .jobs-content {padding:.45em}
+  #jobs-dialog.jobs-at-station .jobs-info {row-gap:.12em;padding:.3em .55em}
+  #jobs-dialog.jobs-at-station .jobs-emblem,#jobs-dialog.jobs-at-station .jobs-emblem img {width:2.5em;height:2.5em}
+  #jobs-dialog.jobs-at-station .jobs-tools {flex-wrap:nowrap;padding:.4em}
+  #jobs-dialog.jobs-at-station .jobs-tools :is(input[type=search],select) {flex:1 1 6em}
+  #jobs-dialog.jobs-at-station .jobs-board {grid-template-columns:1fr;grid-template-rows:minmax(7.5em,1fr) auto}
+  #jobs-dialog.jobs-at-station .jobs-detail {max-height:15em;border-top:.08em solid #8a7959}
+}
+.jobs-window .jobs-row small {margin-left:auto;white-space:nowrap;font-size:.81em}
+.jobs-window .jobs-info {display:grid;grid-template-columns:auto minmax(0,1fr) auto;column-gap:.7em;row-gap:.25em;background:#625745;}
+.jobs-emblem {grid-row:span 2;display:grid;place-items:center;width:3.3em;height:3.3em;background:#ece5cb;border:.15em solid #393024;border-radius:.44em;box-shadow:inset .12em .14em .22em #7862436b}
+.jobs-emblem img {width:3.15em;height:3.15em;object-fit:contain}
+.jobs-info strong {font-size:1.2em;line-height:1.1}
+.jobs-window nav {display:flex;background:#d5cfaa;gap:.18em;flex:none}
+.jobs-window nav button {flex:1;background:linear-gradient(#6c634e,#453f34);border:0;border-top:.12em solid #8e816b;padding:.44em 0;color:#fff;}
+.jobs-window nav button[aria-pressed=true] {background:linear-gradient(#aca480,#c9c19d 27%);color:#514a3c;font-weight:bold}
+.jobs-window nav button:not([aria-pressed=true]):enabled:hover {color:#ffd27f}
+.jobs-skills {padding:.56em;overflow:auto;scrollbar-color:#83775d #ded8b9;scrollbar-width:thin;}
+.job-group {border:.1em solid #948869;border-radius:.6em;overflow:hidden;background:#e4dab9}
+.job-group+.job-group {margin-top:.55em}
+.job-group h3 {font-size:1em;padding:.36em .65em}
+.job-actions {display:flex;flex-wrap:wrap;justify-content:center;gap:.4em;padding:.42em}
+.jobs-window .job-actions button,.jobs-window .jobs-related button {border-radius:1.25em;border:.14em solid #514a3c;color:#fff;background:linear-gradient(#ff9105,#ff6300 60%,#c84900);box-shadow:inset 0 .12em #ffbf78;min-width:7em;padding:.22em .95em;font-size:.92em;text-shadow:0 1px #813a00}
+.jobs-window button.job-route {display:inline-block;margin-left:auto;border:1px solid #625a43;border-radius:1em;font-size:.88em;
+  padding:.16em .74em;background:linear-gradient(#fff9e4,#ddce9c);color:#4b402a;white-space:nowrap;align-self:start}
+.jobs-window td button.job-route {margin-left:.65em}
+.jobs-window button.job-route:enabled:hover {background:#ffc36f}
+.jobs-window button.job-route:disabled {opacity:.85}
+.jobs-window .job-risk {margin-top:auto;color:#8d370b;font-size:.91em;padding:.65em;background:#eee3c4}
+/* Le bouton reste sous les yeux même quand l'objet a beaucoup de bonus. */
+.jobs-window .job-risk + .jobs-action {margin-top:0;justify-content:center;position:sticky;bottom:-.55em;
+  background:#e4dab9;padding-block:.3em}
+.jobs-window .jobs-detail > span {overflow-wrap:anywhere}
+.jobs-window button:enabled:hover {filter:brightness(1.09)}
+.jobs-window table {border-collapse:collapse;font:inherit;font-size:.92em;width:100%;text-align:center;font-variant-numeric:tabular-nums}
+.jobs-window table.job-capacity {table-layout:fixed;font-size:.86em}
+.jobs-window table.job-capacity th {width:21%}
+.jobs-window .job-capacity td {white-space:nowrap;padding-inline:0;border-left:.07em solid #afa48166}
+.jobs-window :is(td,th) {padding:.34em .19em;vertical-align:middle}
+.jobs-window th {background:#93876b;color:white;font-weight:normal}
+.jobs-window tr:nth-child(even) {background:#d6cbaa}
+.jobs-window tr:nth-child(odd) {background:#e5ddbf}
+.jobs-window :is(th,td):first-child {text-align:left;padding-left:.65em}
+.jobs-window table img {width:2.25em;height:2.25em;object-fit:contain;vertical-align:middle;margin-right:.65em}
+.jobs-window .locked {color:#817960}
+.jobs-window .locked img {filter:grayscale(.85);opacity:.69}
+.jobs-window .learned {color:#396009;font-weight:bold}
+.jobs-window .jobs-related {display:flex;align-items:center;justify-content:space-between;padding:.3em .6em;background:#efe6c5;font-weight:bold}
+.jobs-window progress {width:100%;height:.85em;border:0;accent-color:#acc848}
+.jobs-window progress::-webkit-progress-bar {border-radius:.5em;background:#332d22}
+.jobs-window progress::-webkit-progress-value {border-radius:.5em;background:#a5cd3c}
+.jobs-window .jobs-info small {font-size:.84em;text-align:right;font-weight:normal;color:#e7dfbc}
+.jobs-window .jobs-help {padding:.6em .7em;font-size:.9em;line-height:1.45;background:#ebe3bf}
+.jobs-window .jobs-tools {display:flex;flex-wrap:wrap;gap:.4em;padding:.5em}
+.jobs-window :is(input,select) {padding:.35em .5em;border:1px solid #a69263;border-radius:.34em;background:#fff9ee}
+.jobs-window .jobs-tools :is(input[type=search],select) {flex:1 1 9em}
+.jobs-window .jobs-tools label {display:flex;align-items:center;font-size:.88em;gap:.22em;padding-right:.3em;cursor:pointer}
+.jobs-window .jobs-tools input[type=checkbox] {width:1.2em;height:1.2em;accent-color:#e96a04;cursor:pointer}
+.jobs-window .jobs-tools label:has(input:checked) {font-weight:bold;color:#443824}
+.jobs-window .jobs-board {display:grid;grid-template-columns:48% 1fr;min-height:0;flex:1;border-top:1px solid #8a7959}
+.jobs-window .jobs-detail {background:#e4dab9;display:flex;flex-direction:column;gap:.3em;padding:.55em}
+.jobs-window .jobs-detail > * {flex:none}
+.jobs-window .jobs-detail strong {padding:.22em 0}
+.jobs-window .jobs-detail .jobs-row {padding:.25em;background:#d1c7a6}
+.jobs-window .jobs-detail .jobs-row small {font-weight:bold;font-size:1em}
+.jobs-window.jobs-at-oven {height:min(46em,94dvh)}
+.jobs-window .jobs-detail .jobs-bread {color:#456016;font-size:.94em;padding:0 0 .25em}
+.jobs-window .jobs-bread ~ div .jobs-row {min-height:1.9em;padding:.1em .3em}
+.jobs-window .jobs-bread ~ div .jobs-row img {width:1.7em;height:1.7em}
+.jobs-window .jobs-bread ~ div .jobs-row:nth-child(even) {background:#dcd2b1}
+.jobs-window .jobs-bread ~ .jobs-action {position:sticky;bottom:0;background:#e4dab9}
+.jobs-window .jobs-detail .is-short small {color:#b32b1a}
+.jobs-window .jobs-detail .is-ready small {color:#386314}
+.jobs-window .jobs-detail .job-signature[aria-pressed=true] {background:#e8ae56;color:#463720}
+.jobs-window .jobs-action {display:flex;align-items:center;gap:.5em;padding-top:.45em;margin-top:auto}
+.jobs-window .jobs-action input {width:4em;flex:none}
+.jobs-window .jobs-action button,.jobs-window footer button {background:linear-gradient(#ff7a00,#f65c00 66%,#c84900);
+  border:.13em solid #584328;border-radius:2em;padding:.38em 1.15em;color:white;text-shadow:0 1px #813a00;
+  box-shadow:inset 0 .11em #ffbf78;white-space:nowrap}
+.jobs-window footer {display:flex;gap:.6em;justify-content:space-between;align-items:center;padding:0 .7em .55em}
+.jobs-window footer output {font-size:.9em}
+#object-use.harvest-menu button {display:flex;align-items:center;gap:.24em;padding-inline:.18em}
+#object-use.harvest-menu button img {width:1.24em;height:1.24em;flex:none;object-fit:contain;pointer-events:none}
+#object-use.harvest-menu button:disabled img {opacity:.55}
+.jobs-harvest {position:fixed;inset:auto 0 25dvh;z-index:16;margin:auto;width:min(80vw,24em);background:#514a3ced;
+  color:#fff;border:.16em solid white;border-radius:.75em;padding:.45em .7em;pointer-events:none;
+  font:clamp(12px,1.2vw,18px) Verdana,sans-serif;text-align:center}
+.jobs-harvest button {pointer-events:auto;display:block;margin:.4em auto 0;padding:.24em 1em;
+  border:.1em solid #372f22;border-radius:1em;background:linear-gradient(#ff9900,#f60 55%,#d44e00);
+  color:white;font:inherit;font-weight:bold;cursor:pointer}
+.jobs-harvest button:hover {filter:brightness(1.15)}
+/* Niveau de métier : une bannière au milieu en bas de la carte du jeu, qui laisse passer les clics (job-up.ts). */
+#job-up {position:fixed;inset:auto;margin:0;padding:0;border:0;background:none;overflow:visible;pointer-events:none}
+#job-up svg {display:block;overflow:visible;font-family:Verdana,sans-serif;font-weight:bold;user-select:none}
+#job-up span {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ju-text text {fill:#fff}
+.ju-ink {transform:translateY(1.7px)}
+.ju-ink text {fill:#a33a00;stroke:#a33a00;stroke-width:1.6px;stroke-linejoin:round}
+.ju-golden .ju-ink text {fill:#8a4c02;stroke:#8a4c02}
+.ju-job {font-size:12.5px}
+.ju-text .ju-job {fill:#ffecd0}
+.ju-word,.ju-digits text {font-size:18px}
+.ju-digits text {text-anchor:middle}
+.ju-label {font-size:12px;fill:#4a1f0c}
+@media (max-width:680px) {
+  .jobs-content {grid-template-columns:12em minmax(0,1fr)}
+  .jobs-window table {font-size:.84em}
+  .jobs-window .jobs-info {column-gap:.38em}
+  .jobs-window .jobs-info strong {font-size:1em}
+  .jobs-window .job-group:first-child:has(.job-actions) {overflow-x:auto}
+  .jobs-window table.job-capacity {min-width:37em}
+  .jobs-window .jobs-help {max-height:4.7em;overflow:auto;flex:none}
+  .jobs-window .jobs-action {flex-wrap:wrap}
+}
+@media (max-aspect-ratio:4/5) {
+  .jobs-content {grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr)}
+  .jobs-window aside h3,.jobs-window aside h4,.jobs-window aside input {display:none}
+  .jobs-window .jobs-list {display:flex;flex:auto;overflow:auto}
+  .jobs-window .jobs-list .jobs-row {flex:none;width:auto;white-space:nowrap}
+  .jobs-window .jobs-list .jobs-row span {flex:none}
+  .jobs-window .jobs-board {grid-template-columns:42% 1fr}
+}
+@media(max-height:500px){
+  .jobs-window {height:97dvh}
+  .jobs-window .jobs-help {padding:.15em .4em}
+  .jobs-window .jobs-info {padding:.18em .55em}
+  .jobs-emblem,.jobs-emblem img {width:2.45em;height:2.45em}
+  .jobs-window footer {padding-bottom:.25em}
+}

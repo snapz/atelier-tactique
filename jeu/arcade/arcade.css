@@ -1,0 +1,301 @@
+/* Fenêtre au style du client : liseré blanc arrondi, bandeau brun, corps beige, onglets bruns,
+   tableaux à lignes alternées et boutons orange, comme l'atelier d'équipement et les fenêtres natives. */
+.va-root { position: fixed; inset: 0; z-index: 2147483000; display: flex; align-items: center; justify-content: center;
+  background: rgba(20, 14, 8, 0.3); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+  font: 14px/1.4 Verdana, Tahoma, Geneva, sans-serif; color: #514a3c; }
+.va-root[hidden] { display: none; }
+/* Le chat du jeu reste utilisable : la borne se place à côté ou au-dessus. */
+.va-root .va-window { max-width: calc(100% - 12px); max-height: calc(100% - 12px); }
+.va-root.va-peek { opacity: .12; pointer-events: none; }
+html.va-chat-below #chat-panel { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147483000; width: 100%; height: clamp(170px, 26vh, 22rem); }
+html.va-open.touch-game.touch-chat #layout { z-index: 2147483001; }
+html.va-open.touch-game.touch-chat #game { visibility: hidden; }
+/* Un match trouvé, un tournoi ou une invitation passent devant la borne. */
+html.va-open :is(#koli-offer, #tour-alert, #party-alert, #guild-alert) { z-index: 2147483002 !important; }
+.va-root button { font: inherit; cursor: pointer; }
+.va-root button:disabled { cursor: default; }
+.va-root :is(button, input):focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
+.va-window { display: flex; flex-direction: column; box-sizing: border-box; overflow: hidden;
+  background: #d5cfaa; border: 5px solid #fff; border-radius: 18px; box-shadow: 0 0 0 1px #3a312999, 0 6px 22px #17100877; outline: none; }
+.va-window:not(.va-playing) { width: min(1100px, 96vw); height: min(752px, 94vh); height: min(752px, 94dvh);
+  font-size: clamp(14px, 1.4vw, 16px); }
+.va-window.va-playing { width: min(1340px, 97vw); height: min(900px, 95vh); }
+.va-title { display: flex; align-items: center; gap: 1em; flex: none; min-height: 2.5em; padding: 0 .5em 0 .8em; background: #514a3c; color: #fff; }
+.va-title span { flex: 1; font: bold 1.15em/1.2 Verdana, Tahoma, sans-serif; }
+.va-title .va-talk { padding: .18em .95em; font-size: .9em; }
+.va-close { display: grid; place-items: center; width: 1.65em; height: 1.65em; padding: 0; border: 2px solid;
+  border-color: #ffa066 #993a00 #993a00 #ffa066; border-radius: 2px; background: #ff6100; color: #fff; font: bold 1.2em/1 Verdana, Tahoma, sans-serif; }
+.va-close:hover { background: #ff7a26; }
+.va-body { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.va-lobby { flex: 1; min-height: 0; display: flex; flex-direction: column; padding: .7em; }
+.va-lobby[hidden], .va-game[hidden], .va-page[hidden] { display: none; }
+.va-tabs { display: flex; gap: 3px; flex: none; border-bottom: .4em solid #93866c; }
+.va-tab { flex: 1 1 0; min-height: 2.2em; padding: .2em .8em; border: 0; border-radius: 0; background: #494236; color: #fff; white-space: nowrap; }
+.va-tab:hover { background: #5e5647; }
+.va-tab[aria-selected="true"] { background: #beb998; color: #514a3c; font-weight: bold; }
+.va-page { flex: 1; min-height: 0; overflow: auto; padding: .8em .9em; background: #c9bf9d; }
+.va-columns { display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); gap: 1.2em; align-items: start; }
+.va-section { min-width: 0; }
+.va-section + .va-section { margin-top: 1.1em; }
+.va-heading { margin: 0 0 .45em; font: bold 1.05em/1.3 Verdana, Tahoma, sans-serif; color: #514a3c; }
+.va-logo { margin: 0 0 .25em; font: bold 2.57em/1.05 Verdana, sans-serif; letter-spacing: 1px; }
+.va-logo span { -webkit-text-stroke: 1.4px #2b1d10; paint-order: stroke fill; text-shadow: 0 3px 0 #2b1d10; }
+.va-tagline { margin: 0 0 .9em; font-size: .95em; line-height: 1.5; color: #5d5038; }
+.va-btn { box-sizing: border-box; padding: .32em 1.1em; border: 2px solid #4e4028; border-radius: 999px; color: #fff; font-weight: normal;
+  background: linear-gradient(#f19255, #ff6100 9%, #ff6100 50%, #fd6000 50%, #cf4f00 94%, #ad4a0a); line-height: 1.3; white-space: nowrap; }
+.va-btn:hover:not(:disabled) { filter: brightness(1.1); }
+.va-btn:active:not(:disabled) { filter: brightness(.92); }
+.va-btn.va-dark { background: linear-gradient(#a2988a, #7c7263 9%, #7c7263 50%, #776e60 50%, #5c5447 94%, #4f483c); }
+.va-btn:disabled { color: #e9e5d8; background: linear-gradient(#c4bfb2, #a8a396 9%, #a8a396 50%, #a39e91 50%, #8e897c 94%, #847f73); }
+.va-btn.va-big { width: 100%; padding: .5em 1em; font-size: 1.12em; font-weight: bold; }
+.va-search { min-height: 1.7em; margin: .55em 0 1.1em; display: flex; flex-wrap: wrap; align-items: center; gap: .6em; font-size: .95em; }
+.va-search .va-btn { padding: .15em .8em; font-size: .92em; }
+.va-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.va-table th { padding: .38em .6em; background: #514a3c; color: #fff; font-weight: normal; text-align: left; }
+.va-table td { padding: .42em .6em; vertical-align: middle; }
+.va-table tbody tr { background: #c9bf9d; }
+.va-table tbody tr:nth-child(even) { background: #b4ac8d; }
+.va-table tbody tr.va-invited { background: #ecc59b; }
+.va-table :is(th, td):last-child { text-align: right; white-space: nowrap; }
+.va-table td .va-btn { min-width: 6.2em; padding: .22em .9em; }
+.va-table td .va-btn + .va-btn { margin-left: .35em; }
+.va-table :is(.va-invited, .va-keys) td:last-child { white-space: normal; }
+.va-name { font-weight: bold; overflow-wrap: anywhere; }
+.va-detail { color: #5d5038; font-size: .88em; }
+.va-diff { font-weight: bold; }
+.va-diff-0, .va-status-free { color: #2e8b17; }
+.va-diff-1, .va-status-queue { color: #b45400; }
+.va-diff-2, .va-status-fight, .va-status-match { color: #c8231b; }
+.va-table td.va-empty { padding: 1em .7em; text-align: left !important; white-space: normal !important; color: #6d6045; line-height: 1.5; }
+.va-key { display: inline-block; min-width: 1.6em; margin: 0 .3em 0 0; padding: .1em .5em; border: 1px solid #877b63; border-radius: 3px;
+  background: #beb998; color: #514a3c; text-align: center; font-weight: bold; cursor: pointer; }
+.va-key:hover { background: #d5cfaa; border-color: #ff6100; }
+.va-key.va-wait { background: #ff6100; border-color: #993a00; color: #fff; }
+.va-note { margin: .5em 0 .7em; font-size: .88em; color: #5d5038; line-height: 1.45; }
+.va-range { display: grid; grid-template-columns: minmax(9em, 12em) minmax(7.5em, 1fr) 4.6em; align-items: center; gap: .7em; padding: .48em .6em; }
+.va-range:nth-child(even) { background: #b4ac8d; }
+.va-range > span:last-child { text-align: right; font-weight: bold; font-variant-numeric: tabular-nums; }
+.va-range input { min-width: 0; accent-color: #ff6100; }
+.va-range input[type=checkbox] { justify-self: start; width: 1.1em; height: 1.1em; margin: 0; }
+@media (max-width: 840px) {
+  .va-columns { grid-template-columns: minmax(0, 1fr); }
+  .va-section + .va-section { margin-top: 0; }
+}
+@media (max-width: 480px) {
+  .va-lobby { padding: .35em; }
+  .va-tab { padding-inline: .35em; white-space: normal; }
+  .va-page { padding: .7em .4em; }
+  .va-table :is(th, td) { padding-inline: .25em; }
+  .va-table td .va-btn { min-width: 5.2em; padding-inline: .45em; }
+  .va-range { grid-template-columns: 1fr auto; gap: .3em; }
+  .va-range input[type=range] { grid-column: 1 / -1; grid-row: 2; }
+  .va-range input[type=checkbox] + span { display: none; }
+}
+.va-game { flex: 1; min-height: 0; display: flex; flex-direction: column; background: #2f2a22; }
+.va-stage { flex: 1; min-height: 0; position: relative; overflow: hidden;
+  background: radial-gradient(ellipse at 50% 55%, #463f33 0%, #2f2a22 75%); }
+.va-canvas { position: absolute; inset: 0; display: block; }
+.va-bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: .5em .8em;
+  background: #514a3c; color: #fff; }
+.va-bar-actions { display: flex; gap: .5em; }
+.va-root ::-webkit-scrollbar { width: 14px; height: 14px; }
+.va-root ::-webkit-scrollbar-track { background: #beb998; }
+.va-root ::-webkit-scrollbar-thumb { background: #514a3c; border: 4px solid #beb998; border-radius: 7px; }
+.va-root ::-webkit-scrollbar-thumb:hover { background: #3f392e; }
+.va-toasts { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 2147483001; display: flex; flex-direction: column;
+  gap: 8px; align-items: center; pointer-events: none; font: 14px/1.4 Verdana, Tahoma, Geneva, sans-serif; }
+.va-toast { pointer-events: auto; display: flex; align-items: center; gap: .7em; padding: .6em .8em; border: 4px solid #fff; border-radius: 12px;
+  background: #d5cfaa; color: #514a3c; box-shadow: 0 0 0 1px #3a312999, 0 6px 20px #17100877; animation: va-in 0.18s ease-out; }
+.va-toast b { color: #c24a00; }
+.va-toast .va-btn { padding: .2em .9em; font: inherit; }
+@media (max-width: 600px) {
+  .va-toasts { width: calc(100vw - 1em); }
+  .va-toast { box-sizing: border-box; max-width: 100%; flex-wrap: wrap; justify-content: center; }
+  .va-root:not([hidden]):has(.va-lobby:not([hidden])) + .va-toasts { top: auto; bottom: 14px; }
+}
+@keyframes va-in { from { transform: translateY(-8px); opacity: 0; } }
+
+/* File, classement et tribunes */
+.va-root [hidden] {display:none!important}
+.va-root *, .va-root *::before, .va-root *::after {box-sizing:border-box}
+.va-root button, .va-root input {touch-action:manipulation}
+.va-window.va-playing {height:min(900px,95dvh)}
+.va-root .va-btn {font-weight:bold;font-size:.95em}
+.va-live-count {display:inline-block;background:#ff6b0a;border:1px solid #6f401c;color:#fff;min-width:1.55em;padding:.1em .3em;border-radius:20px;font:bold .88em Verdana}
+.va-hero {background:#524a3d;color:#fff;border:2px solid #fff9e6;border-radius:13px;text-align:center;padding:1.1em 1.15em .7em;margin:0 0 1.12em;box-shadow:0 1px 1px #685d4b}
+.va-hero .va-logo {font-size:clamp(32px,3vw,48px);margin-bottom:.18em}
+.va-sub {font-weight:bold;color:#f8eab9}
+.va-hero .va-search {color:#f7ecce;margin:.5em 0 0;justify-content:center;font-size:.86em}
+.va-hero .va-queue {font-size:1.09em;border-color:#31281b;min-height:44px}
+.va-profile {background:#d5cfaa;color:#514a3c;display:grid;grid-template-columns:2fr 1fr 1fr;align-items:center;min-height:4.7em;margin:1.05em 0;border:1px solid #93866c;border-radius:8px;overflow:hidden;font-variant-numeric:tabular-nums}
+.va-profile[hidden] + .va-queue {margin-top:1.05em}
+.va-profile:not(:has(button)) {display:flex;justify-content:center}
+.va-profile button {display:flex;gap:.45em;justify-content:center;align-items:center;height:100%;border:0;background:#f0e9ce;color:inherit;padding:.45em .2em}
+.va-profile button:hover {background:#fce7ab}
+.va-profile b {font-size:1.13em}
+.va-profile small,.va-mine span {display:block;font-size:.8em}
+.va-profile > div + div {border-left:1px solid #ae9f83}
+.va-win {color:#226c11}
+.va-loss {color:#a62315}
+.va-steps {display:flex;gap:.24em;margin-top:.32em}
+.va-steps i {flex:1;background:#b9b08c;border-radius:4px;height:.48em;border:1px solid #998b6b}
+.va-steps .done {background:#ff7200;border-color:#b95200}
+.va-section {margin:0!important}
+.va-section table {border:1px solid #988c71}
+.va-table tbody tr:not(.va-invited,.va-current):nth-child(odd),.va-live-row:nth-child(odd) {background:#d6cead}
+.va-table .va-name {max-width:18em}
+.va-players td:nth-child(2) {white-space:nowrap;font-size:.89em}
+.va-tools,.va-mine,.va-pagination,.va-live-row,.va-pair,.va-watchers,.va-no-live,.va-rivals {display:flex;align-items:center}
+.va-tools {justify-content:space-between;margin-bottom:.75em}
+.va-tools .va-heading {margin:0}
+.va-tools span {font-size:.87em}
+.va-mine {gap:.6em 1.4em;background:#efe8cb;flex-wrap:wrap;border:1px solid #9a8b6c;border-radius:7px;padding:.35em .8em;margin-bottom:.8em;min-height:3em;font-variant-numeric:tabular-nums}
+.va-mine strong {overflow-wrap:anywhere;flex:1}
+.va-mine b {color:#995009}
+.va-mine svg {width:2em}
+.va-scores :is(th,td):not(:nth-child(2)) {text-align:center}
+.va-scores td {padding-block:.32em}
+.va-scores td:first-child b {display:inline-grid;place-items:center;min-width:1.7em;height:1.7em}
+.va-scores .va-current {background:#f7d083}
+.va-medal-1 td:first-child b,.va-medal-2 td:first-child b,.va-medal-3 td:first-child b {border-radius:50%;border:1px solid #765323;box-shadow:inset 0 2px 0 #ffffff8a;color:#383026}
+.va-medal-1 td:first-child b {background:#ffc33e}
+.va-medal-2 td:first-child b {background:#dae4e8}
+.va-medal-3 td:first-child b {background:#d79a65}
+.va-pagination {margin:.7em 0;justify-content:center;gap:1em;font-weight:bold}
+.va-pagination .va-btn {padding:.18em .8em}
+.va-no-live {min-height:14em;background:#d7cfae;flex-direction:column;justify-content:center;gap:.75em;border-radius:8px;text-align:center}
+.va-no-live svg {width:3.5em;height:2.55em}
+.va-live-row {gap:1.5em;padding:.65em 1em;font-size:.96em;background:#b5ac8d}
+.va-pair {flex:1;gap:.85em}
+.va-pair b {flex:1;overflow-wrap:anywhere}
+.va-pair b:first-child {text-align:right}
+.va-pair i,.va-rivals i {color:#b94f00;font-weight:bold;font-style:italic}
+.va-watchers {gap:.35em}
+.va-elapsed {font-variant-numeric:tabular-nums}
+
+/* Avant le match, le chat et les deux joueurs occupent la même fenêtre. */
+.va-window.va-waiting {width:min(660px,96vw);height:min(526px,94dvh);font-size:clamp(14px,1.3vw,16px)}
+.va-waiting .va-game {background:#c9bf9d}
+.va-meeting {padding:.75em;flex:none}
+.va-meeting-inner {text-align:center;border-radius:9px;border:1px solid #958668;background:#dcd4b1;overflow:hidden}
+.va-room-title {margin:0;padding:.48em;font-size:1.1em;background:#514a3c;color:white}
+.va-rivals {display:grid;grid-template-columns:1fr auto 1fr;padding:1em .6em .7em;gap:.75em}
+.va-rivals > div {display:grid;gap:.2em;overflow-wrap:anywhere}
+.va-rivals b {font-size:1.12em}
+.va-rivals span {font-size:.85em}
+.va-rivals i {font-size:1.6em}
+.va-timer {padding:0 .4em .72em;font-size:.9em}
+.va-chat {display:flex;flex-direction:column;flex:none;background:#d5cfaa;min-height:0}
+.va-waiting .va-chat {flex:1;margin:0 .75em .75em;border:1px solid #948768;border-radius:8px;overflow:hidden}
+.va-chat-head {display:flex;justify-content:space-between;background:#514a3c;padding:.3em .75em;color:#fff;font-size:.92em;font-weight:bold}
+.va-chat-head span {font-weight:normal;color:#e9dfba}
+.va-messages {overflow:auto;height:5.2em;line-height:1.5;overflow-wrap:anywhere;padding:.35em .8em;font-size:.95em;user-select:text;overscroll-behavior:contain}
+.va-messages:empty::before {content:"Seuls les deux joueurs voient cette discussion.";color:#766a4e;font-style:italic}
+.va-waiting .va-messages {flex:1;height:auto}
+.va-compose {display:flex;gap:.5em;padding:.3em .5em;background:#b5ad8b}
+.va-compose input {min-width:0;flex:1;padding:.35em .65em;background:#fffaf0;color:#433d32;font:inherit;border:1px solid #9d825e;border-radius:5px;user-select:text}
+.va-root .va-compose input:focus {outline:1px solid #ff7100}
+.va-bar-text {overflow-wrap:anywhere}
+.va-bar-actions {flex-wrap:wrap;justify-content:flex-end}
+.va-touch {display:none}
+@media (any-pointer:coarse) {
+  .va-touch {display:flex;justify-content:center;gap:1%;background:#514a3c;padding-top:3px}
+  .va-touch .va-btn {touch-action:none;width:12%;max-width:76px;padding:0;min-height:42px;font-size:1.4em;user-select:none;-webkit-touch-callout:none}
+  .va-compose input {font-size:16px}
+}
+@media (max-width:1000px) {
+  .va-live-row {gap:.65em}
+  .va-profile {font-size:.93em}
+}
+@media (max-width:840px) {
+  .va-window.va-playing {font-size:13px}
+  .va-rivals {padding:.45em}
+  .va-hero .va-logo {font-size:2em}
+  .va-table :is(th,td) {padding-inline:.4em}
+  .va-bar-actions .va-btn {padding:.4em .75em}
+  .va-live-row {display:grid;grid-template-columns:auto auto auto 1fr}
+  .va-live-row button {justify-self:end}
+  .va-pair {grid-column:1/-1}
+  .va-profile {font-size:1em}
+  .va-bar {flex-wrap:wrap;gap:.3em}
+  .va-mine {gap:.4em .65em}
+}
+@media (max-width:600px) {
+  .va-tab {font-size:12px;padding-inline:.15em;white-space:normal}
+  .va-scores :is(td,th):nth-child(n+6) {display:none}
+  .va-hero {padding:.65em}
+  .va-profile {font-size:.9em}
+  .va-profile svg {display:none}
+  .va-tools span {display:none}
+  .va-btn.va-big {white-space:normal;padding:.35em}
+  .va-players td .va-btn {min-width:auto;padding:.35em .48em}
+  .va-players td:nth-child(2) {white-space:normal}
+  .va-mine strong {min-width:8em}
+  .va-live-row {padding:.5em}
+  .va-bar-actions {gap:.2em}
+  .va-bar-actions .va-btn {font-size:.86em}
+}
+@media (max-height:540px) {
+  .va-window.va-playing {height:97dvh}
+  .va-window .va-title {min-height:2em}
+  .va-meeting {padding:.28em .7em}
+  .va-meeting-inner {display:flex;flex-direction:column}
+  .va-room-title,.va-rivals span {display:none}
+  .va-rivals {gap:.25em;padding:.1em .3em}
+  .va-rivals b {font-size:1em}
+  .va-timer,.va-bar {padding:.15em .45em}
+  .va-bar .va-btn {padding:.27em .58em}
+  .va-messages {height:3.55em}
+  .va-compose {padding:.14em .35em}
+  .va-pair {grid-column:1/-1}
+  .va-profile {min-height:3.5em;margin:.45em 0}
+  .va-hero {padding:.6em}
+  .va-game:not(:has(.va-meeting[hidden])) {overflow:auto}
+}
+@media (max-height:540px) and (min-width:650px) {
+  .va-home {grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);gap:.65em}
+  .va-home .va-profile {font-size:12px}
+  .va-home .va-table td {font-size:12px}
+  .va-home .va-table .va-btn {min-width:auto}
+}
+
+/* La liste défile indépendamment des règles quand le village est animé. */
+.va-roster {max-height:22em;overflow:auto}
+.va-roster th {position:sticky;top:0;background:#514a3c;z-index:1}
+.va-how {background:#d9d1b0;border:1px solid #988c71;border-radius:9px;overflow:hidden;margin-top:1.15em}
+.va-how .va-heading {background:#514a3c;color:#fff;padding:.35em .65em;margin:0}
+.va-how div {display:flex;align-items:center;font-size:.92em;gap:1em;padding:.6em 1em;line-height:1.45}
+.va-how div + div {border-top:1px solid #bfb693}
+.va-blocks {flex:none;display:block;width:9px;height:9px;border-radius:2px;box-shadow:0 0 0 1px #46301e;position:relative;margin:0 14px}
+.va-blocks::after {content:"";position:absolute;inset:0;border-radius:inherit;background:linear-gradient(150deg,#ffffff88,transparent 65%)}
+.va-stack {background:#935ac4;box-shadow:-10px 0 #935ac4,10px 0 #935ac4,0 -10px #935ac4}
+.va-row {background:#e06c1a;box-shadow:-15px 0 #e06c1a,-5px 0 #e06c1a,5px 0 #e06c1a,15px 0 #e06c1a}
+.va-counter {background:#439337;box-shadow:10px 0 #439337,-10px 10px #439337,0 10px #439337}
+@media (min-width:841px) and (max-height:815px) {
+  .va-page[data-page=ladder] {font-size:clamp(13px,1.98vh,15px)}
+  .va-scores td {padding-block:.25em}
+  .va-mine,.va-tools {margin-bottom:.55em}
+  .va-pagination {margin:.45em 0}
+}
+@media (max-width:840px) {
+  .va-roster {max-height:none}
+  .va-how {font-size:13px}
+}
+.va-result {color:#ffd47d}
+
+/* Air hockey : règles illustrées et prise du maillet. */
+.va-disc, .va-dofus {flex:none;display:block;width:30px;height:30px;margin:0 3px;border-radius:50%;border:2px solid #2b1d10}
+.va-disc-me {background:radial-gradient(circle at 50% 50%,#ffe2bd 0 28%,#ff7a1a 31% 62%,#ffc27a 64% 72%,#b34a06 75%)}
+.va-disc-puck {background:radial-gradient(circle at 38% 46%,#fff 0 9%,transparent 10%),radial-gradient(circle at 62% 46%,#fff 0 9%,transparent 10%),radial-gradient(circle at 50% 52%,#4b392c 0 42%,#fff8e6 46%)}
+.va-dofus {width:24px;margin:0 6px;border-radius:50% 50% 50% 50%/60% 60% 42% 42%}
+.va-dofus-a {background:linear-gradient(115deg,#8df08a 0 12%,#2fae3c 14% 49%,#c8203f 51% 88%,#7d0f24)}
+.va-dofus-b {background:linear-gradient(115deg,#b5fff7 0 12%,#1fb5ac 14% 49%,#dc9a1c 51% 88%,#8d5a08)}
+.va-hockey {touch-action:none}
+.va-hockey.va-grab {cursor:grab}
+.va-hockey.va-held {cursor:none}
+/* Téléphone et petite tablette : la borne prend tout l'écran. */
+@media (pointer:coarse) and (max-width:1100px) and (max-height:1100px) {
+  .va-root .va-window {width:100%;height:100%;max-width:100%;max-height:100%;border-width:2px;border-radius:.6em}
+  .va-root .va-close {width:40px;height:40px}
+  .va-root :is(.va-btn,.va-tab) {min-height:36px}
+}

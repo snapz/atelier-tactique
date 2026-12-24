@@ -1,0 +1,20 @@
+/* The strip uses the margin above the bag, leaving the item grid intact. */
+#inventory #gamepad-inventory-help {
+  position:absolute;bottom:100%;left:6em;right:6em;height:1.75em;
+  display:flex;align-items:center;gap:1em;padding:0 .8em;
+  border-radius:.8em .8em 0 0;background:#514a3c;color:#fff7d9;
+  white-space:nowrap;pointer-events:none;
+}
+#inventory #gamepad-inventory-help strong {
+  flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;color:#ffd98b;
+}
+#inventory #gamepad-inventory-help span {display:flex;align-items:center;gap:.36em;font-size:.95em}
+#inventory #gamepad-inventory-help kbd {
+  padding:.07em .4em;border-radius:.42em;border:1px solid #fff4cf;
+  color:#493621;background:linear-gradient(#fffdee,#decc9b);font:bold 1em/1 Verdana,sans-serif;
+}
+#inventory :is(#inventory-items,#quick-grid,.bag-tabs,#adventure-bag-filter) button[data-inventory-pad] {
+  outline:max(2px,.21em) solid #ff7900;outline-offset:min(-2px,-.21em);
+  box-shadow:inset 0 0 0 .36em #fff7c5;background:#fff0aa;z-index:1;
+}
+#inventory #quick-grid button[data-inventory-pad] img {outline:none}

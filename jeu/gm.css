@@ -1,0 +1,426 @@
+/* Le mode GM n'ajoute aucun style aux commandes du joueur. */
+#vekah-gm {
+  --titre:#514a3c; --fenetre:#d5cfaa; --case:#beb998; --bord:#4e4028;
+  --orange:linear-gradient(#ffbd77,#ff7c15 12%,#fa6000 50%,#f45c00 51%,#bf4700 95%,#a23c01);
+  --appuye:linear-gradient(#342e25,#514a3c 22%,#443e33 90%,#5f594e);
+  position:fixed; z-index:12; left:max(6px,env(safe-area-inset-left)); right:max(6px,env(safe-area-inset-right));
+  top:0; height:100dvh; pointer-events:none; color:#413b30; font:13px/1.35 Verdana,Tahoma,Geneva,sans-serif;
+  text-align:left; -webkit-tap-highlight-color:transparent; color-scheme:light;
+}
+#vekah-gm *, #vekah-gm *::before, #vekah-gm *::after { box-sizing:border-box; min-width:0; }
+#vekah-gm [hidden] { display:none !important; }
+#vekah-gm .gm-frame, #vekah-gm .gm-prompt {
+  pointer-events:auto; background:var(--fenetre); color:inherit; border:4px solid white;
+  border-radius:17px; overflow:hidden; box-shadow:0 3px 12px #21180580,0 1px 3px #211805a0;
+}
+#vekah-gm .gm-frame {
+  --gm-scale:1;
+  position:absolute; display:flex; flex-direction:column;
+  width:min(1040px * var(--gm-scale),100%); height:min(724px * var(--gm-scale),100% - 14px);
+  margin:0; overflow-wrap:anywhere; isolation:isolate;
+}
+/* Agrandir aussi les petits textes des onglets. Le cadre déplacé reste en pixels écran. */
+@media (min-width:860px) and (min-height:640px) {
+  #vekah-gm .gm-frame:not(.gm-folded) { --gm-scale:1.14; }
+  #vekah-gm .gm-frame:not(.gm-folded) > * { zoom:var(--gm-scale); }
+}
+#vekah-gm .gm-frame.gm-folded { width:max-content; max-width:min(100%,568px); height:auto; top:4px; }
+#vekah-gm .gm-header {
+  display:flex; align-items:center; gap:7px; padding:6px 8px; background:var(--titre); color:white; flex:none;
+  touch-action:none; cursor:grab; user-select:none; -webkit-user-select:none; -webkit-touch-callout:none;
+}
+#vekah-gm .gm-header.gm-dragging { cursor:grabbing; background:#453c2c; }
+#vekah-gm .gm-handle {
+  display:flex; align-items:center; gap:9px; flex:auto; align-self:stretch;
+}
+#vekah-gm .gm-drag-grip {
+  width:16px; height:24px; flex:none;
+  background:radial-gradient(circle,#f9e9ae 2px,transparent 2.5px) 0 0/8px 8px;
+  filter:drop-shadow(0 1px 0 #342a19);
+}
+#vekah-gm .gm-crest {
+  display:grid; place-items:center; flex:none; width:40px; height:36px; border:2px solid #fbe09b;
+  color:#60451d; background:linear-gradient(#fff9be,#fac853); font-size:15px; line-height:1;
+  border-radius:10px 10px 15px 15px; text-shadow:0 1px #fff8cc; box-shadow:inset 0 -3px #c28927,0 1px 2px #302b22;
+}
+#vekah-gm .gm-identity { display:grid; gap:1px; align-content:center; flex:1; }
+#vekah-gm .gm-identity strong, #vekah-gm .gm-identity span { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#vekah-gm .gm-identity strong { font-size:15px; }
+#vekah-gm .gm-identity span { color:#eee7c6; font-size:11px; }
+#vekah-gm .gm-pick { position:fixed; inset:0; pointer-events:auto; touch-action:none; cursor:crosshair; }
+#vekah-gm .gm-pick canvas { position:fixed; touch-action:none; }
+#vekah-gm .gm-pick-bar {
+  position:absolute; left:50%; transform:translateX(-50%); top:6px; padding:4px 5px 4px 14px;
+  background:var(--titre); color:white; border:3px solid white; border-radius:17px;
+  display:flex; align-items:center; gap:14px; white-space:nowrap; box-shadow:0 2px 6px #0007;
+}
+#vekah-gm .gm-pick-bar.gm-pick-low { top:auto; bottom:6px; }
+#vekah-gm .gm-pick-bar .gm-small { min-height:40px; }
+#vekah-gm .gm-body, #vekah-gm .gm-tools { display:flex; flex-direction:column; flex:1; min-height:0; }
+#vekah-gm .gm-tabs { display:flex; flex:none; gap:2px; padding:2px 2px 0; background:var(--case); }
+#vekah-gm .gm-tabs button {
+  flex:1; border:none; border-radius:0; min-height:35px; padding:5px 1px;
+  background:linear-gradient(#615b4e,#443d32); font-weight:normal; text-shadow:none; box-shadow:none;
+}
+#vekah-gm .gm-tabs button[aria-pressed=true] {
+  color:var(--titre); background:var(--case); font-weight:bold; box-shadow:inset 0 3px 4px #6555394d;
+}
+#vekah-gm .gm-pane {
+  flex:1; min-height:0; overflow:auto; overscroll-behavior:contain; scrollbar-color:#776c57 var(--fenetre);
+  padding:12px; background:var(--case); display:flex; flex-direction:column; gap:10px;
+  scroll-padding:12px; -webkit-overflow-scrolling:touch;
+}
+#vekah-gm .gm-pane > * { flex-shrink:0; }
+#vekah-gm .gm-guide, #vekah-gm .gm-feedback {
+  flex:none; overflow:auto; max-height:26%; padding:8px 12px; background:#fff3c7; color:#514531;
+}
+#vekah-gm .gm-feedback { background:#f6f1db; color:#30511f; font-weight:bold; font-size:12px; }
+#vekah-gm .gm-feedback.gm-error { color:#97290d; }
+#vekah-gm .gm-folded .gm-feedback { max-height:54px; }
+#vekah-gm button, #vekah-gm input, #vekah-gm textarea, #vekah-gm select {
+  margin:0; color:inherit; font:inherit; max-width:100%; min-height:33px; vertical-align:middle;
+}
+#vekah-gm button {
+  display:inline-flex; align-items:center; justify-content:center; gap:4px; border:2px solid var(--bord);
+  background:var(--orange); color:white; padding:4px 13px; border-radius:30px; cursor:pointer;
+  box-shadow:0 1px #fff9; text-shadow:0 1px 1px #703000; font-weight:bold; touch-action:manipulation;
+}
+#vekah-gm .gm-header button { flex:none; box-shadow:none; border-color:#332919; }
+#vekah-gm .gm-header .gm-help { min-width:33px; padding:0; font-size:17px; }
+#vekah-gm button.gm-small { font-size:12px; min-height:28px; padding:3px 10px; }
+#vekah-gm button.gm-danger { background:linear-gradient(#fa8051,#d33a11 30%,#ac270b); }
+#vekah-gm button.gm-secondary { background:linear-gradient(#746c58,#564d3e); text-shadow:none; border-color:#84795e; }
+#vekah-gm button.gm-active, #vekah-gm button:active, #vekah-gm button[aria-pressed=true] {
+  background:var(--appuye); border-color:#eee3c1; box-shadow:inset 0 2px 3px #312c24; text-shadow:none;
+}
+#vekah-gm button:disabled { filter:grayscale(.85); opacity:.63; cursor:default; }
+@media (hover:hover) { #vekah-gm button:not(:disabled):hover { filter:brightness(1.09); } }
+#vekah-gm :focus-visible { outline:2px solid #683d16; outline-offset:1px; }
+#vekah-gm .gm-header :focus-visible, #vekah-gm .gm-tabs :focus-visible { outline:2px solid white; outline-offset:-2px; }
+#vekah-gm input, #vekah-gm select, #vekah-gm textarea {
+  font-weight:normal; background:#fffaf0; color:#3e301e; padding:5px 7px; border:2px solid #908467; border-radius:6px;
+}
+#vekah-gm input[type=checkbox], #vekah-gm input[type=radio] { min-height:0; width:17px; height:17px; accent-color:#99500c; }
+#vekah-gm input[type=search], #vekah-gm input[type=text], #vekah-gm textarea { flex:auto; width:100%; }
+#vekah-gm textarea { resize:vertical; }
+#vekah-gm label { display:flex; flex-wrap:wrap; gap:4px 6px; align-items:center; }
+#vekah-gm h2, #vekah-gm h3, #vekah-gm h4, #vekah-gm p { margin:0; }
+#vekah-gm h2 { font-size:16px; }
+#vekah-gm h3, #vekah-gm h4 { font-size:14px; }
+#vekah-gm .gm-row { display:flex; align-items:center; flex-wrap:wrap; gap:6px; }
+#vekah-gm .gm-row label input[type=number] { width:84px; }
+#vekah-gm .gm-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+#vekah-gm .gm-card {
+  padding:9px; background:var(--fenetre); border:1px solid #948869; border-radius:9px;
+  display:flex; flex-direction:column; gap:8px;
+}
+#vekah-gm .gm-card > h3:first-child, #vekah-gm .gm-prompt h3 {
+  border-radius:8px 8px 0 0; padding:5px 9px; background:var(--titre); color:white; font-size:13px;
+}
+#vekah-gm .gm-card > h3:first-child { margin:-9px -9px 0; }
+#vekah-gm .gm-list { display:grid; gap:4px; max-height:270px; overflow:auto; padding:2px; }
+#vekah-gm .gm-muted { color:#5c5039; font-size:12px; }
+#vekah-gm .gm-prompt { width:min(380px,96vw); max-height:90dvh; overflow:auto; padding:0; }
+#vekah-gm .gm-prompt p { padding:16px; }
+#vekah-gm .gm-prompt .gm-row { justify-content:flex-end; padding:0 12px 12px; }
+#vekah-gm .gm-prompt::backdrop { background:#251d14a3; }
+#vekah-gm .gm-power-tabs button { flex:1 0 auto; padding-inline:9px; }
+#vekah-gm .gm-power-content { display:grid; gap:9px; }
+#vekah-gm .gm-power-footer { margin-top:auto; justify-content:flex-end; }
+#vekah-gm .gm-power-footer span { margin-right:auto; }
+#vekah-gm .gm-power-buttons { justify-content:space-between; }
+#vekah-gm.gm-short:not(.gm-keyboard) .gm-power-buttons {
+  position:sticky; bottom:-7px; padding:5px 0; background:var(--fenetre);
+  box-shadow:0 -1px #948869,0 6px var(--fenetre);
+}
+#vekah-gm .gm-equipment { font-weight:bold; }
+#vekah-gm .gm-equipment select { flex:1; font-weight:normal; }
+#vekah-gm .gm-bonuses { gap:3px 8px; }
+#vekah-gm .gm-stat {
+  display:grid; grid-template-columns:1fr 76px 54px; gap:4px; background:#e6dfbd;
+  padding:1px 5px 1px 8px; font-size:12px; border-radius:5px;
+}
+#vekah-gm .gm-stat:nth-child(4n+3), #vekah-gm .gm-stat:nth-child(4n) { background:#c7c09d; }
+#vekah-gm .gm-stat input { min-height:28px; width:100%; padding:2px 3px; border-width:1px; text-align:center; }
+#vekah-gm .gm-stat output { text-align:right; font-size:12px; font-weight:bold; color:#425621; }
+#vekah-gm .gm-stat input:invalid { outline:2px solid #aa3710; }
+#vekah-gm .gm-search input { width:auto; flex:1; }
+#vekah-gm .gm-results { display:grid; gap:4px; }
+#vekah-gm .gm-results:empty, #vekah-gm .gm-paging:empty { display:none; }
+#vekah-gm .gm-choice { padding:5px 6px; background:#ebe5c7; border-radius:5px; }
+#vekah-gm .gm-choice:nth-child(even) { background:#c7c09d; }
+#vekah-gm .gm-choice strong { flex:1; }
+#vekah-gm .gm-choice small { font-weight:normal; }
+#vekah-gm .gm-paging { justify-content:center; gap:10px; }
+@media (pointer:coarse) {
+  #vekah-gm .gm-frame:not(.gm-folded) { height:min(776px * var(--gm-scale),100% - 14px); }
+  #vekah-gm button, #vekah-gm .gm-tabs button, #vekah-gm button.gm-small { min-height:40px; }
+  #vekah-gm .gm-header .gm-help { min-width:40px; }
+  #vekah-gm input, #vekah-gm select, #vekah-gm textarea { min-height:40px; font-size:16px; }
+  #vekah-gm .gm-stat input { min-height:38px; font-size:16px; }
+}
+@media (max-width:510px) {
+  #vekah-gm { font-size:12px; }
+  #vekah-gm .gm-grid { grid-template-columns:1fr; }
+  #vekah-gm .gm-header { gap:3px; padding:4px; }
+  #vekah-gm .gm-handle { gap:5px; }
+  #vekah-gm .gm-header button { padding:4px 8px; }
+  #vekah-gm .gm-identity strong { font-size:12px; }
+  #vekah-gm .gm-tabs button { font-size:11px; }
+  #vekah-gm .gm-pane { padding:7px; }
+  #vekah-gm .gm-power-tabs { display:grid;grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #vekah-gm .gm-choice { font-size:12px; }
+}
+@media (max-width:380px) {
+  #vekah-gm .gm-crest { width:29px; font-size:12px; }
+  #vekah-gm .gm-header .gm-help { min-width:32px; }
+  #vekah-gm .gm-identity span { white-space:normal; font-size:10px; }
+  #vekah-gm .gm-frame:not(.gm-folded) .gm-crest { display:none; }
+  #vekah-gm .gm-frame:not(.gm-folded) .gm-header button { padding-inline:5px; }
+  #vekah-gm .gm-tabs { flex-wrap:wrap; }
+  #vekah-gm .gm-tabs button { flex-basis:30%; }
+}
+#vekah-gm.gm-short .gm-frame { border-width:3px; }
+#vekah-gm.gm-short .gm-header { padding-block:3px; }
+#vekah-gm.gm-short .gm-pane { padding-block:7px; gap:7px; }
+#vekah-gm.gm-short:not(.gm-keyboard) .gm-pane { scroll-padding-bottom:62px; }
+#vekah-gm.gm-short .gm-power-content > form.gm-card > h3:first-child { display:none; }
+#vekah-gm.gm-short .gm-feedback { padding-block:4px; }
+#vekah-gm.gm-keyboard .gm-frame:not(.gm-folded) .gm-header,
+#vekah-gm.gm-keyboard .gm-tabs, #vekah-gm.gm-keyboard .gm-guide { display:none; }
+#vekah-gm.gm-keyboard .gm-frame:not(.gm-folded) { height:100%; }
+
+#vekah-gm .gm-map-grid { display:grid; grid-template-columns: minmax(0,1.8fr) minmax(240px,1fr); gap:8px; }
+#vekah-gm .gm-frame:has(.gm-map-grid):has(.gm-pane:not([hidden]) .gm-plan):not(.gm-folded) { width:min(820px * var(--gm-scale),100%); height:min(745px * var(--gm-scale),100% - 14px); }
+#vekah-gm .gm-map-grid .gm-card { gap:6px; }
+#vekah-gm .gm-map-grid .gm-muted { margin:2px 0; }
+#vekah-gm .gm-map-grid .gm-small { padding:3px 7px; }
+#vekah-gm .gm-plan { display:block; width:100%; margin:auto; touch-action:none; cursor:crosshair; background:#393426; border-radius:5px; }
+#vekah-gm .gm-brushes { display:grid; grid-template-columns:1fr 1fr; gap:4px; }
+#vekah-gm .gm-brushes button { text-align:left; padding-inline:5px; }
+#vekah-gm .gm-brushes span { display:inline-block; width:13px; height:13px; vertical-align:middle; margin-right:4px; border:1px solid #fff; border-radius:3px; }
+@media (max-width:640px) {
+  #vekah-gm .gm-map-grid { grid-template-columns:1fr; }
+  #vekah-gm .gm-brushes { grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); }
+}
+
+/* Grimoire et bestiaire : feuillet de gauche et fiche du rang choisi. */
+#vekah-gm .gm-book { display:grid; grid-template-columns:42fr 58fr; gap:10px; height:clamp(345px,100dvh - 234px,475px); }
+#vekah-gm .gm-book-list { min-height:0; display:flex; flex-direction:column; gap:7px; }
+#vekah-gm .gm-book-list form { flex-wrap:nowrap; }
+#vekah-gm .gm-book-meta, #vekah-gm .gm-book-pages { display:flex; justify-content:space-between; align-items:center; min-height:28px; }
+#vekah-gm .gm-book-results, #vekah-gm .gm-book-right { overflow:auto; min-height:0; scroll-padding:6px; }
+#vekah-gm .gm-book-results { background:#e2dcbc; border-radius:8px; border:1px solid #95896b; flex:1; }
+#vekah-gm button.gm-book-row {
+  display:grid; grid-template-columns:auto 1fr 16px; width:100%; align-items:center; gap:8px; text-align:left;
+  padding:4px 6px; border:0; border-radius:0; color:inherit; background:#e2dcbc; text-shadow:none; box-shadow:none;
+}
+#vekah-gm button.gm-book-row:nth-child(even) { background:#cec8a5; }
+#vekah-gm button.gm-book-row[aria-pressed=true] { background:#524938; color:white; box-shadow:inset 4px 0 #ff8500; }
+#vekah-gm button.gm-book-row small { display:block; font-size:11px; font-weight:normal; opacity:.9; }
+#vekah-gm button.gm-book-row strong { text-align:center; font-size:18px; }
+#vekah-gm .gm-book-image { flex:none; display:grid; place-items:center; background:#635840; color:#ffe795; font-weight:bold;
+  border:1px solid #908467; box-shadow:inset 0 0 0 1px #fff3; border-radius:6px; overflow:hidden; width:42px; height:42px; }
+#vekah-gm .gm-book-image canvas { grid-area:1/1; }
+#vekah-gm .gm-book-image.gm-slot-icon { width:32px; height:32px; }
+#vekah-gm .gm-book-image[data-picture^="sprite-"] { background:radial-gradient(#ffe8a6,#ba9b62); padding:2px; }
+#vekah-gm .gm-book-head .gm-book-image.gm-book-sprite { width:76px; height:76px; }
+#vekah-gm .gm-book-head .gm-book-image.gm-book-portrait { width:38px; height:38px; }
+@media (max-width:760px) { #vekah-gm .gm-book-head .gm-book-portrait {display:none;} }
+#vekah-gm .gm-book-pages input { width:68px; text-align:center; }
+#vekah-gm .gm-book-pages button { font: bold 22px/1 Verdana; min-width:38px; }
+#vekah-gm .gm-book-right { display:flex; flex-direction:column; gap:8px; padding-right:2px; }
+#vekah-gm .gm-book-right > * { flex:none; }
+#vekah-gm .gm-book-head { display:flex; align-items:center; gap:10px; margin:-9px -9px 0; padding:7px 10px;
+  color:white; background:var(--titre); border-radius:8px 8px 0 0; }
+#vekah-gm .gm-book-head .gm-book-image { width:58px; height:58px; border-color:#ede4be; }
+#vekah-gm .gm-book-head select, #vekah-gm .gm-mob-spell button { margin-left:auto; flex:none; }
+#vekah-gm .gm-book-head small { color:#ebdfb4; }
+#vekah-gm .gm-book-controls > * { flex:auto; }
+#vekah-gm .gm-form-target { flex-wrap:nowrap; }
+#vekah-gm .gm-form-target label { display:flex; flex:1; min-width:0; align-items:center; gap:8px; }
+#vekah-gm .gm-form-target select { flex:1; min-width:0; }
+#vekah-gm .gm-form-target button { min-width:36px; }
+#vekah-gm .gm-form-actor > div { flex:1; min-width:104px; }
+#vekah-gm .gm-form-actor small { display:block; margin-top:3px; }
+#vekah-gm .gm-facts, #vekah-gm .gm-resists { display:grid; grid-template-columns:repeat(3,1fr); gap:4px; }
+#vekah-gm .gm-facts > div, #vekah-gm .gm-resists > div {
+  padding:5px 1px; border-radius:5px; background:#f2eac9; text-align:center; border:1px solid #a79877; }
+#vekah-gm .gm-facts small, #vekah-gm .gm-resists small { display:block; font-size:11px; color:#574f40; }
+#vekah-gm .gm-blue strong { color:#214883; }
+#vekah-gm .gm-green strong { color:#286215; }
+#vekah-gm .gm-red strong { color:#a32e14; }
+#vekah-gm .gm-resists { grid-template-columns:repeat(5,1fr); }
+#vekah-gm .gm-resists > div { border-bottom:3px solid #544f48; }
+#vekah-gm .gm-resists .gm-resist-1 { border-bottom-color:#b47938; }
+#vekah-gm .gm-resists .gm-resist-2 { border-bottom-color:#d63e1f; }
+#vekah-gm .gm-resists .gm-resist-3 { border-bottom-color:#377aa7; }
+#vekah-gm .gm-resists .gm-resist-4 { border-bottom-color:#448444; }
+#vekah-gm .gm-book-stats { display:grid; grid-template-columns:1fr 1fr; gap:3px; margin-top:5px; }
+#vekah-gm .gm-book-stats div { display:flex; justify-content:space-between; gap:6px; font-size:12px; background:#f2eac9; padding:3px 6px; }
+#vekah-gm .gm-active-powers, #vekah-gm .gm-more-stats { background:#d6d0ae; border-radius:7px; }
+#vekah-gm .gm-active-powers[open] { padding-bottom:6px; }
+#vekah-gm .gm-active-powers > :not(summary) { margin:6px 6px 0; }
+#vekah-gm .gm-monster-size { background:#d6d0ae; padding:5px 7px; border-radius:7px; gap:5px; }
+#vekah-gm .gm-monster-size strong { min-width:102px; font-size:12px; white-space:nowrap; }
+#vekah-gm .gm-monster-size input[type=range] { flex:1 1 74px; min-width:64px; width:0; padding:0; accent-color:#e85b00; }
+#vekah-gm .gm-book summary, #vekah-gm .gm-fact-title {
+  color:white; background:#5b5241; border-radius:6px; font-weight:bold; padding:6px 8px; }
+#vekah-gm .gm-book summary { cursor:pointer; }
+#vekah-gm .gm-fact-list { margin:0; padding-left:22px; }
+#vekah-gm .gm-fact-list li { margin-bottom:3px; }
+#vekah-gm .gm-crit { color:#fff0aa; }
+#vekah-gm .gm-mob-spell { flex-wrap:nowrap; }
+#vekah-gm .gm-mob-spell .gm-book-image { width:36px; height:36px; }
+@media (max-width:620px) {
+  #vekah-gm .gm-book { height:auto; grid-template-columns:1fr; }
+  #vekah-gm .gm-book-list { height:325px; }
+  #vekah-gm .gm-book-head { flex-wrap:wrap; }
+  #vekah-gm .gm-book-head > div { flex:1; }
+}
+
+/* Onglet Gladiadéfi (gm-gladiadefi.js). Les couleurs des cartes sont celles du combat. */
+#vekah-gm .gm-duel-teams { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
+#vekah-gm .gm-duel-teams > div { display:grid; gap:4px; align-content:start; }
+#vekah-gm .gm-duel-slot { display:flex; align-items:center; justify-content:space-between; width:100%; min-height:40px;
+  padding:4px 10px; border:2px dashed #908467; border-radius:6px; color:#5c5039; font-size:12px; }
+#vekah-gm button.gm-duel-filled { background:#fffaf0; color:#3e301e; border-style:solid; border-color:#d95d00; text-shadow:none; font-size:13px; }
+#vekah-gm .gm-duel-filled span:first-child { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#vekah-gm .gm-duel-filled span:last-child { flex:none; font-size:19px; line-height:1; }
+#vekah-gm .gm-duel-players { grid-template-columns:repeat(auto-fill,minmax(178px,1fr)); max-height:240px; }
+#vekah-gm button.gm-duel-player { display:grid; gap:1px; justify-content:stretch; text-align:left; padding:5px 9px; border:1px solid #a79877;
+  border-radius:6px; background:#f2eac9; color:inherit; text-shadow:none; box-shadow:none; }
+#vekah-gm .gm-duel-player strong, #vekah-gm .gm-duel-player small { overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+#vekah-gm .gm-duel-player small { font-weight:normal; font-size:11px; color:#574f40; }
+#vekah-gm button.gm-duel-chosen:disabled { filter:none; opacity:1; border-color:#d95d00; background:#ffe3b8; }
+#vekah-gm .gm-duel-log, #vekah-gm .gm-duel-log article { display:grid; gap:7px; }
+#vekah-gm .gm-duel-log article + article { border-top:1px solid #948869; padding-top:7px; }
+#vekah-gm .gm-duel-hand { display:flex; flex-wrap:wrap; align-items:baseline; gap:4px 5px; }
+#vekah-gm .gm-duel-hand small { margin-right:4px; color:#5c5039; }
+#vekah-gm .gm-duel-card { padding:1px 7px; border-radius:5px; color:white; background:#6e6049; font-size:11px; }
+#vekah-gm .gm-rarity-1 { background:#2c608d; }
+#vekah-gm .gm-rarity-2 { background:#5e4c81; }
+#vekah-gm .gm-rarity-3 { background:#a65c00; }
+
+/* Sur le terrain tactile le bouton Ouvrir suffit pour retrouver tous les outils. */
+html.touch-game #vekah-gm .gm-folded .gm-identity,
+html.touch-game #vekah-gm .gm-folded .gm-hand-start,
+html.touch-game #vekah-gm .gm-folded .gm-exit {display:none;}
+html.touch-game #vekah-gm .gm-folded .gm-header {padding:2px 4px;gap:4px;}
+html.touch-game #vekah-gm .gm-folded .gm-handle {gap:4px;min-height:40px;padding-inline:2px;}
+html.touch-game #vekah-gm .gm-folded {border-width:2px;}
+html.touch-game #vekah-gm .gm-folded .gm-fold {min-height:38px;min-width:76px;}
+
+/* Téléportation GM. Seuls les résultats et la carte occupent la hauteur restante. */
+#vekah-gm .gm-tabs .gm-travel-tab { flex:1.55; }
+#vekah-gm .gm-pane > .gm-destinations { flex:1; min-height:360px; }
+#vekah-gm .gm-destinations > :is(h3,.gm-row) { flex-shrink:0; }
+#vekah-gm .gm-travel-mode button { flex:1; padding-inline:5px; }
+#vekah-gm .gm-travel-mode button[aria-pressed=true] {
+  background:var(--orange); border-color:var(--bord); box-shadow:0 1px #fff9; text-shadow:0 1px 1px #703000;
+}
+#vekah-gm .gm-destinations > input[type=search] {
+  flex:0 0 36px; height:36px; width:100%; align-self:stretch;
+}
+@media (pointer:coarse) {
+  #vekah-gm .gm-destinations > input[type=search] { flex-basis:40px; height:40px; }
+}
+#vekah-gm .gm-travel-content { display:flex; flex:1; min-height:0; gap:9px; }
+#vekah-gm .gm-directory, #vekah-gm .gm-travel-detail, #vekah-gm .gm-atlas {
+  display:flex; flex-direction:column; flex:1; min-height:0; gap:6px;
+}
+#vekah-gm .gm-directory { flex:0 0 40%; }
+#vekah-gm .gm-directory > strong, #vekah-gm .gm-travel-detail > .gm-row {
+  display:flex; align-items:center; min-height:28px; flex:none; font-size:12px;
+}
+#vekah-gm .gm-dungeon-index, #vekah-gm .gm-places {
+  position:relative; overflow:auto; min-height:0; overscroll-behavior:contain;
+  border:1px solid #a49a76; border-radius:6px; background:#ebe5c9;
+}
+#vekah-gm .gm-count { margin-right:auto; font-size:12px; }
+#vekah-gm .gm-dungeon-index button, #vekah-gm .gm-place {
+  display:flex; align-items:center; gap:8px; width:100%; text-align:left; justify-content:flex-start;
+  background:#f6f1db; color:inherit; border:0; border-radius:0; box-shadow:none;
+  padding:7px 9px; border-bottom:1px solid var(--case); text-shadow:none;
+}
+#vekah-gm .gm-dungeon-index button { min-height:42px; }
+#vekah-gm .gm-dungeon-index button:nth-child(even), #vekah-gm .gm-place:nth-child(even) { background:#ebe5c9; }
+#vekah-gm .gm-dungeon-index button[aria-pressed=true] { background:#ffe09a; box-shadow:inset 4px 0 #dc6704; }
+#vekah-gm .gm-dungeon-index span {
+  flex:none; width:62px; font-size:11px; padding:3px 0; border-radius:5px;
+  text-align:center; background:var(--titre); color:white;
+}
+#vekah-gm .gm-place img { width:28px; height:28px; object-fit:contain; }
+#vekah-gm .gm-place span { display:block; font-size:12px; color:#655941; }
+#vekah-gm .gm-place button { flex:none; margin-left:auto; }
+#vekah-gm .gm-atlas canvas {
+  flex:1 1 0; width:100%; height:0; min-height:0; border-radius:7px; touch-action:none; user-select:none;
+}
+#vekah-gm .gm-atlas select { flex:1; }
+#vekah-gm .gm-atlas strong { min-height:18px; }
+@media (max-width:670px) {
+  #vekah-gm .gm-travel-content { flex-direction:column; gap:4px; }
+  #vekah-gm .gm-directory { flex-basis:38%; }
+  #vekah-gm .gm-directory > strong, #vekah-gm .gm-travel-detail > .gm-row { min-height:18px; }
+  #vekah-gm .gm-atlas .gm-row { gap:3px; }
+  #vekah-gm .gm-atlas button.gm-small { padding-inline:6px; }
+  #vekah-gm .gm-atlas select { font-size:13px; padding:2px; }
+}
+@media (max-width:760px) {
+  #vekah-gm .gm-tabs { flex-wrap:wrap; }
+  #vekah-gm .gm-tabs button, #vekah-gm .gm-tabs .gm-travel-tab { flex:1 1 23%; }
+}
+
+/* L’écu reste accolé à Héros. Le compteur de joueurs reste au bord du bandeau. */
+#heroes-open:has(+ #gm-admin-open) {margin-right:0}
+#gm-admin-open {
+  flex:none; display:inline-flex; align-items:center; justify-content:center; position:relative;
+  box-sizing:border-box; margin:0 auto 0 .35em; padding:0 .27em; height:1.48em; border-radius:1em;
+  border:1px solid #e0c480; background:linear-gradient(#72644a,#473e2b); cursor:pointer; font:inherit;
+}
+#gm-admin-open svg {display:block; width:1.2em; height:1.2em}
+#gm-admin-open:is(:hover,:focus-visible) {background:#884513;border-color:white}
+#gm-admin-open.gm-unread::after {content:'';position:absolute;top:-2px;right:-2px;background:#ca2d12;border:1px solid white;border-radius:50%;width:.5em;height:.5em}
+#vekah-gm .gm-tabs .gm-reports-tab {flex:1.6}
+#vekah-gm .gm-tabs button {white-space:nowrap}
+#vekah-gm .gm-v-list {flex:1 1 auto;overflow:auto;overscroll-behavior:contain;min-height:110px}
+#vekah-gm .gm-v-entry {padding:12px;background:#f6f1db;border:1px solid #998762;border-radius:10px;margin:0 3px 7px 0}
+.gm-vigie-toast,.gm-vigie-confirm {
+  box-sizing:border-box; position:fixed; background:#f6f1db; border:3px solid white; border-radius:14px;
+  font:13px/1.45 Verdana,sans-serif;color:#453b2a; box-shadow:0 4px 22px #25190480;
+  padding:14px; width:min(395px,100vw - 20px); max-height:calc(100dvh - 24px); overflow:auto; overflow-wrap:anywhere;
+}
+.gm-vigie-toast {top:max(12px,env(safe-area-inset-top)); right:max(12px,env(safe-area-inset-right));z-index:72; text-align:left}
+/* Panneau ouvert : la bulle passe en bas, elle couvrait les onglets. */
+body:has(#vekah-gm) .gm-vigie-toast {top:auto; bottom:max(12px,env(safe-area-inset-bottom))}
+.gm-vigie-toast h3 {margin:-14px -14px 12px; background:#514a3c;color:#fff1c1;font:bold 14px Verdana;padding:9px 14px}
+.gm-vigie-confirm::backdrop {background:#24150570}
+.gm-v-head,.gm-v-actions {display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.gm-v-head time {margin-left:auto; font-size:11px; color:#665841}
+.gm-v-label {background:#5b5541;color:white;border-radius:12px;font:bold 11px Verdana;padding:4px 9px}
+.gm-v-label.grave {background:#982d1a}
+.gm-v-label.attention {background:#945000}
+.gm-v-title {display:block;margin:9px 0 3px}
+.gm-vigie-toast p {margin:0}
+.gm-v-actions {margin-top:10px;font-size:12px}
+.gm-v-live {margin-right:auto;color:#8c3600;font-weight:bold}
+.gm-v-actions button,.gm-vigie-toast button,#vekah-gm .gm-v-actions button {padding:6px 10px;cursor:pointer;background:linear-gradient(#70634c,#43392a);border:1px solid #514328;border-radius:18px;color:white;font:bold 12px Verdana}
+.gm-v-actions button.gm-v-remove,#vekah-gm .gm-v-actions button.gm-v-remove {background:linear-gradient(#c05228,#902c10)}
+.gm-v-actions button:hover {filter:brightness(1.15)}
+.gm-v-actions button:disabled {opacity:.6;cursor:wait}
+#vekah-gm .gm-place.gm-last-place {box-shadow:inset 4px 0 #dc6704; background:#ffe09a}
+@media(max-width:980px) {
+  #vekah-gm .gm-tabs {flex-wrap:wrap}
+  #vekah-gm .gm-tabs button,#vekah-gm .gm-tabs .gm-travel-tab,#vekah-gm .gm-tabs .gm-reports-tab {flex:1 1 22%;min-height:30px;font-size:12px}
+}
+@media(max-width:510px) {
+  #vekah-gm .gm-tabs button,#vekah-gm .gm-tabs .gm-travel-tab,#vekah-gm .gm-tabs .gm-reports-tab {flex:1 1 30%;font-size:11px}
+}
+@media(max-width:380px),(max-height:510px) {
+  #vekah-gm .gm-frame .gm-tabs:has(button:nth-child(2)) {
+    display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior:contain;scrollbar-width:thin;
+  }
+  #vekah-gm .gm-tabs button,#vekah-gm .gm-tabs .gm-travel-tab,#vekah-gm .gm-tabs .gm-reports-tab {
+    flex:1 0 auto;padding-inline:9px;min-height:32px
+  }
+}

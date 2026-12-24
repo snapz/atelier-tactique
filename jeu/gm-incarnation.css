@@ -1,0 +1,64 @@
+/* La souris et le doigt traversent le cadre partout sauf sur l'encart. */
+#vekah-incarnation {
+  position:fixed; z-index:3; pointer-events:none; inset:6px;
+  font:12px/1.3 Verdana,Tahoma,Geneva,sans-serif; text-align:left; color:white;
+  -webkit-tap-highlight-color:transparent; user-select:none; -webkit-user-select:none;
+}
+html.touch-game #vekah-incarnation {
+  left:max(env(safe-area-inset-left),var(--touch-left,0px));
+  top:max(env(safe-area-inset-top),var(--touch-top,0px));
+  right:max(env(safe-area-inset-right),calc(100% - var(--touch-left,0px) - var(--touch-width,100%)));
+  bottom:max(env(safe-area-inset-bottom),calc(100% - var(--touch-top,0px) - var(--touch-height,100%)));
+  margin:4px;
+}
+#vekah-incarnation aside {
+  --inc-x:50%; --inc-y:0%;
+  position:absolute; left:var(--inc-x); top:var(--inc-y);
+  transform:translate(calc(0% - var(--inc-x)),calc(0% - var(--inc-y)));
+  display:flex; box-sizing:border-box; width:min(354px,100%); pointer-events:auto;
+  border:3px solid white; border-radius:15px; background:#514a3c; overflow:hidden;
+  box-shadow:0 2px 6px #291b0e88;
+}
+#vekah-incarnation header {
+  display:flex; flex:1; min-width:0; align-items:center; gap:5px; padding:3px 4px 3px 6px;
+  cursor:grab; touch-action:none; -webkit-touch-callout:none;
+}
+#vekah-incarnation header:active { cursor:grabbing; }
+#vekah-incarnation header::before {
+  content:""; flex:none; width:14px; height:21px;
+  background:radial-gradient(circle,#f9e9ae 1.5px,transparent 2px) 0 0/7px 7px;
+  filter:drop-shadow(0 1px 0 #342a19);
+}
+#vekah-incarnation header div { flex:auto; min-width:0; }
+#vekah-incarnation strong {
+  display:block; font-size:13px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
+#vekah-incarnation span { display:block; font-size:11px; color:#f6e8be; }
+#vekah-incarnation button {
+  display:block; color:white; cursor:pointer; font:inherit; font-weight:bold; text-shadow:0 1px 1px #763000;
+  background:linear-gradient(#ffbd77,#ff7c15 12%,#fa6000 50%,#f45c00 51%,#bf4700 95%,#a23c01);
+  border:2px solid #4e4028; border-radius:24px; padding:0; touch-action:manipulation;
+}
+#vekah-incarnation button:active { background:#514a3c; }
+#vekah-incarnation button:focus-visible { outline:2px solid white; outline-offset:-4px; }
+#vekah-incarnation header button {
+  flex:none; width:38px; height:38px; background:#756c57; border-color:#342a19;
+  display:grid; place-items:center;
+}
+#vekah-incarnation header button::before {
+  content:""; width:9px; height:9px; border:solid white; border-width:3px 3px 0 0;
+  transform:translateY(2px) rotate(-45deg);
+}
+#vekah-incarnation .inc-folded { width:min(186px,100%); }
+#vekah-incarnation .inc-folded:not(.inc-waiting) span { display:none; }
+#vekah-incarnation .inc-folded header button::before { transform:translateY(-2px) rotate(135deg); }
+#vekah-incarnation #incarnation-return {
+  margin:4px 5px 4px 1px; flex:none; width:96px; min-height:38px; border-color:#342a19;
+}
+#vekah-incarnation .inc-waiting:not(.inc-folded) { width:min(266px,100%); }
+#vekah-incarnation #incarnation-return:disabled { filter:grayscale(.8); cursor:wait; }
+#vekah-incarnation [hidden] { display:none; }
+@media (pointer:coarse) {
+  #vekah-incarnation #incarnation-return { min-height:40px; }
+  #vekah-incarnation header button { width:40px; height:40px; }
+}

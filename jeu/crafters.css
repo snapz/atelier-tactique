@@ -1,0 +1,69 @@
+/* Atelier à deux, livre des artisans et options de référencement. Le cadre et les cases sont ceux de la banque (market.css) et des métiers (jobs.css). */
+.crafter-options {display:flex;flex-direction:column;gap:.55em}
+.crafter-options .job-group+.job-group {margin-top:0}
+.crafter-options label {display:flex;align-items:center;gap:.5em;padding:.4em .7em}
+.crafter-options label:nth-of-type(odd) {background:#d6cbaa}
+.crafter-options input[type=checkbox] {width:1.25em;height:1.25em;accent-color:#e96a04}
+.crafter-options label:has(input:disabled) {color:#817960}
+.crafter-options input[type=range] {flex:1;max-width:14em;accent-color:#e96a04;padding:0}
+.crafter-options output {font-weight:bold;min-width:1.2em}
+.crafter-mode {display:flex;align-items:center;justify-content:space-between;padding:.45em .7em 0}
+.jobs-window .crafter-options button,.jobs-window .crafters-card button {border-radius:1.25em;border:.14em solid #514a3c;color:#fff;
+  background:linear-gradient(#ff9105,#ff6300 60%,#c84900);box-shadow:inset 0 .12em #ffbf78;padding:.24em 1.1em;font-size:.92em;text-shadow:0 1px #813a00}
+.jobs-window .crafter-options form>button {display:block;margin:.5em auto}
+
+@media (min-aspect-ratio:4/5) {
+  #crafters-book .jobs-content {grid-template-columns:15em minmax(0,1fr)}
+}
+#crafters-book .crafters-table {flex:1;min-height:0;overflow:auto;scrollbar-color:#83775d #ded8b9;scrollbar-width:thin}
+#crafters-book thead th {position:sticky;top:0;z-index:1}
+#crafters-book tbody tr {cursor:pointer}
+#crafters-book tbody tr:hover {background:#f3e7ad}
+#crafters-book tbody tr[aria-selected=true] {background:#e8ae56}
+#crafters-book td button {border:0;background:none;padding:0;font-weight:bold;text-align:left}
+.crafters-card {flex:none;background:#e4dab9;border-top:.08em solid #8a7959;padding:.5em .7em;display:grid;grid-template-columns:1fr auto;gap:.2em .8em}
+.crafters-card ul {margin:0;padding:0;list-style:none;grid-column:1;display:flex;flex-wrap:wrap;gap:.1em 1.1em}
+.crafters-card .job-actions {grid-column:2;grid-row:1/3;flex-direction:column;padding:0}
+
+#craft-dialog {z-index:40}
+#craft-dialog>section {width:19em;grid-template-rows:2.1em 2.7em 1.8em minmax(0,1fr) .68em}
+#craft-dialog .craft-box {grid-template-rows:2.1em minmax(0,1fr) auto auto auto}
+#craft-dialog header span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#craft-dialog .craft-baskets {padding:.35em .68em 0;overflow:auto;scrollbar-width:none;display:flex;flex-direction:column;gap:.3em;min-height:0}
+#craft-dialog .craft-basket {flex:none}
+#craft-dialog .craft-basket h4 {margin:0;display:flex;justify-content:space-between;align-items:center;gap:.4em;min-height:1.65em;padding:0 .45em;
+  background:#514a3c;color:white;font-size:.92em;border-radius:.4em .4em 0 0}
+#craft-dialog .craft-basket h4 span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#craft-dialog .craft-basket[data-ready] h4 {background:#4c7a1c}
+#craft-dialog .craft-basket .bank-grid {margin:0}
+#craft-dialog .craft-basket ul {grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:2.45em;max-height:4.9em}
+#craft-dialog .craft-kamas {flex:none;min-height:0;height:1.4em;padding:0 1.55em 0 .6em;border:0;border-radius:.4em;box-shadow:none;font:inherit;font-weight:bold;
+  color:#514a3c;background:#f8f3e7 url('/converted/hud/bag-kama.png') right .15em center / 1.25em auto no-repeat}
+#craft-dialog .craft-kamas:disabled {opacity:1;filter:none;color:white;background-color:transparent}
+#craft-dialog .craft-kamas:enabled:is(:hover,:focus-visible) {outline:.13em solid #f60;background-color:#fff6ce}
+#craft-dialog .craft-product {display:flex;align-items:center;justify-content:space-between;gap:.5em;padding:.3em .68em .1em;font-size:.88em;line-height:1.15;min-height:3em}
+#craft-dialog .craft-product span {display:flex;align-items:center;gap:.4em;min-width:0}
+#craft-dialog .craft-product img {width:2.4em;height:2.4em;object-fit:contain;flex:none}
+#craft-dialog .craft-box>small {padding:0 .68em;font-size:.76em;line-height:1.2}
+#craft-dialog .craft-go {display:flex;align-items:center;justify-content:space-between;gap:.4em;padding:.35em .68em .5em}
+#craft-dialog .craft-go button {min-width:0;width:auto;white-space:nowrap;padding-inline:.55em}
+#craft-dialog .craft-go button:last-child {font-weight:700;min-width:8.6em}
+#craft-dialog .craft-go button[data-ready] {filter:brightness(.75)}
+#craft-dialog .craft-useful {display:flex;align-items:center;gap:.4em;padding:0 .68em;font-size:.92em}
+#craft-dialog .craft-useful input {accent-color:#e96a04;width:1.15em;height:1.15em;margin:0}
+#craft-dialog form div {display:flex;flex-wrap:wrap;gap:.4em;width:100%}
+#craft-dialog form div button {flex:1 1 30%;width:auto;font-weight:700}
+#craft-dialog.bank-compact .craft-box {grid-template-rows:2em minmax(0,1fr) auto auto auto}
+#craft-dialog.bank-compact>section:last-of-type {grid-template-rows:2em 2.6em 1.7em minmax(0,1fr) .5em}
+#craft-dialog.bank-compact .craft-basket li:nth-child(n+7)[aria-hidden=true] {display:none}
+#craft-dialog.bank-compact .craft-product {min-height:0}
+#craft-dialog.bank-compact .craft-box>small {display:none}
+#craft-dialog .craft-product button {flex:none;width:auto;min-width:6.4em}
+#craft-dialog .craft-useful {justify-content:flex-start}
+#craft-dialog .craft-useful input {flex:none}
+/* Écran debout : la fiche de l'artisan reprend ce que le tableau ne montre plus. */
+@media (max-aspect-ratio:4/5) {
+  #crafters-book :is(th,td):nth-child(5),#crafters-book :is(th,td):nth-child(6),#crafters-book :is(th,td):nth-child(7) {display:none}
+  .crafters-card {grid-template-columns:minmax(0,1fr)}
+  .crafters-card .job-actions {grid-column:1;grid-row:auto;flex-direction:row}
+}

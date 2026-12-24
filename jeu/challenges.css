@@ -1,0 +1,75 @@
+#pvm-challenges:not([hidden]) {
+  position:absolute;z-index:3;top:calc(54 * var(--unit));left:calc(10 * var(--unit) - var(--map-gutter,0px));
+  display:grid;justify-items:center;gap:.45em;font:clamp(11px,calc(10 * var(--unit)),20px)/1.3 Verdana,sans-serif;
+  --challenge-size:clamp(34px,calc(34 * var(--unit)),78px);
+}
+#pvm-challenges [hidden] {display:none!important}
+#map-location[hidden] ~ #pvm-challenges {top:.65em}
+#pvm-challenges button {
+  cursor:pointer;touch-action:manipulation;box-sizing:border-box;font:inherit;color:white;
+  border:.12em solid #493c2a;border-radius:1em;padding:.35em 1em;
+  background:linear-gradient(#ff9900,#ff6700 50%,#da4d00);box-shadow:inset 0 .11em #ffbd65;
+}
+#pvm-challenges button:hover,#pvm-challenges button:focus-visible {filter:brightness(1.13)}
+#pvm-challenges .challenge-toggle {
+  width:var(--challenge-size);height:1.28em;padding:0;line-height:1;font-weight:bold;
+  border:.12em solid white;text-shadow:0 1px #704416;box-shadow:0 .12em .2em #21170366;
+}
+#pvm-challenges .challenge-stack {display:grid;justify-items:center;gap:.5em}
+#pvm-challenges button[data-goal] {
+  display:block;position:relative;padding:0;background:none;border:0;border-radius:20%;
+  width:var(--challenge-size);height:var(--challenge-size);box-shadow:0 .14em .27em #24160566;
+}
+#pvm-challenges button[data-goal][aria-expanded=true] {outline:.15em solid #ffe76d}
+.challenge-art {position:relative;display:inline-block;width:100%;height:100%;overflow:hidden;vertical-align:middle;border-radius:19%}
+:is(#pvm-challenges,#fight-results) .challenge-art img {position:absolute;width:700%;height:700%;max-width:none;max-height:none;pointer-events:none}
+:is(#pvm-challenges,#fight-results) .challenge-art .challenge-fallback {position:static;width:100%;height:100%;object-fit:contain;background:#514a3c}
+:is(#pvm-challenges,#fight-results) .challenge-mark {
+  position:absolute;bottom:-.12em;right:-.14em;border-radius:50%;font:bold 1.36em/1 Verdana,sans-serif;
+  width:1.26em;height:1.26em;display:grid;place-items:center;border:.09em solid white;
+  box-shadow:0 .08em .12em #28170f66;background:#4d891a;
+}
+:is(#pvm-challenges,#fight-results) [data-state=failed] .challenge-mark {background:#bc3219}
+:is(#pvm-challenges,#fight-results) [data-state=failed] .challenge-art {filter:grayscale(1) brightness(.77)}
+#pvm-challenges .challenge-group {
+  display:flex;align-items:center;gap:.28em;color:#ffdd7d;white-space:nowrap;font-size:.85em;
+  font-weight:bold;text-shadow:0 1px 2px #241708;background:#3a3124da;border-radius:.7em;padding:.16em .4em;
+}
+#pvm-challenges .challenge-group::before {content:"";width:1.18em;height:1.18em;background:center/contain no-repeat url(/converted/hud/star-fill.png);filter:sepia(1) saturate(8)}
+#pvm-challenges .challenge-help {
+  position:absolute;display:none;top:0;left:calc(100% + .55em);width:min(22em,60vw);box-sizing:border-box;
+  border-radius:.55em;background:#15130fec;color:#fff;padding:.65em .8em;line-height:1.42;white-space:normal;
+  text-align:left;pointer-events:none;box-shadow:0 .12em .25em #32260670;
+}
+#pvm-challenges:has(.challenge-viewer[hidden]) button:is(:hover,:focus-visible) .challenge-help {display:block}
+#pvm-challenges .challenge-help :is(strong,small,em) {display:block}
+#pvm-challenges .challenge-help strong {color:#ffd47d;font-size:1.08em;margin-bottom:.3em}
+#pvm-challenges .challenge-help em {font-style:normal;color:#bdea80;margin-top:.35em}
+#pvm-challenges [data-state=failed] .challenge-help small {color:#ff9883}
+#pvm-challenges .challenge-viewer {
+  position:absolute;left:calc(100% + .55em);top:0;width:min(23.5em,68vw);max-height:min(65vh,calc(325 * var(--unit)));
+  background:#d5cfaa;color:#514a3c;border:.24em solid #fff;box-shadow:0 .2em .5em #32260666;
+  border-radius:.95em;overflow:auto;line-height:1.4;padding-bottom:.62em;text-align:center;
+}
+#pvm-challenges .challenge-viewer header {display:flex;align-items:center;justify-content:space-between;text-align:left;background:#514a3c;color:#fff;gap:.45em;padding:.36em .58em}
+#pvm-challenges .challenge-viewer header button {font:bold 1.15em/1 Verdana,sans-serif;border-radius:.15em;padding:0;width:1.22em;height:1.22em;flex:none}
+#pvm-challenges .challenge-verdict {display:block;background:#bfb797;padding:.21em}
+#pvm-challenges [data-state=failed] .challenge-verdict {color:#912913}
+#pvm-challenges [data-state=passed] .challenge-verdict {color:#30610a}
+#pvm-challenges .challenge-viewer p {text-align:left;margin:.6em .8em}
+#pvm-challenges .challenge-gains {display:flex;gap:.35em;margin:0 .55em}
+#pvm-challenges .challenge-gains div {flex:1;display:grid;align-content:start;background:#e6dfc0;border:.1em solid #aa9d79;border-radius:.42em;padding:.22em}
+#pvm-challenges .challenge-gains strong {color:#35640d;font-size:1.18em}
+#pvm-challenges .challenge-gains small {font-size:.82em;white-space:nowrap}
+#pvm-challenges .challenge-target {margin-top:.55em}
+#fight-results .result-challenges button {
+  position:relative;display:block;font:inherit;width:max(1.6em,24px);height:max(1.6em,24px);flex:none;
+  background:none;border:0;border-radius:20%;cursor:help;touch-action:manipulation;
+}
+#fight-results .result-challenges button:focus-visible {outline:.12em solid #514a3c;outline-offset:.08em}
+#fight-results .result-challenges .challenge-mark {font-size:max(.76em,12px)}
+#fight-results .result-loot-hint {white-space:pre-line}
+@media (max-height:520px) {
+  #pvm-challenges:not([hidden]) {top:3.8em;left:.35em}
+  #pvm-challenges .challenge-help {top:-2.2em;line-height:1.27}
+}

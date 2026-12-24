@@ -1,0 +1,240 @@
+#encyclopedia-open {order:3;--menu-art:url("/converted/hud/encyclopedia.png")}
+#encyclopedia-dialog {
+  font:clamp(11px,min(1.38vw,2.24dvh),26px) Verdana,sans-serif;
+  --ink:#534c3e;--bar:#514a3c;--paper:#d4cea9;--dark:#b4ab8d;--light:#c8bf9f;
+  --grid:minmax(0,1.8fr) minmax(4.2em,.68fr) minmax(0,1fr) 5.85em;
+  color:var(--ink);color-scheme:only light;border:.3em solid white;border-radius:1.26em;
+  padding:0;background:var(--paper);height:min(38.85em,96dvh);width:min(58em,97vw);
+  box-sizing:border-box;box-shadow:0 .25em .6em #1d170c7a;overflow:hidden;
+}
+#encyclopedia-dialog[open] {position:fixed;inset:0;z-index:24;margin:auto;display:grid;grid-template-rows:auto auto minmax(0,1fr)}
+#encyclopedia-dialog::backdrop {background:#271f162f}
+#encyclopedia-dialog [hidden] {display:none!important}
+#encyclopedia-dialog :is(button,input,select) {font:inherit;color:inherit;box-sizing:border-box;min-width:0}
+#encyclopedia-dialog button {cursor:pointer;background:none;border:0;padding:0}
+#encyclopedia-dialog button:disabled {filter:grayscale(.7);opacity:.75;cursor:default}
+#encyclopedia-dialog header {
+  display:flex;align-items:center;justify-content:space-between;gap:.45em;background:var(--bar);
+  color:white;padding:.16em .37em .16em .63em;min-height:1.96em;box-sizing:border-box;
+}
+#encyclopedia-dialog>header {font-size:1.07em;padding:.2em .48em .2em .38em}
+#encyclopedia-dialog .ency-square {
+  width:1.48em;height:1.48em;display:grid;place-items:center;flex:none;color:white;background:#ff6700;
+  border:.08em solid #bd570e;box-shadow:inset .09em .09em #ffaf69,inset -.08em -.08em #ae3c06;
+  font-weight:bold;line-height:1em;font-size:1em;
+}
+#encyclopedia-dialog .ency-square:hover {background:#ff932a}
+#encyclopedia-dialog .ency-square svg {width:1.28em;height:1.28em}
+#encyclopedia-dialog nav {
+  display:grid;grid-template-columns:repeat(5,minmax(0,1fr));width:81%;padding:.46em 0 0 .85em;box-sizing:border-box;
+}
+#encyclopedia-dialog nav button {
+  color:white;background:linear-gradient(#524b3b,#423c30);padding:.49em .26em;border:.09em solid var(--paper);
+  font-size:.96em;
+}
+#encyclopedia-dialog nav button:hover {filter:brightness(1.2)}
+#encyclopedia-dialog nav button[aria-selected=true] {
+  font-weight:bold;color:var(--ink);border-color:#c0b997;background:linear-gradient(#9b9376,#bfb996 35%);
+}
+.ency-body {display:grid;grid-template-columns:17.45em minmax(0,1fr);gap:.52em;margin:0 .85em .42em;background:#bfb996;padding-top:.76em;min-height:0}
+.ency-body :is(aside,section.ency-results,section.ency-detail) {min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr)}
+.ency-body aside {background:var(--dark)}
+.ency-body section.ency-results {grid-template-rows:auto minmax(0,1fr) auto}
+.ency-filters,.ency-scroll,.ency-detail article {overflow:auto;scrollbar-color:#514a3c #c9c19e;scrollbar-width:thin}
+.ency-scroll {scrollbar-gutter:stable;overflow-anchor:none}
+.ency-filters {padding:0 1.48em .48em .64em}
+.ency-filters h3 {margin:.94em 0 .5em;font-size:1.07em}
+.ency-filters :is(select,input:not([type=checkbox])) {
+  width:100%;height:2em;padding:0 .3em;background:#fff;border:.08em solid #bd9767;
+}
+.ency-filters select {border-radius:.32em}
+.ency-filters label,.ency-level,.ency-search,.ency-trait {display:flex;align-items:center;gap:.42em}
+.ency-search img {width:1.5em;height:1.5em;object-fit:contain;flex:none;margin-left:-.29em}
+.ency-level {gap:.78em;margin-top:.32em}
+.ency-level input:not([type=checkbox]) {max-width:3.64em}
+.ency-filters input[type=number] {appearance:textfield}
+.ency-filters input[type=number]::-webkit-inner-spin-button {display:none}
+.ency-filters label {margin-top:.39em;line-height:1.35em;font-size:.92em;cursor:pointer}
+.ency-filters input[type=checkbox] {width:1.2em;height:1.2em;accent-color:#514a3c;flex:none;margin:0}
+.ency-trait {margin-top:.23em}
+.ency-trait select.illustrated {padding-left:2em;background-repeat:no-repeat;background-size:1.55em 1.55em;background-position:.16em center}
+.ency-trait input:not([type=checkbox]) {max-width:2.86em}
+#encyclopedia-dialog .ency-results header,.ency-row {
+  display:grid;grid-template-columns:var(--grid);align-items:center;gap:.15em;
+}
+#encyclopedia-dialog .ency-results header {padding:.2em .58em .2em 0;font-size:1em}
+.ency-results header button:hover {color:#ffd47c}
+.ency-results header button[data-order=desc]:after {content:' ▾';font-size:.77em}
+.ency-results header button:first-child {padding-left:3.64em!important}
+.ency-row {
+  color:var(--ink);background:var(--dark);height:var(--ency-row);box-sizing:border-box;
+}
+.ency-rows {box-sizing:border-box}
+.ency-rows p {padding:.25em .65em}
+.ency-row:nth-child(even) {background:var(--light)}
+.ency-row>span {font-size:.93em;text-align:center;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.ency-name {
+  display:grid;grid-template-columns:min(calc(var(--ency-row) - .44em),3.49em) minmax(0,1fr);align-items:center;
+  gap:.43em;text-align:left;width:100%;height:100%;
+}
+.ency-name b {font-size:.96em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow-wrap:anywhere}
+.ency-name:hover b,.ency-related:hover b {color:#a66100}
+.ency-image {
+  display:grid;place-items:center;width:100%;aspect-ratio:1;margin-left:.23em;border:.08em solid #96896885;
+  background:#dfd7b76b;border-radius:.39em;box-sizing:border-box;overflow:hidden;
+}
+.ency-image>* {grid-area:1/1;min-width:0;min-height:0;object-fit:contain;width:93%;height:93%;max-height:calc(var(--ency-row) - .62em)}
+.ency-sprite,.ency-image .item-initials {display:grid;place-items:center;grid-template: minmax(0,1fr)/minmax(0,1fr)}
+.ency-sprite canvas {width:100%;height:100%;object-fit:contain}
+.ency-links {display:flex;gap:.28em;align-items:center;justify-content:flex-end;padding-right:.3em}
+.ency-links .ency-set img {width:1.8em;height:1.8em;object-fit:contain}
+.ency-results output {font-size:.94em;padding:.32em}
+.ency-notice {grid-column:1/-1}
+.ency-body aside[inert] {opacity:.68;filter:brightness(.81)}
+.ency-detail {grid-column:2;min-width:0}
+.ency-notice {display:grid;place-items:center}
+.ency-detail article {position:relative;padding:.6em 1em;text-align:left;background:var(--light)}
+.ency-detail header b {flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ency-detail header span:has(select) {max-width:45%;margin-right:.48em}
+#encyclopedia-dialog .ency-detail header select {width:100%;font-size:.84em;color:#514a3c;background:#f2eed5}
+.ency-mob>div {min-width:0}
+.ency-drop-preview {max-height:9.23em;overflow:auto;scrollbar-width:thin;background:#c9c19f;border:1px solid #aa9f7f}
+.ency-drop-preview>div {display:flex;align-items:center;box-sizing:border-box;height:1.9em;justify-content:space-between;font-size:.88em;color:white;background:#74694f;padding:.24em .44em;position:sticky;top:0}
+#encyclopedia-dialog .ency-drop-preview button {display:grid;height:2.16em;align-items:center;grid-template-columns:2em minmax(0,1fr) auto;gap:.32em;text-align:left;width:100%;padding:.08em .44em;font-size:.87em}
+#encyclopedia-dialog .ency-drop-preview button:nth-child(odd) {background:#0000000c}
+#encyclopedia-dialog .ency-drop-preview button:is(:hover,:focus-visible) {background:#f9a22c}
+.ency-drop-preview button span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ency-drop-preview img {width:2em;height:2em;object-fit:contain}
+.ency-drop-preview p {padding:.25em .5em}
+#encyclopedia-dialog .ency-detail header {justify-content:start;padding:.25em}
+#encyclopedia-dialog .ency-detail header {padding:.2em .46em;font-weight:bold}
+#encyclopedia-dialog .ency-walk {
+  color:white;border:.1em solid #5b3e20;border-radius:1.25em;min-height:1.8em;padding:.1em .82em;
+  background:linear-gradient(#ff8c17,#ff6800 49%,#fa6000 50%,#d04800);box-shadow:inset 0 .04em #ffe799b5;
+}
+.ency-mob {display:grid;grid-template-columns:27% minmax(0,1fr);gap:.65em;margin:.22em 0 1.1em}
+.ency-mob .ency-summary,.ency-mob-info>div {border:.08em solid #afa887;border-radius:.48em;background:#d3ccac;overflow:hidden}
+.ency-mob .ency-summary {display:grid;place-items:center;aspect-ratio:1}
+.ency-mob .ency-sprite {width:100%;height:100%;min-height:0}
+.ency-mob .ency-sprite canvas {width:94%;height:auto}
+.ency-family {display:flex;gap:.5em;align-items:center;padding:.5em 0 .85em}
+.ency-family b {flex:1}
+.ency-family img {width:90%;height:90%;object-fit:contain}
+.ency-pocket {display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.12em;max-height:6.25em;overflow:auto;scrollbar-width:thin;align-content:start;scrollbar-gutter:stable}
+#encyclopedia-dialog .ency-pocket>* {position:relative;box-sizing:border-box;width:100%;height:auto;aspect-ratio:1;min-height:0;min-width:0;overflow:hidden;background:#d3ccac;border:.08em solid #b2a987;border-radius:.23em;display:grid;place-items:center}
+#encyclopedia-dialog .ency-pocket button:hover,#encyclopedia-dialog .ency-pocket [data-conditional] {border-color:#ff9e00;background:#e4ddb9}
+.ency-pocket :is(img,.item-initials) {position:absolute;inset:4%;display:grid;place-items:center;object-fit:contain;width:92%;height:92%;min-width:0;min-height:0}
+.ency-pocket [data-conditional]::after {content:"!";position:absolute;right:.12em;bottom:.03em;color:#075ad2;font-weight:bold;text-shadow:0 0 .1em white}
+.ency-pocket button:focus-visible {outline:.16em solid #da6600;outline-offset:-.18em}
+.ency-family {min-height:2em}
+.ency-family b {min-width:0;overflow-wrap:anywhere}
+.ency-mob .ency-summary {align-self:start;grid-template:minmax(0,1fr)/minmax(0,1fr)}
+.ency-mob .ency-sprite canvas {height:94%;object-fit:contain}
+.ency-drop-preview button {grid-template-rows:minmax(0,1fr)}
+.ency-drop-preview img {min-height:0;max-height:100%}
+.ency-grades {display:flex;overflow:auto;gap:.1em;scrollbar-width:thin}
+#encyclopedia-dialog .ency-grades button {min-width:4.7em;height:2.23em;flex:1;background:linear-gradient(#5c5545,#413b2f);color:#fff}
+#encyclopedia-dialog .ency-grades button[aria-pressed=true] {color:#514a3c;background:#c8bf9f;font-weight:bold;box-shadow:inset 0 .26em .32em #53472e66;border-top:.1em solid #f7f0d7}
+.ency-mob-info {display:grid;grid-template-columns:54% 1fr;gap:.42em;padding-top:.45em}
+.ency-mob-info>div {padding:.26em .43em}
+.ency-mob-info>div>b {display:block;border-bottom:.06em solid #b3aa8b;margin-bottom:.3em;padding-bottom:.12em}
+.ency-mob-info img {width:1.55em;height:1.55em;object-fit:contain}
+.ency-mob-info>div:first-child>div,.ency-resists span {display:flex;align-items:center;gap:.28em;height:2em}
+.ency-mob-info>div:first-child>div>b {margin-left:auto}
+.ency-mob-info>div:nth-child(2) {max-height:10.4em;overflow:auto;scrollbar-width:thin}
+.ency-mob-info>div:nth-child(2)>div {padding-bottom:.23em;border-bottom:.06em solid #b3aa8b}
+.ency-mob-info>div:nth-child(2) span {display:block;margin-top:.34em;white-space:pre-wrap;font-size:.88em}
+.ency-mob-info .ency-resists {grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;font-size:.88em}
+.ency-resists b {width:100%;font-size:1.12em}
+.ency-detail section {margin:.55em 0}
+.ency-detail h3 {font-size:1em;background:var(--bar);color:white;margin:.4em 0;padding:.3em .6em}
+.ency-detail p,.ency-detail small {display:block;margin:.42em 0;line-height:1.35}
+.ency-detail select {max-width:100%;background:white;border:.08em solid #bd9767;border-radius:.32em;padding:.26em}
+#encyclopedia-dialog .ency-related {
+  display:grid;grid-template-columns:2.45em 1fr auto;align-items:center;padding:.3em .65em;
+  width:100%;gap:.45em;text-align:left;background:#ffffff1a;
+}
+#encyclopedia-dialog .ency-related:nth-child(even) {background:#00000014}
+.ency-related>:first-child {width:2.35em;height:2.35em;object-fit:contain}
+.ency-related span:last-child {font-size:.91em;text-align:right}
+@media (max-width:750px) {
+  #encyclopedia-dialog {font-size:clamp(10px,1.53vw,12px);max-width:98vw}
+  #encyclopedia-dialog nav {width:100%;padding-left:0}
+  #encyclopedia-dialog nav button {font-size:.9em;padding:.5em 0}
+}
+@media (max-width:600px) {
+  .ency-body {grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);margin:0 .24em .4em;gap:.4em}
+  .ency-filters {max-height:9em;display:grid;grid-template-columns:1fr 1fr;gap:.25em;padding:.4em}
+  .ency-filters h3 {display:none}
+  .ency-stats {grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:.25em}
+  .ency-detail,.ency-notice {grid-row:1/-1;grid-column:1/-1}
+  .ency-body aside[inert] {display:none}
+  .ency-mob-info {font-size:.87em}
+  .ency-family {padding:0 0 .25em}
+  .ency-pocket {max-height:4.6em}
+}
+@media (max-height:480px) {
+  #encyclopedia-dialog {font-size:clamp(10px,2.8dvh,12px)}
+  .ency-row>span,.ency-name b {-webkit-line-clamp:1}
+}
+
+/* La même grille d’effets que dans le sac, avec les icônes à droite. */
+.ency-detail article:has(.ency-item-sheet) {background:#b6ad90;padding:.94em .49em .52em}
+.ency-item-sheet {display:grid;grid-template-columns:36% minmax(0,1fr);align-items:start;gap:.38em}
+.ency-item-picture,.ency-item-description,.ency-item-effects {
+  border:.08em solid #afa786;border-radius:.45em;background:#d3cdad;overflow-wrap:anywhere;
+}
+.ency-item-picture {display:grid;grid-template-columns:minmax(0,1fr);padding:.16em .28em;background:#c3bc9f}
+.ency-item-preview {position:relative;display:grid;place-items:center;height:7.6em}
+.ency-item-preview>img {width:7.15em;height:7.15em;max-width:100%;object-fit:contain}
+.ency-item-preview.enlarged {height:13em}
+.ency-item-preview.enlarged>img {width:100%;height:12.7em}
+#encyclopedia-dialog .ency-item-zoom {
+  position:absolute;right:.86em;bottom:.13em;background:linear-gradient(#ff941b,#f65c00);
+  border:.12em solid #59462d;border-radius:.43em;box-shadow:inset .06em .1em #ffe6b4;
+  width:1.75em;height:1.75em;display:grid;place-items:center;
+}
+#encyclopedia-dialog .ency-item-zoom:hover {filter:brightness(1.13)}
+#encyclopedia-dialog .ency-item-zoom[aria-pressed=true] {background:#574e3c;box-shadow:none}
+.ency-item-zoom img {width:1.43em;height:1.43em;object-fit:contain}
+.ency-item-body {min-width:0;background:#c3bc9e;padding:0 .45em .35em .52em}
+.ency-item-body:empty {display:none}
+.ency-item-tabs {display:flex;margin:0 -.45em .4em -.52em;background:#b6ad90}
+#encyclopedia-dialog .ency-item-tabs button {
+  min-height:2em;padding:.16em .8em;border:.08em solid #dcd5b6;background:linear-gradient(#595143,#453f32);color:white;
+}
+#encyclopedia-dialog .ency-item-tabs button[aria-pressed=true] {
+  background:linear-gradient(#a1987d,#c3bc9e 42%);font-weight:bold;color:var(--ink);border-color:#e6debf #beb698 #c3bc9e;
+}
+#encyclopedia-dialog .ency-item-tabs button:hover {filter:brightness(1.1)}
+.ency-item-effects {
+  --line:1.93em;list-style:none;padding:0;margin:0;height:min(17.37em,39dvh);overflow:auto;
+  scrollbar-width:thin;scrollbar-color:#514a3c #c9c19e;
+  background:repeating-linear-gradient(#cec9aa 0 calc(var(--line) - .07em),#b9b394 calc(var(--line) - .07em) var(--line));
+}
+.ency-item-effects li {
+  display:flex;flex-direction:row-reverse;justify-content:space-between;align-items:center;
+  min-height:var(--line);gap:.32em;padding:.1em .33em;box-sizing:border-box;
+  background:#cec9aa;border-bottom:.07em solid #b9b394;
+}
+.ency-item-effects b,.ency-item-effects strong {font-weight:normal}
+.ency-item-effects .equipment-stat-icon {display:grid;place-items:center;flex:none;width:1.4em;height:1.4em;line-height:1}
+.ency-item-effects .equipment-stat-icon img {width:100%;height:100%;object-fit:contain}
+.ency-item-effects .bonus,.ency-item-effects [data-condition-state=met] {color:#006d08}
+.ency-item-effects .penalty,.ency-item-effects [data-condition-state=unmet] {color:#990500}
+.ency-item-effects .special {color:#003adc}
+.ency-item-effects .item-condition {flex-direction:row;flex-wrap:wrap}
+.ency-item-effects .item-condition-name,.ency-item-effects .item-condition-status {display:flex;align-items:center;gap:.24em}
+.ency-item-effects .item-condition-status {font-size:.85em;margin-left:auto}
+.ency-item-effects .item-condition-mark {font-weight:bold}
+.ency-item-effects small {margin:0}
+.ency-item-description {padding:.37em .42em;line-height:1.18}
+.ency-item-effects+.ency-item-description {margin-top:.31em}
+@media(max-width:850px) {
+  #encyclopedia-dialog .ency-item-tabs button {padding:.3em .5em;font-size:.95em}
+  .ency-item-effects {height:min(14em,32dvh)}
+}
+@media(max-width:430px) {
+  .ency-item-sheet {grid-template-columns:30% minmax(0,1fr)}
+  #encyclopedia-dialog .ency-item-tabs button {flex:auto;padding:.3em .14em;font-size:.91em}
+}

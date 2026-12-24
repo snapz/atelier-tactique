@@ -1,0 +1,239 @@
+#ranking-open {order:2}
+.game-playing.hud-icons #hud-tools #ranking-open::before {content:none}
+.game-playing.hud-icons #hud-tools #ranking-open:active svg {transform:translateY(3%) scale(.96)}
+/* Répartir les neuf raccourcis de Hakef, sans réserver de place au Kolizéum masqué. */
+.game-playing.hud-icons[data-world="3"] #hud-tools:has(#ranking-open:not([hidden])) {
+  justify-content:space-evenly;
+  & > #matchmaking:not([hidden]) {display:contents}
+  & > :is(button[data-menu-art],#inventory) {
+    flex-shrink:0;inline-size:min(9.5%,calc(25 * var(--u)));block-size:auto;aspect-ratio:1;
+  }
+  & #inventory-open {display:block;inline-size:100%;block-size:auto;aspect-ratio:1}
+  & button[data-menu-art]::before {inset:-10%}
+  & #inventory-open::before {inset:-8%}
+  & #group-open::before {inset:-8%}
+  /* Les deux livres exportés conservent les marges asymétriques du bandeau. */
+  & #quest-open::before {inset:1% -1% -23% -21%}
+  & #encyclopedia-open::before {inset:-18% -7% -12% -23%}
+  & #jobs-open {--jobs-scale:.9}
+}
+#pvm-ranking {
+  position:fixed;inset:0 calc(100vw - var(--map-left) - var(--retro-game-width)) max(0px,calc(100dvh - var(--retro-map-height))) var(--map-left);
+  margin:auto;box-sizing:border-box;width:min(66em,96vw,var(--retro-game-width));height:min(46.7em,97dvh,var(--retro-map-height));
+  padding:0;border:.3em solid #fff;border-radius:1.28em;overflow:hidden;
+  color-scheme:only light;background:#d5cfaa;color:#514a3c;
+  font:clamp(10px,calc(var(--retro-game-width) * 9 / 742),27px) Verdana,sans-serif;
+  box-shadow:0 .25em .6em #20180d60;
+}
+#game-view #pvm-ranking[open] {z-index:24;max-width:var(--retro-game-width);max-height:var(--retro-map-height)}
+#pvm-ranking[open] {display:grid;grid-template-rows:auto auto 1fr auto}
+#pvm-ranking button,#pvm-ranking select {font:inherit;cursor:pointer}
+#pvm-ranking button {color:white;background:linear-gradient(#ff9500,#ff6700 50%,#da4d00);box-shadow:inset 0 .11em #ffbd65;border:.1em solid #53432b;border-radius:1.5em;padding:.35em 1em}
+#pvm-ranking button[hidden] {display:none}
+#pvm-ranking button:enabled:hover {filter:brightness(1.11)}
+#pvm-ranking button:disabled {filter:grayscale(.95);opacity:.55;cursor:default}
+#pvm-ranking header,#pvm-ranking nav,#pvm-ranking footer,#pvm-ranking .rank-filters {display:flex;align-items:center;gap:.55em}
+#pvm-ranking header {background:#514a3c;color:white;font-size:1.1em;padding:.34em .5em;justify-content:space-between}
+#pvm-ranking header button {font:bold 1.15em/1 Verdana,sans-serif;border-radius:.15em;padding:0;width:1.22em;height:1.22em}
+#pvm-ranking nav {gap:.12em;border-top:.14em solid #e6e1ca}
+#pvm-ranking nav button {flex:1 1 auto;min-width:0;padding:0 .12em;background:linear-gradient(#635a46,#423b2e);border:none;box-shadow:none;border-radius:0;height:2.1em}
+#pvm-ranking nav button[aria-pressed=true] {color:#514a3c;font-weight:bold;background:#c1ba9b;box-shadow:inset 0 .23em .25em #80775e80}
+#pvm-ranking section {min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:.42em;background:#c1ba9b;padding:.5em .9em .35em}
+#pvm-ranking select {width:min(18em,48%);min-width:0;background:#fff;color:#514a3c;border:.1em solid #a68c65;border-radius:.42em;padding:.28em .55em}
+#pvm-ranking output {flex:1;text-align:right;font-size:.92em}
+#pvm-ranking .rank-scroll {overflow:auto;background:#b8b091;border-radius:.5em .5em 0 0;scrollbar-color:#514a3c #b9b294}
+#pvm-ranking table {width:100%;border-spacing:0;table-layout:fixed}
+#pvm-ranking th,#pvm-ranking td {text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;height:2.63em;padding:0 .4em}
+#pvm-ranking th {background:#514a3c;color:white;position:sticky;top:0;height:2.1em;font-weight:normal}
+#pvm-ranking :is(th,td):first-child {width:11%;text-align:center}
+#pvm-ranking :is(th,td):nth-child(2) {width:32%;font-weight:bold}
+#pvm-ranking :is(th,td):nth-child(4) {width:15%;text-align:center}
+#pvm-ranking :is(th,td):last-child {width:23%;text-align:right;padding-right:1em;font-variant-numeric:tabular-nums}
+#pvm-ranking tbody tr:nth-child(even) {background:#cbc3a1}
+#pvm-ranking tbody tr[data-mine] {background:#ecb562;box-shadow:inset .3em 0 #f60}
+#pvm-ranking [data-medal] b {display:inline-block;width:1.72em;line-height:1.55;border:.1em solid #665238;border-radius:50%;box-shadow:inset 0 .12em #fff7}
+#pvm-ranking [data-medal="1"] b {background:linear-gradient(#fff89a,#ec9b02)}
+#pvm-ranking [data-medal="2"] b {background:linear-gradient(#fff,#a9a69e)}
+#pvm-ranking [data-medal="3"] b {background:linear-gradient(#ffc28e,#b76c38)}
+#pvm-ranking img {width:2.47em;height:2.47em;object-fit:contain;vertical-align:middle;margin-right:.6em}
+#pvm-ranking .rank-scroll {container:rank-list / size;overflow-anchor:none}
+#pvm-ranking th[aria-sort] {color:#ffd070;font-weight:bold}
+#pvm-ranking th[aria-sort]::after {content:" ▾"}
+#pvm-ranking td {height:var(--rank-row,2.63em)}
+#pvm-ranking td img {height:calc(var(--rank-row,2.63em) - .08em);width:calc(var(--rank-row,2.63em) - .08em)}
+#pvm-ranking :is(th,td) button {padding:0;border:none;box-shadow:none;background:none;color:inherit}
+#pvm-ranking td button:hover {text-decoration:underline;color:#7e3600}
+#pvm-ranking th button:hover {color:#ffd070}
+#pvm-ranking tr {scroll-margin-top:2.1em}
+#pvm-ranking .rank-stats {display:flex;align-items:center;color:#524731;padding:.19em .25em;background:#d6ceaa;border:.08em solid #a89d7a;border-radius:.32em}
+#pvm-ranking .rank-stats div {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));row-gap:.4em;flex:1;text-align:center;font-size:.95em}
+#pvm-ranking .rank-stats button {padding:0;font-weight:bold;width:1.55em;height:1.5em;border-radius:.26em}
+#pvm-ranking .rank-stats:has([aria-expanded=false]) .rank-stat:nth-child(n+4),#pvm-ranking .rank-stats:has(div:empty) {display:none}
+#pvm-ranking .rank-stats b {margin-left:.27em;font-variant-numeric:tabular-nums}
+#pvm-ranking p {margin:0;font-size:.85em}
+#pvm-ranking footer {justify-content:flex-end;padding:.48em .9em}
+#pvm-ranking footer button {padding:.25em .55em}
+#pvm-ranking .rank-me {margin-right:auto;background:#514a3c;border-color:#514a3c;box-shadow:none;padding:.35em .9em;color:#fff4cd}
+#pvm-ranking .rank-count {color:#6d5f43;font-size:.85em;font-style:italic}
+#pvm-ranking footer {justify-content:space-between}
+/* Recherche à la loupe du jeu, retour et lien vers le livre des succès. */
+#pvm-ranking .rank-find {display:flex;align-items:center;gap:.3em;flex:0 1 17em;min-width:7em;position:relative}
+#pvm-ranking .rank-find[hidden] {display:none}
+#pvm-ranking .rank-find img {position:absolute;left:.3em;width:1.45em;height:1.45em;margin:0;pointer-events:none}
+#pvm-ranking .rank-filters .rank-find input {width:100%;min-width:0;padding-left:2em;box-sizing:border-box}
+#pvm-ranking .rank-back {background:#514a3c;border-color:#514a3c;box-shadow:none;color:#fff4cd;padding:.3em .8em;white-space:nowrap}
+#pvm-ranking .rank-book {white-space:nowrap;padding:.3em .85em}
+#pvm-ranking .rank-filters strong {display:flex;align-items:center;gap:.3em}
+#pvm-ranking .rank-filters strong img {width:1.9em;height:1.9em;margin:0}
+/* Les records ressortent dans la barre de statistiques et dans le répertoire des donjons. */
+#pvm-ranking .rank-stats [data-record] {color:#6b3a06;font-weight:bold}
+#pvm-ranking .rank-stats [data-record] b {font-size:1.16em;color:#8a3c00;text-shadow:0 .05em #fff6;letter-spacing:.01em}
+#pvm-ranking td.rank-record {line-height:1.05;text-align:right}
+#pvm-ranking td.rank-record b {display:block;font-size:1.08em;color:#7a3500;font-variant-numeric:tabular-nums}
+#pvm-ranking td.rank-record small {display:block;font-size:.74em;color:#4f432f;overflow:hidden;text-overflow:ellipsis}
+#pvm-ranking .rank-key {display:inline-block;vertical-align:middle;width:2.1em;height:2.1em;margin-right:.5em;object-fit:contain}
+#pvm-ranking td span.rank-key {border:.08em dashed #988c6b80;border-radius:.4em;box-sizing:border-box}
+#pvm-ranking td img.rank-key {width:2.1em;height:2.1em;filter:drop-shadow(.06em .06em .03em #2c211877)}
+@media (max-height:620px),(max-width:830px) {
+  #pvm-ranking {width:min(96vw,66em);height:min(96dvh,46.7em)}
+  #pvm-ranking p {display:none}
+}
+@media (max-width:575px) {
+  #pvm-ranking {font-size:11px}
+  #pvm-ranking .rank-stats {font-size:.85em;text-align:center}
+  #pvm-ranking .rank-stats b {display:block}
+  #pvm-ranking nav button {padding:.1em;font-size:.92em}
+  #pvm-ranking nav {display:grid;grid-template-columns:repeat(3,1fr)}
+  #pvm-ranking nav button {height:2.6em}
+  #pvm-ranking .rank-me {max-width:65%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  #pvm-ranking .rank-filters strong {font-size:.84em}
+  #pvm-ranking[data-scope=fights] :is(th,td):nth-child(3) {display:table-cell;width:16%;font-size:.84em}
+  #pvm-ranking[data-scope=fights] :is(th,td):nth-child(2) {width:29%}
+  #pvm-ranking[data-scope=fights] :is(th,td):nth-child(4) {width:17%;font-size:.84em}
+  #pvm-ranking[data-scope=fights] :is(th,td):last-child {width:21%;font-size:.84em}
+  #pvm-ranking th[aria-sort]::after {display:none}
+  #pvm-ranking[data-scope=fights] th {padding:0 .2em}
+  #pvm-ranking[data-scope=classes] :is(th,td):nth-child(3) {display:table-cell;width:16%;font-size:.84em}
+  #pvm-ranking[data-scope=classes] :is(th,td):nth-child(2) {width:27%}
+  #pvm-ranking[data-scope=classes] :is(th,td):nth-child(4) {width:21%;font-size:.83em}
+  #pvm-ranking output {font-size:.8em}
+  #pvm-ranking section {padding:.38em}
+  #pvm-ranking :is(th,td):nth-child(3) {display:none}
+  #pvm-ranking :is(th,td):first-child {width:15%}
+  #pvm-ranking :is(th,td):nth-child(2) {width:40%}
+  #pvm-ranking :is(th,td):last-child {width:30%;padding-right:.45em}
+  #pvm-ranking td {font-size:.9em}
+}
+@media (max-width:575px) and (min-height:600px) {
+  #pvm-ranking {height:min(95dvh,60em)}
+  #pvm-ranking td {font-size:1em}
+  #pvm-ranking footer button {height:2.8em;min-width:2.8em}
+  #pvm-ranking .rank-stats button {height:2.65em;width:2.65em}
+}
+@media (min-width:576px) and (max-width:860px) {
+  #pvm-ranking nav button {padding:.1em}
+}
+
+/* Classements de groupe et bestiaire */
+#pvm-ranking nav button {padding-inline:.25em}
+#pvm-ranking .rank-filters time {font-size:.87em;white-space:nowrap;font-variant-numeric:tabular-nums;color:#4f432f;background:#d9d2b0;border-radius:.32em;padding:.35em .6em}
+#pvm-ranking .rank-filters :is(strong,output) {min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#pvm-ranking .rank-filters strong:empty {display:none}
+#pvm-ranking .rank-filters input {font:inherit;width:min(22em,45%);padding:.38em .6em;background:#fff;color:#514a3c;border:.1em solid #a68c65;border-radius:.42em}
+#pvm-ranking th[aria-sort=ascending]::after {content:" ▴"}
+#pvm-ranking :is(th,td) .rank-profile {max-width:100%;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:left}
+#pvm-ranking :is(.rank-filters,td) .ency-sprite {display:inline-flex;align-items:center;justify-content:center;vertical-align:middle;width:2.55em;height:2.55em;margin-right:.55em}
+#pvm-ranking .ency-sprite canvas {width:100%;height:100%}
+#pvm-ranking[data-scope=dungeons] .rank-filters .rank-mode {width:min(13em,30%)}
+#pvm-ranking:is([data-scope=dungeons],[data-species]) tbody tr {cursor:pointer}
+#pvm-ranking:is([data-scope=dungeons],[data-species]) tbody tr:hover {background:#edc684}
+#pvm-ranking:is([data-scope=dungeons],[data-species]) td:last-child button {
+  color:white;background:linear-gradient(#ff9500,#ff6700 50%,#da4d00);box-shadow:inset 0 .11em #ffbd65;
+  border:.1em solid #53432b;padding:.08em 1em;text-decoration:none;font-size:.92em;
+}
+#pvm-ranking[data-scope=dungeons] :is(th,td) {padding:0 .22em;text-align:center;font-variant-numeric:tabular-nums}
+#pvm-ranking[data-scope=dungeons] :is(th,td):first-child {width:8%}
+#pvm-ranking[data-scope=dungeons] :is(th,td):nth-child(2) {width:29%;text-align:left}
+#pvm-ranking[data-scope=dungeons] :is(th,td):nth-child(3) {display:table-cell;width:16%}
+#pvm-ranking[data-scope=dungeons] :is(th,td):nth-child(4) {width:10%}
+#pvm-ranking[data-scope=dungeons] :is(th,td):last-child {width:14%}
+#pvm-ranking[data-directory] :is(th,td):nth-child(2){width:41%}
+#pvm-ranking[data-directory] :is(th,td):nth-child(3){width:12%}
+#pvm-ranking[data-directory] :is(th,td):nth-child(4){width:25%;text-align:right}
+#pvm-ranking[data-directory] :is(th,td):last-child {width:14%}
+/* Donjons terminés : cinq colonnes sans parcours ni replay. */
+#pvm-ranking[data-scope=dungeons]:not([data-directory]) tbody tr:is(.rank-plain,.rank-empty) {cursor:default}
+#pvm-ranking[data-scope=dungeons]:not([data-directory]) tbody tr:is(.rank-plain,.rank-empty):not([data-mine]):hover {background:inherit}
+#pvm-ranking tbody .rank-empty td {width:auto;text-align:center;white-space:normal;height:5em;cursor:default}
+#pvm-ranking td small {font-size:.77em;color:#3e6011}
+#pvm-ranking:is([data-species],[data-scope=monsters]) .rank-stats button {display:none}
+#pvm-ranking[data-scope=monsters] .rank-stats:has(div:not(:empty)) {min-height:1.55em}
+#pvm-ranking[data-species] :is(th,td):nth-child(2) {width:39%}
+#pvm-ranking[data-species] :is(th,td):last-child {width:16%}
+/* Le parcours remplace le tableau sans perdre son défilement, ses filtres ou sa page. */
+#pvm-ranking[data-run] {grid-template-rows:auto minmax(0,1fr)}
+#pvm-ranking[data-run] > :is(nav,section,footer) {display:none}
+#pvm-ranking .rank-run {display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;gap:.65em;min-height:0;padding:.85em;background:#c1ba9b}
+#pvm-ranking .run-summary,#pvm-ranking .run-actions {display:flex;align-items:center;gap:.5em;justify-content:space-between}
+#pvm-ranking .run-summary {background:#514a3c;color:#fff;padding:.55em .85em;border-radius:.5em;font-size:1.12em}
+#pvm-ranking .run-summary time {font-size:.84em;color:#e3ddba;white-space:nowrap}
+#pvm-ranking .run-metrics {display:grid;grid-template-columns:repeat(3,1fr);gap:.65em}
+#pvm-ranking .run-metrics span {text-align:center;background:#d9d2b0;border:.1em solid #988c6b;border-radius:.4em;padding:.45em 0}
+#pvm-ranking .run-metrics b {display:block;margin-top:.18em;color:#59482a;font-size:1.25em;font-variant-numeric:tabular-nums}
+#pvm-ranking .run-content {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:.65em;min-height:0}
+#pvm-ranking .run-content>div {display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;background:#b6ad8c;border-radius:.48em;overflow:hidden}
+#pvm-ranking .run-content>div>strong {background:#514a3c;color:#fff;padding:.42em .72em}
+#pvm-ranking .run-content ol {list-style:none;margin:0;padding:0;overflow:auto;scrollbar-color:#514a3c #b9b294}
+#pvm-ranking .run-content li {display:grid;align-items:center;padding:.34em .72em;min-height:3em;box-sizing:border-box}
+#pvm-ranking .run-content li:nth-child(even) {background:#cbc3a1}
+#pvm-ranking .run-team li {grid-template-columns:auto minmax(0,1fr);position:relative}
+#pvm-ranking .run-team li>:first-child {grid-row:1/3}
+#pvm-ranking .run-team .rank-profile {
+  grid-column:1/3;min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;
+  text-align:left;color:#514a3c;background:none;border:none;box-shadow:none;padding:0;font-weight:bold;line-height:1.2;
+}
+#pvm-ranking .run-team .rank-profile img {vertical-align:top;float:left}
+#pvm-ranking .run-team .rank-profile:hover {color:#893a07;text-decoration:underline}
+#pvm-ranking .run-team .rank-profile+small {position:absolute;left:4.55em;bottom:.4em;pointer-events:none}
+#pvm-ranking .run-rooms li {grid-template-columns:1fr 1.4fr auto;gap:.3em}
+#pvm-ranking .run-rooms span {text-align:center;font-size:.92em;font-variant-numeric:tabular-nums}
+#pvm-ranking .run-rooms button {padding:.18em .68em}
+#pvm-ranking .run-actions {padding:.54em .7em;background:#d5cfaa;border-radius:.4em}
+#pvm-ranking .run-actions button:first-child {background:#514a3c;box-shadow:none}
+#pvm-ranking .run-actions button:last-child {font-weight:bold}
+#pvm-ranking .run-actions output {color:#863a1e;text-align:center}
+@media (max-width:575px) {
+  #pvm-ranking nav {grid-template-columns:repeat(4,minmax(0,1fr))}
+  #pvm-ranking nav button:first-child {grid-column:span 2}
+  #pvm-ranking .rank-filters {gap:.22em}
+  #pvm-ranking .rank-filters time {padding:.22em;font-size:.78em}
+  #pvm-ranking[data-scope=dungeons] .rank-filters select {font-size:.9em;padding:.28em}
+  /* Une seule ligne de filtres : la place reste au tableau sur les cartes basses. */
+  #pvm-ranking .rank-filters .rank-filter {width:auto;flex:1 1 42%;min-width:0}
+  #pvm-ranking .rank-find {flex:1 1 50%;min-width:0}
+  #pvm-ranking .rank-filters .rank-find input {padding-right:.2em}
+  #pvm-ranking div.rank-filters:has(.rank-find:not([hidden])) :where(.rank-status) {display:none}
+  #pvm-ranking .rank-back {padding:.3em .5em}
+  #pvm-ranking .rank-count {display:none}
+  #pvm-ranking[data-scope=dungeons] output:not(.run-actions output) {font-size:.73em}
+  #pvm-ranking[data-scope=dungeons] :is(th,td) {font-size:.82em;padding-inline:.1em}
+  #pvm-ranking[data-scope=dungeons] :is(th,td):nth-child(3) {width:14%}
+  #pvm-ranking[data-scope=dungeons] :is(th,td):nth-child(4) {width:9%}
+  #pvm-ranking[data-scope=dungeons] :is(th,td):last-child {width:12%}
+  #pvm-ranking[data-scope=dungeons] :is(td,th):last-child button {padding:.34em .66em}
+  #pvm-ranking[data-species] :is(th,td):nth-child(2) {width:47%}
+  #pvm-ranking[data-species] :is(th,td):last-child {width:23%}
+  #pvm-ranking .rank-run {gap:.5em;padding:.48em}
+  #pvm-ranking .run-content {grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) minmax(0,1.8fr)}
+  #pvm-ranking .run-team {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-content:start}
+  #pvm-ranking .run-actions {flex-wrap:wrap;font-size:.95em}
+  #pvm-ranking .run-actions output {order:3;flex:0 0 100%}
+  #pvm-ranking .run-actions output:empty {display:none}
+  #pvm-ranking .run-rooms button {padding:.5em .9em}
+}
+@media (max-height:430px) {
+  #pvm-ranking .run-summary,#pvm-ranking .run-actions {padding:.2em .5em}
+  #pvm-ranking .run-metrics span {padding:.14em}
+  #pvm-ranking .run-metrics b {display:inline;margin-left:.35em;font-size:1.1em}
+  #pvm-ranking .rank-run {padding:.4em;gap:.36em}
+}
