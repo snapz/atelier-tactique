@@ -1,0 +1,245 @@
+// La page de l'atelier : choisir une carte, régler le style, placer les persos. Le dessin est celui du vrai jeu, dans la fenêtre du milieu ; son serveur est dans la page (serveur.js).
+import { IDEES, STYLES, bonTactique, completer } from '../programme/tactique.mjs';
+import { SKIES, hourText } from '../programme/meteo.mjs';
+import { Monde, Vue } from './monde.js';
+import { creerServeur } from './serveur.js';
+
+const BASE = new URL('../', import.meta.url).pathname, GARDE = 'atelier:memoire', DEPART = 7766, MIDI = { ciel: 'day', heure: 840 }; // carte 2,-9, en journée, 14 h
+const $ = (id) => document.getElementById(id), jeu = () => $('jeu').contentWindow.atelier, jeu2 = () => (compare2 ? $('jeu2').contentWindow.atelier : null), pause = (ms) => new Promise((r) => setTimeout(r, ms));
+let compare2 = false, autre = 'style:officiel', nue = false; // nue : la carte sans aucun mode tactique
+const h = (nom, props, ...enfants) => { const n = document.createElement(nom); for (const [k, v] of Object.entries(props ?? {})) if (k.startsWith('on') || ['checked', 'value', 'disabled', 'className', 'textContent'].includes(k)) n[k] = v; else if (v !== null && v !== undefined && v !== false) n.setAttribute(k, v === true ? '' : v); n.append(...enfants.flat().filter((x) => x !== null && x !== undefined && x !== false)); return n; };
+const dire = (texte, rouge = false) => { $('dit').textContent = texte; $('dit').className = rouge ? 'rouge' : 'doux'; };
+const sansAccent = (t) => t.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), nb = (n) => n.toLocaleString('fr-FR'), fermerMenus = () => { for (const m of document.querySelectorAll('.menu[open]')) m.open = false; };
+addEventListener('pointerdown', (e) => { for (const m of document.querySelectorAll('.menu[open]')) if (!m.contains(e.target)) m.open = false; });
+
+// ---------- Chargement ----------
+// Ce que le jeu télécharge, compté par sw.js.
+const compte = { lances: 0, finis: 0, octets: 0 }, remettre = () => { compte.lances = Math.max(0, compte.lances - compte.finis); compte.finis = compte.octets = 0; }, poids = () => (compte.octets > 5e4 ? ' · ' + (compte.octets / 1e6).toLocaleString('fr-FR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }) + ' Mo' : '');
+const FICHIERS_OUVERTURE = 310; // environ ce que le jeu demande avant d'être prêt
+let part = 0; const avancer = (p, texte) => { part = Math.max(part, Math.min(100, p)); $('ouverture').querySelector('i').style.width = part + '%'; $('ouverture').querySelector('.barre').setAttribute('aria-valuenow', Math.round(part)); if (texte) $('attente').textContent = texte + ' ' + Math.round(part) + ' %'; };
+const rater = (texte) => { $('attente').textContent = texte; $('recharger').hidden = false; $('ouverture').classList.remove('parti'); }; $('recharger').onclick = () => location.reload();
+if (location.protocol === 'file:') throw new Error('page ouverte sans adresse web');
+if (!navigator.serviceWorker) { rater('Ce navigateur bloque l’atelier. Ouvre la page dans une fenêtre normale (pas privée), avec un navigateur à jour.'); throw new Error('service worker absent'); }
+navigator.serviceWorker.onmessage = (e) => { for (const k in compte) compte[k] += e.data[k] ?? 0; };
+avancer(3, 'Lecture des cartes…');
+const donnees = await fetch(BASE + 'donnees/cartes.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch((e) => { rater('Les cartes n’arrivent pas. Vérifie ta connexion, puis réessaie.'); throw e; });
+const textes = new Map(), lire = async (id) => { if (!textes.has(String(id))) { const r = await fetch(BASE + 'jeu/converted/world/cells/' + id + '.txt').catch(() => null); if (!r?.ok) throw new Error('Cette carte n’arrive pas. Vérifie ta connexion.'); textes.set(String(id), (await r.text()).trim()); } return textes.get(String(id)); };
+const serveur = creerServeur(donnees, lire);
+
+// Favoris et styles : seulement dans ce navigateur.
+const memoire = (() => { let m = null; try { m = JSON.parse(localStorage.getItem(GARDE)); } catch {} m ??= donnees.memoire ?? {}; return { favoris: (m.favoris ?? []).filter((i) => donnees.cartes[i]), themes: (m.themes ?? []).filter((t) => bonTactique(t?.reglage)) }; })(), favoris = new Set(memoire.favoris);
+// L'adresse de la page retient la carte, le style et le ciel : F5 et « Partager » retrouvent la même chose.
+const coder = (x) => btoa(encodeURIComponent(JSON.stringify(x))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''), decoder = (t) => JSON.parse(decodeURIComponent(atob(t.replace(/-/g, '+').replace(/_/g, '/'))));
+const lien = new URLSearchParams(location.hash.slice(1)); let reglage = donnees.reglage ?? { style: 'fondu', options: {} }; try { const r = decoder(lien.get('style')); if (bonTactique(r)) reglage = r; } catch {} nue = lien.has('nue');
+let ici = null, voulue = null, enCours = false, pions = [], actif = 5, ciel = null, heure = null;
+let attenteLien = 0; const adresse = () => { const p = new URLSearchParams({ carte: ici ?? DEPART, style: coder({ style: reglage.style, options: reglage.options[reglage.style] ? { [reglage.style]: reglage.options[reglage.style] } : {} }) }); if (ciel !== MIDI.ciel || heure !== MIDI.heure) { p.set('ciel', ciel ?? 'auto'); p.set('heure', heure ?? 720); } if (nue) p.set('nue', 1); return location.href.split('#')[0] + '#' + p; };
+const retenir = () => { clearTimeout(attenteLien); attenteLien = setTimeout(() => history.replaceState(null, '', adresse()), 300); }; addEventListener('hashchange', () => location.reload());
+$('partager').onclick = async () => { const a = adresse(), b = $('partager'); try { await navigator.clipboard.writeText(a); b.textContent = 'Lien copié !'; setTimeout(() => { b.textContent = 'Partager'; }, 1800); } catch { prompt('Copie ce lien :', a); } };
+
+// ---------- Cartes ----------
+const noms = (z) => { const m = /^(.*?) \((.*)\)$/.exec(donnees.zones[z] ?? ''); return m ? [m[1], m[2]] : [donnees.zones[z] || donnees.sousZones[z] || 'Sans nom', donnees.sousZones[z] || donnees.zones[z] || 'Sans nom']; };
+const ailleurs = new Set(donnees.ailleurs); // zones hors de la carte du monde (Incarnam)
+const lieuxA = new Map(); for (const [x, y, nom] of donnees.lieux) { const k = x + ',' + y; lieuxA.set(k, [...(lieuxA.get(k) ?? []), nom]); }
+const cartes = Object.entries(donnees.cartes).map(([n, [, , , dehors, x, y, z]]) => { const id = Number(n), [zone, sous] = noms(z); return { id, x, y, dehors: dehors === 1, monde: dehors === 1 && !ailleurs.has(z), place: !ailleurs.has(z), connus: !!donnees.places[n], zone: dehors === 1 ? zone : 'Donjons et intérieurs', sous: dehors === 1 ? sous : zone === sous ? zone : zone + ', ' + sous, texte: sansAccent(zone + ' ' + sous + ' ' + (dehors === 1 && !ailleurs.has(z) ? (lieuxA.get(x + ',' + y) ?? []).join(' ') : '')) }; }); // on trouve aussi une carte par ses lieux : banque, donjon, temple…
+const compare = new Intl.Collator('fr').compare; cartes.sort((a, b) => b.dehors - a.dehors || compare(a.zone, b.zone) || compare(a.sous, b.sous) || a.x - b.x || a.y - b.y || a.id - b.id);
+const parId = new Map(cartes.map((c) => [c.id, c])); let montrees = cartes; const ouverts = new Set();
+const ligne = (c) => h('div', { class: 'carte' + (c.id === ici ? ' ici' : ''), 'data-id': c.id }, h('button', { class: 'aller', onclick: () => aller(c.id) }, h('span', {}, c.x + ', ' + c.y), h('small', {}, 'n° ' + c.id)),
+  h('button', { class: 'etoile', 'aria-label': 'Favori', title: favoris.has(c.id) ? 'Retirer des favoris' : 'Ajouter aux favoris', onclick: () => { if (!favoris.delete(c.id)) favoris.add(c.id); garder(); lister(); } }, favoris.has(c.id) ? '★' : '☆'));
+const grouper = (l, cle) => { const m = new Map(); for (const c of l) { const k = cle(c); if (!m.has(k)) m.set(k, []); m.get(k).push(c); } return m; };
+// Un groupe n'est rempli que quand on l'ouvre : 9 237 lignes d'un coup rendraient la page lourde.
+function groupe(cle, nom, l, remplir) { const d = h('details', {}, h('summary', {}, nom + ' ', h('small', {}, nb(l.length)))), emplir = () => { if (d.open && d.children.length === 1) d.append(...remplir()); }; d.ontoggle = () => { if (d.open) ouverts.add(cle); else ouverts.delete(cle); emplir(); }; if (ouverts.has(cle)) { d.open = true; emplir(); } return d; }
+const nomCarte = (c) => (c.zone === c.sous ? c.zone : c.zone + ' · ' + c.sous);
+// Par nom, par position (« 2,-9 ») ou par numéro.
+function chercher(t, l = cartes) { t = sansAccent(t.trim()); const xy = /^\[?(-?\d+)\s*[,; ]\s*(-?\d+)\]?$/.exec(t); return l.filter((c) => (xy ? c.x === +xy[1] && c.y === +xy[2] : /^\d+$/.test(t) ? String(c.id) === t : c.texte.includes(t))); }
+function lister() {
+  const t = $('cherche').value.trim(), base = $('connus').checked ? cartes.filter((c) => c.connus) : cartes; montrees = t ? chercher(t, base) : base;
+  const plat = t && montrees.length <= 60, fav = base.filter((c) => favoris.has(c.id)), n = [];
+  if (!t && fav.length) n.push(groupe('*', '★ Favoris', fav, () => fav.map(ligne)));
+  if (!montrees.length) n.push(h('p', { class: 'doux', style: 'padding:0 .8rem' }, donnees.local ? 'Aucune carte trouvée.' : 'Aucune carte trouvée. L’atelier n’a pas encore toutes les cartes du jeu.'));
+  else if (plat) for (const c of montrees) n.push(h('div', { class: 'plat' }, h('small', { style: 'padding:.3rem .8rem 0;display:block' }, c.zone === c.sous ? c.zone : c.zone + ' · ' + c.sous), ligne(c)));
+  else for (const [z, l] of grouper(montrees, (c) => c.zone)) n.push(groupe(z, z, l, () => [...grouper(l, (c) => c.sous)].map(([s, m]) => groupe(z + '|' + s, s, m, () => m.map(ligne)))));
+  $('liste').replaceChildren(...n);
+}
+const garder = () => { try { localStorage.setItem(GARDE, JSON.stringify({ favoris: [...favoris], themes: memoire.themes })); } catch { dire('Ce navigateur refuse de garder tes favoris.', true); } };
+$('cherche').oninput = lister; $('connus').onchange = lister;
+const pas = (n) => { if (!montrees.length) return; const i = montrees.findIndex((c) => c.id === (voulue ?? ici)); aller(montrees[i < 0 ? 0 : (i + n + montrees.length) % montrees.length].id); };
+$('avant').onclick = () => pas(-1); $('apres').onclick = () => pas(1); $('hasard').onclick = () => { if (montrees.length) aller(montrees[Math.floor(Math.random() * montrees.length)].id); };
+addEventListener('keydown', (e) => { if (/^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) || document.querySelector('dialog[open]') || e.ctrlKey || e.altKey) return; if (e.key === 'ArrowLeft') pas(-1); else if (e.key === 'ArrowRight') pas(1); });
+
+
+// Clics rapides : on ne charge que la dernière carte demandée.
+const NUE = 'Map à nu', SOURCES = ['cases de départ inventées', 'cases de départ du jeu', 'cases de départ probables'];
+async function aller(id) {
+  if (!parId.has(id)) return; voulue = id; if (enCours) return; enCours = true;
+  try {
+    while (voulue !== null) {
+      const but = voulue, c = parId.get(but); delete document.body.dataset.carte; $('titre').firstChild.textContent = nomCarte(c); $('titre').lastChild.textContent = 'Chargement…'; remettre(); annoncer(c);
+      let r; try { r = await serveur.carte({ id: but }); } catch (e) { if (voulue === but) { voulue = null; $('titre').lastChild.textContent = e.message; $('charge').hidden = true; if (part < 100) rater(e.message); } continue; }
+      jeu().carte(r.gdm); r.jouer(); ici = but; pions = r.pions; actif = r.actif; const g = r.gdm.split('|'); terrain = [(g[4] - 1) * 53, (g[5] - 1) * 27]; if (ecran === 'entiere') cadrer(); if (jeu2()?.pret) await suivre2(); if (voulue === but) voulue = null;
+      $('titre').lastChild.textContent = c.x + ', ' + c.y + ' · n° ' + c.id + ' · ' + (r.pions.length ? SOURCES[r.source] : 'pas de place pour un combat'); montrerPions(); retenir(); montrerMonde();
+      for (const n of document.querySelectorAll('.carte')) n.classList.toggle('ici', Number(n.dataset.id) === ici); guetter(but, c);
+    }
+  } finally { enCours = false; }
+}
+let debutCarte = 0; function annoncer(c) { debutCarte = performance.now(); $('charge').querySelector('b').textContent = nomCarte(c); $('charge').querySelector('i').style.width = '6%'; $('charge').querySelector('span').textContent = 'Chargement de la carte…'; }
+// Suit la carte jusqu'à ce qu'elle soit vraiment dessinée.
+async function guetter(but, c) {
+  let calme = 0, p = 6, a = 'non', vue = 0;
+  for (;;) {
+    await pause(80); if (ici !== but || voulue !== null) return; const t = performance.now() - debutCarte, reste = compte.lances - compte.finis; a = jeu()?.affichee?.() ?? 'non'; vue = a === 'non' ? 0 : vue || t; calme = t > 500 && vue && (reste <= 0 || t - vue > 2500) ? calme + 1 : 0; if (calme >= 4) break; // le jeu prend ensuite les cartes voisines : on ne les attend pas
+    p = Math.max(p, compte.lances ? 10 + 78 * Math.min(1, compte.finis / Math.max(6, compte.lances)) : Math.min(60, 6 + t / 40)); const texte = t > 60000 ? 'La carte ne s’affiche pas. Essaie-en une autre, ou recharge la page.' : t > 15000 && reste > 0 ? 'Connexion lente, encore un peu…' + poids() : reste > 0 ? `Décor : ${compte.finis} sur ${compte.lances}` + poids() : 'Dessin du style…';
+    $('charge').querySelector('i').style.width = p + '%'; $('charge').querySelector('span').textContent = texte; if (part < 100) avancer(88 + p * 0.11, 'Première carte…'); else $('charge').hidden = t < 300; if (t > 60000) { if (part < 100) rater(texte); return; }
+  }
+  $('charge').hidden = true; document.body.dataset.carte = but; if (part < 100) { avancer(100, 'Prêt !'); $('ouverture').classList.add('parti'); setTimeout(() => { $('ouverture').hidden = true; }, 600); }
+  ecrire('Carte : ' + nomCarte(c) + ' [' + c.x + ', ' + c.y + ']' + (a === 'officiel' ? ', avec le mode officiel : ce style ne peut pas s’y dessiner.' : ''), true);
+}
+function montrerPions() { $('pions').replaceChildren(...pions.map((p) => h('button', { class: 'pion' + (p.libre ? ' libre' : p.camp ? ' bleu' : ''), 'aria-pressed': String(p.id === actif), title: p.libre ? 'Va sur toutes les cases' : 'Va sur les cases de départ de sa couleur', onclick: () => prendrePion(p.id) }, h('i'), p.nom + (p.libre ? ' (libre)' : '')))); }
+function prendrePion(id) { actif = id; serveur.pion({ id }); montrerPions(); }
+$('relancer').onclick = () => { if (ici) aller(ici); };
+
+// ---------- Carte du monde ----------
+const monde = new Monde(cartes, donnees.lieux, BASE + 'jeu/converted/minimap/'), petites = new Map(); let grande = null, trouvees = [];
+const nomLieu = (x, y, l, lieux) => x + ', ' + y + (l.length ? ' · ' + nomCarte(l[0]) + (l.length > 1 ? ' (' + l.length + ' cartes)' : '') : '') + (lieux.length ? ' · ' + [...new Set(lieux.map((v) => v.nom))].join(', ') : '') + (l.length || !monde.marquer ? '' : ' · pas encore dans l’atelier');
+// La petite, dans le jeu : à la place d'origine de la mini-carte.
+function montrerMonde() {
+  const c = parId.get(ici), la = c?.place ? c : null;
+  for (const j of [jeu(), jeu2()]) {
+    const p = j?.carteMonde?.(); if (!p) continue; if (petites.get(j)?.toile !== p.toile) petites.set(j, new Vue(monde, p.toile, { k: 1.35, discret: true, survoler: (x, y, l, lieux) => p.dire(x === null ? '' : nomLieu(x, y, l, lieux)), choisir: (x, y, l) => { if (l.length === 1) aller(l[0].id); else if (l.length) { ouvrirMonde(); choisir(l); } } }));
+    const v = petites.get(j); v.ici = la; if (la) v.centrer(la.x, la.y); else v.centrer(0, 0);
+  }
+  if (grande) grande.ici = la; monde.redessiner();
+}
+function ouvrirMonde(recherche = '') {
+  const c = parId.get(ici); fermerMenus(); if (!$('monde').open) $('monde').showModal();
+  grande ??= new Vue(monde, $('monde').querySelector('canvas'), { k: innerWidth < 900 ? 0.8 : 1.1, survoler: (x, y, l, lieux) => { $('monde-nom').textContent = x === null ? '' : nomLieu(x, y, l, lieux); }, choisir: (x, y, l) => { if (l.length === 1) allerMonde(l[0]); else choisir(l, l.length ? '' : `Rien en ${x}, ${y}.` + (monde.marquer ? ' Les cartes de l’atelier sont en jaune.' : '')); } });
+  grande.ici = c?.place ? c : null; if (c?.place) grande.centrer(c.x, c.y); $('monde-cherche').value = recherche; chercherMonde();
+}
+const allerMonde = (c) => { $('monde').close(); aller(c.id); };
+function choisir(l, vide = '') { $('monde-choix').hidden = !l.length && !vide; $('monde-choix').replaceChildren(...l.slice(0, 60).map((c) => h('button', { onclick: () => allerMonde(c), onmouseenter: () => { if (c.monde) { grande.survol = [c.x, c.y]; monde.redessiner(); } } }, nomCarte(c) + ' ', h('small', {}, [c.x + ', ' + c.y, ...(c.monde ? new Set(lieuxA.get(c.x + ',' + c.y)) : [])].join(' · ')))), ...(vide ? [h('small', {}, vide)] : [])); }
+function chercherMonde() { const t = $('monde-cherche').value.trim(); trouvees = grande.trouvees = t ? chercher(t) : []; choisir(trouvees, t && !trouvees.length ? 'Aucune carte trouvée.' : ''); const l = trouvees.filter((c) => c.monde); if (l.length) grande.centrer(l.reduce((s, c) => s + c.x, 0) / l.length, l.reduce((s, c) => s + c.y, 0) / l.length); monde.redessiner(); }
+$('monde-cherche').oninput = chercherMonde; $('monde-cherche').onkeydown = (e) => { if (e.key === 'Enter' && trouvees.length) allerMonde(trouvees[0]); };
+$('monde-plus').onclick = () => grande.zoomer(1.4); $('monde-moins').onclick = () => grande.zoomer(1 / 1.4); $('monde-ouvrir').onclick = () => ouvrirMonde(); $('monde-fermer').onclick = () => $('monde').close(); addEventListener('resize', () => monde.redessiner());
+const sortesLa = new Set(donnees.lieux.map((l) => l[3])); $('monde-sortes').replaceChildren(...Object.entries(donnees.sortes).filter(([k]) => sortesLa.has(+k)).map(([k, n]) => h('label', {}, h('input', { type: 'checkbox', checked: true, onchange: (e) => { if (e.target.checked) monde.cachees.delete(+k); else monde.cachees.add(+k); monde.redessiner(); } }), n)));
+
+// ---------- Le chat du jeu ----------
+// En haut, ce qui se passe ; en bas, on écrit : un lieu, une heure, un temps… Tout le reste est dit par le perso choisi.
+const ecrire = (texte, journal = false, liens = []) => { for (const j of [jeu(), jeu2()]) j?.ecrire?.(texte, journal, liens); };
+const CIELS = { nuit: 'night', jour: 'day', soleil: 'day', pluie: 'rain', neige: 'snow', orage: 'storm', vent: 'gust', nuages: 'overcast', normal: 'auto' };
+function commande(texte) {
+  const t = sansAccent(texte.trim()), hm = /^(\d{1,2}) ?[h:] ?(\d{2})?$/.exec(t); if (!t) return;
+  if (t === 'aide' || t === '?') return ecrire('Écris un lieu (Astrub), une position (2,-9), une heure (14h), un temps (nuit, pluie, neige, orage…) ou « hasard ». Sinon, ton perso dit ton message.');
+  if (t === 'hasard') return $('hasard').click(); if (CIELS[t]) return changerCiel({ ciel: CIELS[t] }); if (hm && +hm[1] < 24) return changerCiel({ heure: +hm[1] * 60 + +(hm[2] ?? 0) });
+  const place = /^\[?-?\d+\s*[,; ]\s*-?\d+\]?$|^\d+$/.test(t), l = place || t.length > 2 ? chercher(t) : []; if (l.length === 1) return aller(l[0].id);
+  if (l.length) return ecrire(nb(l.length) + ' cartes pour « ' + texte.trim() + ' » :' , false, [...l.slice(0, 6).map((c) => [nomCarte(c) + ' [' + c.x + ', ' + c.y + ']', () => aller(c.id)]), ...(l.length > 6 ? [['Tout voir sur la carte du monde', () => ouvrirMonde(texte.trim())]] : [])]); if (place) return ecrire('Aucune carte en ' + texte.trim() + ' dans l’atelier.'); serveur.parler({ texte });
+}
+
+// ---------- Comparaison ----------
+// Un deuxième jeu à droite, même carte, mêmes persos, autre style. Il n'existe que pendant la comparaison : deux moteurs, c'est deux fois plus lourd.
+const nue2 = () => autre === 'style:nue', reglage2 = () => { const [t, k] = [autre.slice(0, 5), autre.slice(6)]; return t === 'theme' ? memoire.themes[+k]?.reglage ?? { style: 'officiel', options: {} } : { style: nue2() ? 'officiel' : k, options: {} }; };
+const poser2 = () => { const j = jeu2(); if (j?.pret) { j.regler(completer(reglage2())); j.nue(nue2()); } };
+async function suivre2() { try { const r = await serveur.carte({ jeu: 'b', id: ici, comme: 'a' }); jeu2()?.carte(r.gdm); r.jouer(); } catch (e) { dire(e.message, true); } }
+function montrerAutres() { $('autre').replaceChildren(...memoire.themes.map((t, i) => h('option', { value: 'theme:' + i }, t.nom)), ...STYLES.map((s) => h('option', { value: 'style:' + s.id }, s.nom + (s.options.length ? ' (de départ)' : ''))), h('option', { value: 'style:nue' }, NUE)); if (![...$('autre').options].some((o) => o.value === autre)) autre = 'style:officiel'; $('autre').value = autre; poser2(); }
+$('autre').onchange = (e) => { autre = e.target.value; poser2(); };
+$('comparer').onclick = async () => {
+  compare2 = !compare2; $('comparer').setAttribute('aria-pressed', String(compare2)); $('jeu2').hidden = $('choix2').hidden = !compare2; cadrer(); if (!compare2) { $('jeu2').src = 'about:blank'; $('charge').hidden = true; return; }
+  $('charge').querySelector('b').textContent = 'Deuxième fenêtre'; $('charge').querySelector('span').textContent = 'Ouverture du jeu à droite…'; $('charge').hidden = false; remettre(); montrerAutres(); $('jeu2').src = 'jeu.html?jeu=b';
+  while (compare2 && !jeu2()?.pret) { $('charge').querySelector('i').style.width = Math.min(95, 8 + 87 * compte.finis / FICHIERS_OUVERTURE) + '%'; await pause(100); } if (!compare2) return;
+  jeu2().seule(seule()); montrerAutres(); serveur.ciel({ jeu: 'b', ciel: ciel ?? 'auto', heure: heure ?? 720 }); if (ici) await suivre2(); $('charge').hidden = true; montrerMonde();
+};
+
+// ---------- Captures ----------
+// Une belle image à coller dans Discord : une ou plusieurs vues, chacune avec son nom.
+const pareil = (a, b) => JSON.stringify(completer(a)) === JSON.stringify(completer(b));
+function nomTheme(r) { const t = [...memoire.themes, ...IDEES].find((x) => pareil(x.reglage, r)); if (t) return t.nom; const s = STYLES.find((x) => x.id === r.style) ?? STYLES[0], m = s.options.find((o) => o.id === 'teinte'), v = m && completer(r).options.teinte; return s.nom + (v && v !== m.defaut ? ' · ' + m.choix.find(([k]) => k === v)[1] : ''); }
+const nomVue = (r) => (r.style === 'officiel' ? ['Tactique officiel', 'Celui du jeu'] : ['Atelier tactique', nomTheme(r)]);
+function composer(vues) {
+  const seule1 = vues.length === 1, bord = 36, ecart = 28, tete = 104, pied = 92, H = Math.min(seule1 ? 1200 : 760, Math.max(...vues.map((v) => v.image.height))), l = vues.map((v) => Math.round(v.image.width * H / v.image.height)), c = document.createElement('canvas'), g = c.getContext('2d');
+  c.width = l.reduce((a, b) => a + b, 0) + ecart * (vues.length - 1) + 2 * bord; c.height = tete + H + pied + 26; const police = (t, gras = 700) => gras + ' ' + t + 'px "Trebuchet MS", sans-serif', q = parId.get(ici);
+  // Le fond : la première vue, très floue et assombrie, donc toujours aux couleurs de la carte.
+  g.fillStyle = '#0c2a3c'; g.fillRect(0, 0, c.width, c.height); g.save(); g.filter = 'blur(60px) saturate(1.3)'; g.drawImage(vues[0].image, -120, -120, c.width + 240, c.height + 240); g.restore(); g.fillStyle = 'rgb(8 26 38 / .72)'; g.fillRect(0, 0, c.width, c.height);
+  // Un texte trop long rapetisse, il ne déborde jamais.
+  const ecrire = (t, x, y, taille, max, gras, couleur) => { g.fillStyle = couleur; do g.font = police(taille, gras); while (g.measureText(t).width > max && --taille > 12); g.fillText(t, x, y); return g.measureText(t).width; };
+  g.textBaseline = 'middle'; g.textAlign = 'right'; const signe = ecrire('Dofus Retro Forever', c.width - bord, 54, 26, c.width * 0.3, 400, '#cfe6ec'); g.textAlign = 'left'; ecrire((q.zone === q.sous ? q.zone : q.zone + ' · ' + q.sous) + '   [' + q.x + ', ' + q.y + ']', bord, 54, 42, c.width - 2 * bord - signe - 40, 700, '#fffaea');
+  let x = bord; vues.forEach((v, i) => {
+    const nous = v.nom[0] === 'Atelier tactique', cadre = () => { g.beginPath(); g.roundRect(x, tete, l[i], H, 18); }; g.save(); g.shadowColor = 'rgb(0 0 0 / .55)'; g.shadowBlur = 30; g.shadowOffsetY = 8; cadre(); g.fillStyle = '#14181a'; g.fill(); g.restore();
+    g.save(); cadre(); g.clip(); g.imageSmoothingQuality = 'high'; g.drawImage(v.image, x, tete, l[i], H); g.restore(); cadre(); g.lineWidth = nous ? 5 : 2; g.strokeStyle = nous ? '#ffc83d' : 'rgb(255 255 255 / .4)'; g.stroke();
+    g.textAlign = 'center'; ecrire(v.nom[0], x + l[i] / 2, tete + H + 38, 34, l[i] - 20, 700, nous ? '#ffc83d' : '#fff'); ecrire(v.nom[1], x + l[i] / 2, tete + H + 78, 24, l[i] - 20, 400, '#d5e9ee'); x += l[i] + ecart;
+  }); return c;
+}
+let cliche = null; const ditCliche = (t) => { $('cliche').querySelector('p').textContent = t; };
+async function montrerCliche(vues, sorte) {
+  const b = await new Promise((r) => composer(vues).toBlob(r, 'image/png')), q = parId.get(ici), i = $('cliche').querySelector('img'); if (!b) throw new Error('image trop grande'); if (cliche) URL.revokeObjectURL(cliche.adresse);
+  cliche = { b, adresse: URL.createObjectURL(b), nom: 'atelier-tactique-' + sansAccent(q.sous).replace(/[^a-z0-9]+/g, '-') + '-' + q.id + '-' + sorte + '.png' }; i.src = cliche.adresse; ditCliche('Prête à partager.'); $('cliche').showModal();
+}
+const photographier = (f) => async () => {
+  if (!ici || enCours) return dire('Attends que la carte soit affichée.', true); for (const n of [$('photo'), $('photo3')]) n.disabled = true;
+  fermerMenus(); try { if (document.fullscreenElement) await document.exitFullscreen(); await f(); dire('Capture prête.'); } catch (e) { dire('Capture ratée : ' + e.message, true); } for (const n of [$('photo'), $('photo3')]) n.disabled = false;
+};
+$('photo').onclick = photographier(() => { const nom = (r, nu) => (nu ? [NUE, 'Sans mode tactique'] : nomVue(r)); return montrerCliche([{ image: jeu().photo(), nom: nom(reglage, nue) }, ...(jeu2()?.pret ? [{ image: jeu2().photo(), nom: nom(reglage2(), nue2()) }] : [])], 'capture'); });
+$('photo3').onclick = photographier(async () => { dire('Je prends les trois vues…'); const la = ici, l = reglage.style === 'officiel' ? ['officiel', 'nue'] : ['nous', 'officiel', 'nue'], r = reglage, images = await jeu().vues(l); if (ici !== la || enCours) throw new Error('la carte a changé pendant les photos'); return montrerCliche(l.map((v, i) => ({ image: images[i], nom: v === 'nue' ? [NUE, 'Sans mode tactique'] : v === 'officiel' ? ['Tactique officiel', 'Celui du jeu'] : nomVue(r) })), 'comparaison'); });
+$('copier').onclick = async () => { try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': cliche.b })]); ditCliche('Copiée : colle-la dans Discord avec Ctrl + V.'); } catch (e) { ditCliche('Copie refusée par le navigateur : utilise Enregistrer. (' + e.message + ')'); } };
+$('enregistrer').onclick = () => { h('a', { href: cliche.adresse, download: cliche.nom }).click(); ditCliche('Enregistrée dans tes téléchargements : ' + cliche.nom); };
+$('fermer').onclick = () => $('cliche').close();
+
+// ---------- Forme de l'écran ----------
+// Le jeu est dessiné à la taille d'une vraie fenêtre, puis réduit d'un bloc pour tenir ici : c'est lui qui cadre sa carte, comme en vrai, et rien n'est jamais étiré.
+// « Par défaut » : une page de navigateur agrandie sur un écran 2560 × 1440. Le deuxième nombre : la carte seule, sans l'interface du jeu.
+const ECRANS = { '2k': ['Par défaut', [2560, 1305]], remplir: ['Remplir l’espace', null], '2kcarte': ['Carte seule', [2097, 1010], true], entiere: ['Carte seule, en entier', null, true], '1080p': ['Large (16:9)', [1920, 1080]], '2kplein': ['Très grand (2560 × 1440)', [2560, 1440]], '16:10': ['16:10', [1920, 1200]], '4:3': ['4:3', [1600, 1200]], '21:9': ['Ultra-large (21:9)', [3440, 1440]], libre: ['À ma taille…', null] };
+const garde = (() => { try { return JSON.parse(localStorage.getItem('atelier:ecran')) ?? {}; } catch { return {}; } })(), borne = (v, d) => (v >= 400 && v <= 5120 ? Math.round(v) : d);
+let ecran = Object.hasOwn(ECRANS, garde.ecran) ? garde.ecran : innerWidth < 900 ? '2kcarte' : '2k', libre = [borne(garde.libre?.[0], 1600), borne(garde.libre?.[1], 900)], terrain = [742, 432]; const seule = () => !!ECRANS[ecran][2];
+function cadrer() {
+  const v = $('vue').getBoundingClientRect(), large = compare2 ? v.width / 2 : v.width, [L, H] = ecran === 'libre' ? libre : ecran === 'remplir' ? [2560, Math.round(2560 * Math.max(0.45, Math.min(0.75, v.height / large)))] : ecran === 'entiere' ? [1600, Math.round(1600 * terrain[1] / terrain[0])] : ECRANS[ecran][1], k = Math.min(large / L, v.height / H);
+  for (const [i, n] of [$('jeu'), $('jeu2')].entries()) Object.assign(n.style, { width: L + 'px', height: H + 'px', transform: `translate(${i * large + (large - L * k) / 2}px,${(v.height - H * k) / 2}px) scale(${k})` });
+  $('libre').hidden = ecran !== 'libre';
+}
+function choisirEcran() { cadrer(); for (const j of [jeu(), jeu2()]) j?.seule?.(seule()); try { localStorage.setItem('atelier:ecran', JSON.stringify({ ecran, libre })); } catch {} }
+$('ecran').append(...Object.entries(ECRANS).map(([k, [n]]) => h('option', { value: k }, n))); $('ecran').value = ecran; $('ecran').onchange = (e) => { ecran = e.target.value; choisirEcran(); };
+[$('large'), $('haut')].forEach((n, i) => { n.value = libre[i]; n.onchange = () => { libre[i] = borne(+n.value, libre[i]); n.value = libre[i]; choisirEcran(); }; });
+$('grand').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch((e) => dire(e.message, true)); };
+document.onfullscreenchange = () => { const oui = !!document.fullscreenElement; document.body.classList.toggle('grand', oui); $('grand').textContent = oui ? 'Quitter le plein écran' : 'Plein écran'; $('grand').setAttribute('aria-pressed', String(oui)); cadrer(); };
+new ResizeObserver(cadrer).observe($('vue')); cadrer();
+
+// ---------- Heure et météo ----------
+const changerCiel = (x) => { const r = serveur.ciel(x); if (compare2) serveur.ciel({ ...x, jeu: 'b' }); ciel = r.kind; heure = r.hour; montrerCiels(); retenir(); };
+let attenteHeure = 0;
+function montrerCiels() {
+  const m = heure ?? 720, sortie = h('output', {}, hourText(m)), eau = !nue && STYLES.find((s) => s.id === reglage.style)?.options.find((o) => o.id === 'flaques'), v = eau && completer(reglage).options.flaques, niveau = h('output', {}, v + ' %');
+  $('ciels').replaceChildren(h('b', {}, 'Météo'), h('button', { 'aria-pressed': String(!ciel), onclick: () => changerCiel({ ciel: 'auto' }) }, 'Normal'), ...Object.entries(SKIES).map(([k, s]) => h('button', { 'aria-pressed': String(ciel === k), onclick: () => changerCiel({ ciel: k }) }, s.icon + ' ' + s.name)),
+    h('span', { class: 'curseurs' }, h('label', {}, 'Heure', h('input', { type: 'range', min: 0, max: 1439, step: 15, value: m, oninput: (e) => { sortie.textContent = hourText(+e.target.value); clearTimeout(attenteHeure); const x = +e.target.value; attenteHeure = setTimeout(() => changerCiel({ heure: x }), 150); } }), sortie),
+    eau ? h('label', { title: eau.aide }, 'Flaques', h('input', { id: 'flaques', type: 'range', min: eau.min, max: eau.max, step: eau.pas, value: v, oninput: (e) => { niveau.textContent = e.target.value + ' %'; changer(avec('flaques', Number(e.target.value)), false); } }), niveau) : null));
+}
+
+// ---------- Style ----------
+const appliquer = () => { jeu()?.regler?.(completer(reglage)); if (jeu()?.pret) jeu().nue(nue); $('utiliser').disabled = $('garder').querySelector('button').disabled = nue; dire(''); retenir(); };
+function changer(x, redessiner = true, nu = false) { reglage = x; nue = nu; appliquer(); if (redessiner) { montrerTheme(); montrerCiels(); } }
+const avec = (id, v) => ({ ...reglage, options: { ...reglage.options, [reglage.style]: { ...reglage.options[reglage.style], [id]: v } } }), replies = new Set((() => { try { return JSON.parse(localStorage.getItem('atelier:replies')) ?? []; } catch { return []; } })()); // groupes de réglages repliés : aucun au départ
+function montrerTheme() {
+  const style = STYLES.find((s) => s.id === reglage.style) ?? STYLES[0], plein = completer(reglage).options;
+  const un = (o) => { const id = 'o-' + o.id, v = plein[o.id], aide = o.aide && h('small', {}, o.aide);
+    if (o.choix) return h('div', { class: 'reglage' }, h('label', { for: id }, o.nom), (() => { const s = h('select', { id, onchange: (e) => changer(avec(o.id, e.target.value), false) }, o.choix.map(([k, n]) => h('option', { value: k }, n))); s.value = v; return s; })(), aide);
+    if (typeof o.defaut === 'boolean') return h('div', { class: 'reglage' }, h('label', { style: 'justify-content:flex-start' }, h('input', { id, type: 'checkbox', checked: v, onchange: (e) => changer(avec(o.id, e.target.checked), false) }), o.nom), aide);
+    const s = h('output', {}, v + (o.unite ?? '')), n = h('input', { id, type: 'range', min: o.min, max: o.max, step: o.pas, oninput: (e) => { s.textContent = e.target.value + (o.unite ?? ''); changer(avec(o.id, Number(e.target.value)), false); } }); n.value = v; return h('div', { class: 'reglage' }, h('label', { for: id }, o.nom, s), n, aide); };
+  const haut = $('reglages').scrollTop, foyer = document.activeElement?.id;
+  const options = nue ? [] : style.options.filter((o) => o.id !== 'flaques'); // les flaques sont avec la météo
+  $('reglages').replaceChildren(h('section', {}, h('h2', {}, 'Style'), h('div', { class: 'styles', role: 'radiogroup', 'aria-label': 'Style' }, STYLES.map((s) => h('label', {}, h('input', { id: 's-' + s.id, type: 'radio', name: 'style', checked: !nue && s.id === style.id, onchange: () => changer({ ...reglage, style: s.id }) }), h('span', {}, s.nom), h('small', {}, s.aide))), h('label', {}, h('input', { id: 's-nue', type: 'radio', name: 'style', checked: nue, onchange: () => changer(reglage, true, true) }), h('span', {}, NUE), h('small', {}, 'La carte comme en dehors des combats, sans aucun mode tactique.')))),
+    h('section', {}, h('h2', {}, 'Idées toutes prêtes'), h('div', { class: 'idees' }, IDEES.map((t) => h('button', { 'aria-pressed': String(!nue && pareil(t.reglage, reglage)), onclick: () => changer({ style: t.reglage.style, options: { ...reglage.options, ...structuredClone(t.reglage.options) } }) }, t.nom)))),
+    ...(options.length ? [h('section', {}, h('h2', {}, 'Régler les détails'), h('div', { class: 'groupes' }, [...new Set(options.map((o) => o.groupe))].map((g) => { const d = h('details', { class: 'groupe', open: !replies.has(g), ontoggle: () => { if (d.open) replies.delete(g); else replies.add(g); try { localStorage.setItem('atelier:replies', JSON.stringify([...replies])); } catch {} } }, h('summary', {}, g), h('div', {}, options.filter((o) => o.groupe === g).map(un))); return d; }))), h('button', { onclick: () => changer({ ...reglage, options: { ...reglage.options, [style.id]: {} } }) }, 'Remettre ce style comme au départ')] : []));
+  $('reglages').scrollTop = haut; if (foyer) $(foyer)?.focus({ preventScroll: true });
+}
+const montrerThemes = () => { $('themes').replaceChildren(...memoire.themes.map((t, i) => h('div', { class: 'ligne' }, h('button', { title: 'Essayer ce style', onclick: () => changer(structuredClone(t.reglage)) }, t.nom), h('button', { 'aria-label': 'Effacer ' + t.nom, title: 'Effacer', onclick: () => { if (confirm('Effacer le style « ' + t.nom + ' » ?')) { memoire.themes.splice(i, 1); garder(); montrerThemes(); } } }, '×')))); montrerAutres(); };
+$('garder').onsubmit = (e) => { e.preventDefault(); const nom = $('nom').value.trim(); if (!nom) return; const t = { nom, reglage: structuredClone(reglage) }, i = memoire.themes.findIndex((x) => x.nom === nom); if (i < 0) memoire.themes.push(t); else memoire.themes[i] = t; $('nom').value = ''; garder(); montrerThemes(); dire('« ' + nom + ' » est gardé dans ce navigateur.'); };
+$('utiliser').onclick = async () => { $('utiliser').disabled = true; try { const r = await fetch(BASE + 'local/utiliser', { method: 'POST', headers: { 'X-Atelier': '1' }, body: JSON.stringify(reglage) }); if (!r.ok) throw new Error((await r.json().catch(() => ({}))).erreur ?? 'refusé'); dire('C’est fait : ce style est maintenant celui du jeu.'); } catch (e) { dire('Pas enregistré : ' + e.message, true); } $('utiliser').disabled = false; };
+
+
+// ---------- Ouverture ----------
+for (const b of document.querySelectorAll('nav button')) b.onclick = () => { document.body.dataset.onglet = b.dataset.vers; for (const x of document.querySelectorAll('nav button')) x.setAttribute('aria-pressed', String(x === b)); }; document.querySelector('nav [data-vers=reglages]').setAttribute('aria-pressed', 'true');
+$('aide-ouvrir').onclick = () => $('aide').showModal(); $('aide-fermer').onclick = () => $('aide').close(); for (const d of document.querySelectorAll('dialog')) d.addEventListener('click', (e) => { if (e.target === d) d.close(); }); $('utiliser').hidden = !donnees.local;
+{ const k = lien.get('ciel'), m = Number(lien.get('heure')), depart = k === 'auto' || SKIES[k] ? { ciel: k, heure: Number.isFinite(m) && lien.has('heure') ? m : undefined } : MIDI, r = serveur.ciel(depart); ciel = r.kind; heure = r.hour; }
+// Le jeu, dans sa fenêtre, parle à la page par ici. toucher : une case sous la souris ou le doigt.
+window.atelierPage = { serveur, commande, ouvrirMonde: () => ouvrirMonde(), toucher(nom, cellule, traine) { const p = !traine && pions.find((x) => x.cellule === cellule); if (p) { if (p.id !== actif) prendrePion(p.id); return; } if (!serveur.aller({ jeu: nom, cellule }) && !traine) dire(pions.find((x) => x.id === actif)?.libre ? 'Cette case est prise.' : 'Ce perso va seulement sur les cases de départ de sa couleur.'); else dire(''); } };
+montrerTheme(); montrerThemes(); montrerCiels(); lister(); avancer(6, 'Préparation du jeu…');
+try { await navigator.serviceWorker.register(BASE + 'sw.js', { updateViaCache: 'none' }); await navigator.serviceWorker.ready; } catch (e) { rater('Ce navigateur bloque l’atelier (' + e.message + '). Essaie dans une fenêtre normale, pas privée.'); throw e; }
+$('jeu').src = 'jeu.html?jeu=a'; const debut = performance.now();
+while (!jeu()?.pret) { await pause(100); const t = performance.now() - debut; avancer(8 + 78 * Math.min(1, compte.finis / FICHIERS_OUVERTURE), 'Téléchargement du jeu' + poids() + ' ·'); if (t > 90000 && compte.finis === compte.lances) { rater('Le jeu ne s’ouvre pas. Réessaie, ou change de navigateur.'); throw new Error('jeu pas prêt'); } }
+avancer(88, 'Première carte…'); jeu().seule(seule()); appliquer(); const demandee = Number(lien.get('carte')); await aller(parId.has(demandee) ? demandee : parId.has(DEPART) ? DEPART : cartes[0].id);
+ecrire('Bienvenue dans l’atelier ! Écris ici un lieu (Astrub), une position (2,-9), une heure (14h) ou un temps (neige). Sinon, ton perso dit ton message.');

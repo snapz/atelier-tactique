@@ -4,69 +4,48 @@
 <meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="only light"><meta name="darkreader-lock">
-<title>Atelier tactique</title>
-<style>
-:root{color-scheme:only light;--plan:#fffaea;--creux:#e3f4ee;--texte:#14324a;--doux:#466177;--trait:#b9d9d6;--nuit:#12405f;--or:#ffc83d;--accent:#cc4d00;--turquoise:#0e7f85;--rouge:#b3221f;font:15px/1.4 "Trebuchet MS",sans-serif}
-*{box-sizing:border-box}[hidden]{display:none!important}
-body{margin:0;height:100vh;display:grid;grid-template:minmax(0,1fr)/17rem minmax(0,1fr) 19rem;background:var(--nuit);color:var(--texte)}
-aside{min-width:0;overflow:hidden;background:var(--plan);display:flex;flex-direction:column;min-height:0}
-h1{font-size:1.2rem;margin:0}h2,legend{font-size:.95rem;font-weight:700;color:var(--doux);margin:0;padding:0}
-button,select,input{font:inherit;color:inherit}
-button,select,input[type=search],input[type=text]{border:1px solid #8fb5b3;border-radius:.5rem;background:#fff;padding:.3rem .6rem;min-height:2rem}
-button{cursor:pointer;font-weight:600}button:hover{border-color:var(--turquoise);background:var(--creux)}button:disabled{opacity:.5;cursor:default}
-button[aria-pressed=true]{background:var(--turquoise);border-color:var(--turquoise);color:#fff}
-button.fort{background:var(--accent);border-color:var(--accent);color:#fff;width:100%;min-height:2.6rem}button.fort:hover{background:#a83d00}
-:focus-visible{outline:3px solid #2478c8;outline-offset:1px}
-input[type=range]{width:100%;accent-color:var(--turquoise);margin:0}input[type=checkbox],input[type=radio]{accent-color:var(--turquoise);width:1.1rem;height:1.1rem;margin:0;flex:none}
-small,.doux{color:var(--doux);font-size:.86rem}
-.haut{padding:.7rem .8rem;display:grid;gap:.5rem;border-bottom:1px solid var(--trait)}.haut input[type=search]{width:100%}
-label.ligne,.ligne{display:flex;gap:.45rem;align-items:center;flex-wrap:wrap}
-#liste{overflow-y:auto;flex:1;padding:.3rem 0 1rem}
-summary{cursor:pointer;padding:.28rem .8rem;font-weight:700}summary:hover{background:var(--creux)}summary small{font-weight:400}
-details details summary{padding-left:1.7rem;font-weight:600}
-.carte{display:flex;padding-right:.4rem;align-items:center}.carte>button{border:0;background:none;border-radius:0;font-weight:400;min-height:1.9rem}
-.carte .aller{flex:1;text-align:left;padding-left:2.7rem;display:flex;gap:.5rem;justify-content:space-between}.plat .aller{padding-left:.8rem}
-.carte .aller:hover,.carte .etoile:hover{background:var(--creux)}.carte.ici .aller{background:var(--turquoise);color:#fff}.carte.ici .aller small{color:#fff}
-.etoile{padding:0 .4rem;color:#8a6200}
-main{display:flex;flex-direction:column;min-width:0;min-height:0}
-#barre{display:flex;flex-wrap:wrap;gap:.4rem .8rem;align-items:center;padding:.5rem .8rem;color:#fff}#barre button,#barre select{color:var(--texte)}#barre button[aria-pressed=true]{color:#fff;outline:2px solid #fff}
-#libre input{width:5rem;border-radius:.5rem;border:1px solid #8fb5b3;padding:.3rem;color:var(--texte);background:#fff}
-#titre{flex:1 1 14rem;min-width:0}#titre b{display:block}#titre span{font-size:.9rem;color:#d5e9ee}
-#vue{flex:1;position:relative;min-height:0;background:#14181a}#vue{overflow:hidden}iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0}
-body.grand{grid-template-columns:0 minmax(0,1fr) 0}body.grand aside{visibility:hidden}body.grand #ciels{display:none}
-#choix2{position:absolute;right:.6rem;top:.6rem;background:var(--plan);border-radius:.6rem;padding:.35rem .6rem;z-index:2}#themes{display:grid;gap:.3rem}#themes .ligne{flex-wrap:nowrap}#themes .ligne>:first-child{flex:1;min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis}
-#attente{position:absolute;inset:0;display:grid;place-content:center;text-align:center;color:#fff;background:#14181a;font-size:1.1rem}
-#ciels{display:flex;flex-wrap:wrap;gap:.35rem .6rem;align-items:center;padding:.5rem .8rem;color:#fff}#ciels button{color:var(--texte);padding:.2rem .55rem}#ciels button[aria-pressed=true]{color:#fff;outline:2px solid #fff}#ciels label{display:flex;gap:.5rem;align-items:center;flex:1 1 12rem}#ciels output{min-width:3.2rem}
-.pion{display:inline-flex;gap:.35rem;align-items:center}.pion i{width:.75rem;height:.75rem;border-radius:50%;background:#d2322a;border:1px solid #fff}.pion.bleu i{background:#1f74cf}.pion.libre i{background:#f0b429}
-#reglages{grid-template-columns:minmax(0,1fr);overflow-y:auto;flex:1;padding:.7rem .8rem;display:grid;gap:.8rem;align-content:start}
-fieldset{border:0;border-top:1px solid var(--trait);margin:0;padding:.6rem 0 0;display:grid;gap:.55rem;min-width:0}legend{float:left;width:100%;margin-bottom:.3rem}legend+*{clear:both}
-.reglage{display:grid;gap:.1rem}.reglage label{display:flex;justify-content:space-between;gap:.5rem}.reglage output{color:var(--doux)}
-.styles{display:grid;gap:.25rem}.styles label{display:flex;gap:.5rem;align-items:center;padding:.3rem .5rem;border-radius:.5rem;cursor:pointer}.styles label:has(:checked){background:var(--creux);font-weight:700}
-.idees{display:flex;flex-wrap:wrap;gap:.3rem}.idees button{padding:.2rem .55rem;font-weight:400}
-#cliche{border:0;border-radius:.8rem;padding:1rem;background:var(--plan);color:var(--texte);width:min(94vw,1500px)}#cliche::backdrop{background:rgb(8 24 36 / .75)}#cliche img{display:block;width:100%;max-height:72vh;object-fit:contain;border-radius:.5rem;background:#14181a}#cliche .ligne{margin-top:.8rem}#cliche p{margin:0;flex:1}
-.pied{padding:.7rem .8rem;border-top:1px solid var(--trait);display:grid;grid-template-columns:minmax(0,1fr);gap:.35rem}
-#dit{min-height:1.3rem;margin:0}#dit.rouge{color:var(--rouge);font-weight:700}
-</style>
+<title>Atelier tactique · Dofus Retro Forever</title>
+<meta name="description" content="Essaie des styles de mode tactique sur les cartes de Dofus Retro Forever, avec la météo, l’heure et des persos.">
+<meta property="og:title" content="Atelier tactique · Dofus Retro Forever"><meta property="og:description" content="Essaie des styles de mode tactique sur les cartes du jeu : météo, heure, persos, comparaison et images à partager.">
+<meta property="og:type" content="website"><meta property="og:image" content="https://snapz.github.io/atelier-tactique/apercu.jpg"><meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#12405f">
+<link rel="icon" href="atelier/icone.svg"><link rel="stylesheet" href="atelier/style.css?v=1.0.0">
 </head>
-<body>
-<aside aria-label="Cartes">
-  <div class="haut"><h1>Atelier tactique</h1><input id="cherche" type="search" placeholder="Nom, -2,-9 ou numéro" aria-label="Chercher une carte">
-    <div class="ligne"><button id="avant" title="Flèche gauche">◀ Avant</button><button id="apres" title="Flèche droite">Après ▶</button><button id="hasard">Au hasard</button></div>
-    <label class="ligne"><input id="connus" type="checkbox"> Départs connus seulement</label></div>
+<body data-onglet="reglages">
+<header>
+  <div id="marque"><img src="atelier/icone.svg" alt="" width="34" height="34"><div><h1>Atelier tactique</h1><small>Dofus Retro Forever · v1.0.0</small></div></div>
+  <div id="ou"><button id="avant" title="Carte précédente (flèche gauche)" aria-label="Carte précédente">◀</button><div id="titre"><b>Ouverture…</b><span></span></div><button id="apres" title="Carte suivante (flèche droite)" aria-label="Carte suivante">▶</button><button id="hasard" title="Une carte au hasard">Au hasard</button><button id="monde-ouvrir">Carte du monde</button></div>
+  <div id="actions">
+    <button id="comparer" aria-pressed="false" title="Deux styles côte à côte">Comparer</button>
+    <details class="menu"><summary>Affichage</summary><div><label>Format de l’écran <select id="ecran"></select></label><span id="libre" class="ligne" hidden><input id="large" type="number" min="400" max="5120" aria-label="Largeur"> × <input id="haut" type="number" min="400" max="5120" aria-label="Hauteur"></span><button id="grand" aria-pressed="false">Plein écran</button></div></details>
+    <details class="menu"><summary>Image</summary><div><button id="photo">Ce qui est affiché</button><button id="photo3">Atelier, officiel et map à nu, côte à côte</button></div></details>
+    <button id="partager" class="fort" title="Copie un lien vers cette carte avec ce style">Partager</button><button id="aide-ouvrir" aria-label="Aide" title="Aide">?</button>
+  </div>
+</header>
+<aside id="p-cartes" aria-label="Cartes">
+  <div class="haut"><input id="cherche" type="search" placeholder="Astrub, 2,-9…" aria-label="Chercher une carte par nom, position ou numéro"><label class="ligne"><input id="connus" type="checkbox"> Avec cases de départ connues</label></div>
   <div id="liste"></div>
 </aside>
-<main>
-  <div id="barre"><div id="titre"><b>Ouverture du jeu…</b><span></span></div><div id="pions" class="ligne" role="group" aria-label="Pion à déplacer"></div><button id="relancer">Autre 2 contre 2</button><button id="nue" aria-pressed="false">Carte nue</button><select id="ecran" aria-label="Forme de l’écran"></select><span id="libre" class="ligne" hidden><input id="large" type="number" min="400" max="5120" aria-label="Largeur"> × <input id="haut" type="number" min="400" max="5120" aria-label="Hauteur"></span><button id="comparer" aria-pressed="false">Comparer</button><button id="grand" aria-pressed="false">Plein écran</button><button id="photo" title="Une image de ce qui est affiché">📸 Capture</button><button id="photo3" title="Notre tactique, celle du jeu et la carte sans mode tactique, côte à côte">📸 Comparaison à trois</button></div>
-  <div id="vue"><iframe id="jeu" title="Carte du jeu"></iframe><iframe id="jeu2" title="Carte du jeu, autre thème" hidden></iframe><div id="choix2" hidden><label>À droite <select id="autre"></select></label></div><div id="attente">Le jeu s’ouvre…</div></div>
-  <div id="ciels"></div>
+<main id="vue">
+  <iframe id="jeu" title="Le jeu"></iframe><iframe id="jeu2" title="Le jeu, avec l’autre style" hidden></iframe>
+  <div id="choix2" hidden><label>À droite <select id="autre"></select></label></div>
+  <div id="charge" role="status" hidden><b></b><div class="barre"><i></i></div><span></span></div>
+  <div id="ouverture"><img src="atelier/icone.svg" alt="" width="84" height="84"><b>Atelier tactique</b><div class="barre" role="progressbar" aria-label="Ouverture" aria-valuemin="0" aria-valuemax="100"><i></i></div><span id="attente">Préparation…</span><small id="astuce">La première ouverture télécharge le jeu. Les suivantes sont bien plus rapides.</small><button id="recharger" hidden>Réessayer</button></div>
 </main>
-<aside aria-label="Thème">
+<nav aria-label="Panneaux"><button data-vers="cartes">Cartes</button><button data-vers="reglages">Style</button><button data-vers="bas">Persos et météo</button></nav>
+<section id="p-bas" aria-label="Persos et météo">
+  <div class="rang"><b>Persos</b><div id="pions" class="ligne" role="group" aria-label="Perso à déplacer"></div><button id="relancer" title="Quatre nouveaux persos">Changer les persos</button><small>Glisse un perso sur la carte pour le déplacer.</small></div>
+  <div class="rang" id="ciels"></div>
+</section>
+<aside id="p-reglages" aria-label="Style">
   <div id="reglages"></div>
-  <div class="pied"><h2>Mes thèmes</h2><div id="themes"></div><form id="garder" class="ligne" style="flex-wrap:nowrap"><input id="nom" type="text" maxlength="40" placeholder="Nom du thème" aria-label="Nom du thème" required style="flex:1;min-width:0"><button>Garder</button></form><button id="utiliser" class="fort">Utiliser dans le jeu</button><p id="dit" class="doux" role="status">Tes essais restent ici tant que tu ne cliques pas.</p></div>
+  <div class="pied"><h2>Mes styles</h2><div id="themes"></div><form id="garder" class="ligne"><input id="nom" type="text" maxlength="40" placeholder="Donne-lui un nom" aria-label="Nom du style" required><button>Garder</button></form><button id="utiliser" class="fort" hidden>Utiliser dans le jeu</button><p id="dit" class="doux" role="status"></p></div>
 </aside>
-<dialog id="cliche" aria-label="Capture"><img alt="Capture de la carte"><div class="ligne"><p role="status"></p><button id="copier">Copier l’image</button><button id="enregistrer">Enregistrer</button><button id="fermer">Fermer</button></div></dialog>
-<script>if (location.protocol === 'file:') { document.getElementById('titre').firstChild.textContent = 'Pas comme ça'; document.getElementById('attente').textContent = 'Cette page ne marche pas d’un double-clic : elle doit être ouverte par une adresse web (GitHub Pages, ou localhost).'; }</script>
-<script type="importmap">{"imports":{"node:http":"./web/noeud.js","node:crypto":"./web/noeud.js","node:child_process":"./web/noeud.js","node:fs":"./web/noeud.js","node:url":"./web/noeud.js","node:path":"./web/noeud.js","/atelier/tactique.mjs":"./programme/tactique.js","/atelier/meteo.mjs":"./programme/meteo.js","./programme/atelier.mjs":"./programme/atelier-serveur.js","./programme/tactique.mjs":"./programme/tactique.js","./programme/meteo.mjs":"./programme/meteo.js"}}</script>
-<script type="module" src="web/demarrage.js"></script>
+<dialog id="monde" aria-label="Carte du monde"><div class="tete"><input id="monde-cherche" type="search" placeholder="Chercher : Astrub, 2,-9…" aria-label="Chercher sur la carte du monde"><span id="monde-nom" role="status"></span><button id="monde-moins" aria-label="Éloigner">−</button><button id="monde-plus" aria-label="Rapprocher">+</button><button id="monde-fermer">Fermer</button></div><div id="monde-zone"><canvas></canvas><div id="monde-choix" hidden></div></div><div id="monde-sortes" class="ligne" role="group" aria-label="Lieux affichés"></div><small id="monde-aide">Glisse pour te déplacer, molette pour zoomer, clic pour aller sur une carte.</small></dialog>
+<dialog id="cliche" aria-label="Image"><img alt="Image de la carte"><div class="ligne"><p role="status"></p><button id="copier">Copier l’image</button><button id="enregistrer" class="fort">Enregistrer</button><button id="fermer">Fermer</button></div></dialog>
+<dialog id="aide" aria-label="Aide"><h2>Comment ça marche</h2><ul><li><b>Choisis une carte</b> dans la liste, sur la carte en bas du jeu (« Agrandir » l’ouvre en grand), ou en écrivant sa position dans le chat du jeu.</li><li><b>Change le style</b> à droite : essaie d’abord les idées toutes prêtes, puis règle les détails.</li><li><b>Glisse un perso</b> pour le placer. Le perso libre va partout ; les autres restent sur les cases de leur couleur.</li><li><b>Le chat du jeu répond</b> : écris « Astrub », « 2,-9 », « nuit », « 14h » ou « hasard ». Tout autre message est dit par ton perso.</li><li><b>Partager</b> copie un lien qui rouvre la même carte avec le même style.</li></ul><p class="doux">C’est le vrai client du jeu, mais sans compte ni liaison avec le serveur. Tes favoris et tes styles restent dans ce navigateur.</p><button id="aide-fermer" class="fort">C’est parti</button></dialog>
+<script>if (location.protocol === 'file:') document.getElementById('attente').textContent = 'Cette page ne marche pas d’un double-clic : ouvre-la par son adresse web, ou avec Atelier.cmd.';</script>
+<script src="atelier/plateau.js?v=1.0.0"></script>
+<script type="importmap">{"imports":{"./programme/tactique.mjs":"./programme/tactique.js?v=1.0.0","./programme/meteo.mjs":"./programme/meteo.js?v=1.0.0","./atelier/serveur.js":"./atelier/serveur.js?v=1.0.0","./atelier/monde.js":"./atelier/monde.js?v=1.0.0"}}</script>
+<script type="module" src="atelier/page.js?v=1.0.0"></script>
 </body>
 </html>
