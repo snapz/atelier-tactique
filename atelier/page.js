@@ -151,19 +151,22 @@ $('comparer').onclick = async () => {
 // Une belle image à coller dans Discord : une ou plusieurs vues, chacune avec son nom.
 const pareil = (a, b) => JSON.stringify(completer(a)) === JSON.stringify(completer(b));
 function nomTheme(r) { const t = [...memoire.themes, ...IDEES].find((x) => pareil(x.reglage, r)); if (t) return t.nom; const s = STYLES.find((x) => x.id === r.style) ?? STYLES[0], m = s.options.find((o) => o.id === 'teinte'), v = m && completer(r).options.teinte; return s.nom + (v && v !== m.defaut ? ' · ' + m.choix.find(([k]) => k === v)[1] : ''); }
-const nomVue = (r) => (r.style === 'officiel' ? ['Tactique officiel', 'Celui du jeu'] : ['Atelier tactique', nomTheme(r)]);
+// Ce qui a été changé dans un style, par rapport à son départ : de quoi le refaire à l'identique.
+function detailler(r) { const s = STYLES.find((x) => x.id === r.style), plein = completer(r).options, l = s.options.filter((o) => plein[o.id] !== o.defaut).map((o) => o.nom + ' : ' + (o.choix ? o.choix.find(([k]) => k === plein[o.id])[1] : typeof o.defaut === 'boolean' ? (plein[o.id] ? 'oui' : 'non') : plein[o.id] + (o.unite ?? ''))); return [...(nomTheme(r).startsWith(s.nom) ? [] : ['Base : ' + s.nom]), ...(l.length ? l : s.options.length ? ['Réglages de départ'] : [])]; }
 function composer(vues) {
-  const seule1 = vues.length === 1, bord = 36, ecart = 28, tete = 104, pied = 92, H = Math.min(seule1 ? 1200 : 760, Math.max(...vues.map((v) => v.image.height))), l = vues.map((v) => Math.round(v.image.width * H / v.image.height)), c = document.createElement('canvas'), g = c.getContext('2d');
-  c.width = l.reduce((a, b) => a + b, 0) + ecart * (vues.length - 1) + 2 * bord; c.height = tete + H + pied + 26; const police = (t, gras = 700) => gras + ' ' + t + 'px "Trebuchet MS", sans-serif', q = parId.get(ici);
+  const seule1 = vues.length === 1, bord = 36, ecart = 28, tete = 104, H = Math.min(seule1 ? 1200 : 760, Math.max(...vues.map((v) => v.image.height))), l = vues.map((v) => Math.round(v.image.width * H / v.image.height)), c = document.createElement('canvas'), g = c.getContext('2d'), police = (t, gras = 700) => gras + ' ' + t + 'px "Trebuchet MS", sans-serif', q = parId.get(ici);
+  // Les réglages, à la suite, coupés entre deux et jamais au milieu.
+  g.font = police(22, 400); const lignes = vues.map((v, i) => { const x = []; for (const d of v.details ?? []) { const suite = x.length ? x.at(-1) + '   ·   ' + d : d; if (x.length && g.measureText(suite).width < l[i] - 40) x[x.length - 1] = suite; else x.push(d); } return x; }), detail = Math.max(...lignes.map((x) => x.length)), pied = 92 + (detail ? 16 + detail * 32 : 0);
+  c.width = l.reduce((a, b) => a + b, 0) + ecart * (vues.length - 1) + 2 * bord; c.height = tete + H + pied + 26;
   // Le fond : la première vue, très floue et assombrie, donc toujours aux couleurs de la carte.
   g.fillStyle = '#0c2a3c'; g.fillRect(0, 0, c.width, c.height); g.save(); g.filter = 'blur(60px) saturate(1.3)'; g.drawImage(vues[0].image, -120, -120, c.width + 240, c.height + 240); g.restore(); g.fillStyle = 'rgb(8 26 38 / .72)'; g.fillRect(0, 0, c.width, c.height);
   // Un texte trop long rapetisse, il ne déborde jamais.
   const ecrire = (t, x, y, taille, max, gras, couleur) => { g.fillStyle = couleur; do g.font = police(taille, gras); while (g.measureText(t).width > max && --taille > 12); g.fillText(t, x, y); return g.measureText(t).width; };
-  g.textBaseline = 'middle'; g.textAlign = 'right'; const signe = ecrire('Dofus Retro Forever', c.width - bord, 54, 26, c.width * 0.3, 400, '#cfe6ec'); g.textAlign = 'left'; ecrire((q.zone === q.sous ? q.zone : q.zone + ' · ' + q.sous) + '   [' + q.x + ', ' + q.y + ']', bord, 54, 42, c.width - 2 * bord - signe - 40, 700, '#fffaea');
+  g.textBaseline = 'middle'; g.textAlign = 'right'; const signe = ecrire(vues.some((v) => v.details) ? (SKIES[ciel]?.name ?? 'Temps normal') + ', ' + hourText(heure ?? 720) + ' · Dofus Retro Forever' : 'Dofus Retro Forever', c.width - bord, 54, 26, c.width * 0.3, 400, '#cfe6ec'); g.textAlign = 'left'; ecrire((q.zone === q.sous ? q.zone : q.zone + ' · ' + q.sous) + '   [' + q.x + ', ' + q.y + ']', bord, 54, 42, c.width - 2 * bord - signe - 40, 700, '#fffaea');
   let x = bord; vues.forEach((v, i) => {
-    const nous = v.nom[0] === 'Atelier tactique', cadre = () => { g.beginPath(); g.roundRect(x, tete, l[i], H, 18); }; g.save(); g.shadowColor = 'rgb(0 0 0 / .55)'; g.shadowBlur = 30; g.shadowOffsetY = 8; cadre(); g.fillStyle = '#14181a'; g.fill(); g.restore();
+    const nous = v.nous, cadre = () => { g.beginPath(); g.roundRect(x, tete, l[i], H, 18); }; g.save(); g.shadowColor = 'rgb(0 0 0 / .55)'; g.shadowBlur = 30; g.shadowOffsetY = 8; cadre(); g.fillStyle = '#14181a'; g.fill(); g.restore();
     g.save(); cadre(); g.clip(); g.imageSmoothingQuality = 'high'; g.drawImage(v.image, x, tete, l[i], H); g.restore(); cadre(); g.lineWidth = nous ? 5 : 2; g.strokeStyle = nous ? '#ffc83d' : 'rgb(255 255 255 / .4)'; g.stroke();
-    g.textAlign = 'center'; ecrire(v.nom[0], x + l[i] / 2, tete + H + 38, 34, l[i] - 20, 700, nous ? '#ffc83d' : '#fff'); ecrire(v.nom[1], x + l[i] / 2, tete + H + 78, 24, l[i] - 20, 400, '#d5e9ee'); x += l[i] + ecart;
+    g.textAlign = 'center'; ecrire(v.nom[0], x + l[i] / 2, tete + H + 38, 34, l[i] - 20, 700, nous ? '#ffc83d' : '#fff'); ecrire(v.nom[1], x + l[i] / 2, tete + H + 78, 24, l[i] - 20, 400, '#d5e9ee'); lignes[i].forEach((t, n) => ecrire(t, x + l[i] / 2, tete + H + 122 + n * 32, 22, l[i] - 20, 400, '#fffaea')); x += l[i] + ecart;
   }); return c;
 }
 let cliche = null; const ditCliche = (t) => { $('cliche').querySelector('p').textContent = t; };
@@ -171,12 +174,26 @@ async function montrerCliche(vues, sorte) {
   const b = await new Promise((r) => composer(vues).toBlob(r, 'image/png')), q = parId.get(ici), i = $('cliche').querySelector('img'); if (!b) throw new Error('image trop grande'); if (cliche) URL.revokeObjectURL(cliche.adresse);
   cliche = { b, adresse: URL.createObjectURL(b), nom: 'atelier-tactique-' + sansAccent(q.sous).replace(/[^a-z0-9]+/g, '-') + '-' + q.id + '-' + sorte + '.png' }; i.src = cliche.adresse; ditCliche('Prête à partager.'); $('cliche').showModal();
 }
-const photographier = (f) => async () => {
-  if (!ici || enCours) return dire('Attends que la carte soit affichée.', true); for (const n of [$('photo'), $('photo3')]) n.disabled = true;
-  fermerMenus(); try { if (document.fullscreenElement) await document.exitFullscreen(); await f(); dire('Capture prête.'); } catch (e) { dire('Capture ratée : ' + e.message, true); } for (const n of [$('photo'), $('photo3')]) n.disabled = false;
+// Le choix des maps à photographier : au départ, la map à nu, le mode du jeu, puis le style affiché. Retenu d'une fois sur l'autre, dans ce navigateur.
+const compo = (() => { let x = {}; try { x = JSON.parse(localStorage.getItem('atelier:image')) ?? {}; } catch {} return { n: [1, 2, 3].includes(x.n) ? x.n : 3, choix: [0, 1, 2].map((i) => (typeof x.choix?.[i] === 'string' ? x.choix[i] : ['nue', 'style:officiel', 'ici'][i])), reglages: x.reglages === true }; })();
+const ditCompo = (t, rouge = false) => { $('compo-dit').textContent = t; $('compo-dit').classList.toggle('rouge', rouge); };
+// Chaque choix du menu devient un réglage complet, ou « nue ».
+function lireChoix(k) { const [sorte, n] = [k.split(':')[0], k.slice(k.indexOf(':') + 1)]; if (k === 'ici') return nue ? 'nue' : reglage; if (sorte === 'theme') return memoire.themes.find((t) => t.nom === n)?.reglage; if (sorte === 'idee') return IDEES.find((t) => t.nom === n)?.reglage; return k === 'nue' ? 'nue' : STYLES.some((s) => s.id === n) ? { style: n, options: {} } : undefined; }
+function montrerCompo() {
+  for (const r of $('compo-n').querySelectorAll('input')) { r.checked = +r.value === compo.n; r.onchange = () => { compo.n = +r.value; montrerCompo(); }; } $('compo-reglages').checked = compo.reglages;
+  const groupe = (nom, l) => (l.length ? h('optgroup', { label: nom }, l.map(([k, n]) => h('option', { value: k }, n))) : null);
+  $('compo-choix').replaceChildren(...Array.from({ length: compo.n }, (_, i) => { if (!lireChoix(compo.choix[i])) compo.choix[i] = 'ici'; const s = h('select', { onchange: (e) => { compo.choix[i] = e.target.value; } }, h('option', { value: 'ici' }, 'Le style affiché (' + (nue ? NUE : nomTheme(reglage)) + ')'), groupe('Mes styles', memoire.themes.map((t) => ['theme:' + t.nom, t.nom])), groupe('Styles', [...STYLES.map((x) => ['style:' + x.id, x.nom]), ['nue', NUE]]), groupe('Idées toutes prêtes', IDEES.map((t) => ['idee:' + t.nom, t.nom]))); s.value = compo.choix[i]; return h('label', {}, 'Map ' + (i + 1), s); }));
+}
+$('photo').onclick = () => { if (!ici || enCours) return dire('Attends que la carte soit affichée.', true); fermerMenus(); ditCompo(''); montrerCompo(); $('compo').showModal(); };
+$('compo-fermer').onclick = () => $('compo').close(); $('compo-reglages').onchange = (e) => { compo.reglages = e.target.checked; };
+$('compo').querySelector('form').onsubmit = async (e) => {
+  e.preventDefault(); if ($('compo-ok').disabled) return; $('compo-ok').disabled = true; ditCompo(compo.n > 1 ? 'Je prends les ' + compo.n + ' maps, quelques secondes…' : 'Je prends la map…'); try { localStorage.setItem('atelier:image', JSON.stringify(compo)); } catch {}
+  try {
+    const la = ici, l = compo.choix.slice(0, compo.n).map((k) => lireChoix(k)), images = await jeu().vues(l.map((r) => (r === 'nue' ? r : completer(r))), compo.n > 1); if (ici !== la || enCours) throw new Error('la carte a changé pendant les photos');
+    const nous = l.filter((r) => r !== 'nue' && r.style !== 'officiel').length; await montrerCliche(l.map((r, i) => ({ image: images[i], nous: r !== 'nue' && r.style !== 'officiel', nom: r === 'nue' ? [NUE, 'Sans mode tactique'] : r.style === 'officiel' ? ['Mode tactique officiel', 'Celui du jeu'] : nous > 1 ? [nomTheme(r), 'Atelier tactique'] : ['Atelier tactique', nomTheme(r)], details: compo.reglages ? (r === 'nue' ? [] : detailler(r)) : null })), compo.n + (compo.n > 1 ? '-maps' : '-map')); $('compo').close();
+  } catch (x) { ditCompo('Image ratée : ' + x.message, true); } $('compo-ok').disabled = false;
 };
-$('photo').onclick = photographier(() => { const nom = (r, nu) => (nu ? [NUE, 'Sans mode tactique'] : nomVue(r)); return montrerCliche([{ image: jeu().photo(), nom: nom(reglage, nue) }, ...(jeu2()?.pret ? [{ image: jeu2().photo(), nom: nom(reglage2(), nue2()) }] : [])], 'capture'); });
-$('photo3').onclick = photographier(async () => { dire('Je prends les trois vues…'); const la = ici, l = reglage.style === 'officiel' ? ['officiel', 'nue'] : ['nous', 'officiel', 'nue'], r = reglage, images = await jeu().vues(l); if (ici !== la || enCours) throw new Error('la carte a changé pendant les photos'); return montrerCliche(l.map((v, i) => ({ image: images[i], nom: v === 'nue' ? [NUE, 'Sans mode tactique'] : v === 'officiel' ? ['Tactique officiel', 'Celui du jeu'] : nomVue(r) })), 'comparaison'); });
+$('refaire').onclick = () => { $('cliche').close(); $('photo').onclick(); };
 $('copier').onclick = async () => { try { await navigator.clipboard.write([new ClipboardItem({ 'image/png': cliche.b })]); ditCliche('Copiée : colle-la dans Discord avec Ctrl + V.'); } catch (e) { ditCliche('Copie refusée par le navigateur : utilise Enregistrer. (' + e.message + ')'); } };
 $('enregistrer').onclick = () => { h('a', { href: cliche.adresse, download: cliche.nom }).click(); ditCliche('Enregistrée dans tes téléchargements : ' + cliche.nom); };
 $('fermer').onclick = () => $('cliche').close();
@@ -196,7 +213,7 @@ function choisirEcran() { cadrer(); for (const j of [jeu(), jeu2()]) j?.seule?.(
 $('ecran').append(...Object.entries(ECRANS).map(([k, [n]]) => h('option', { value: k }, n))); $('ecran').value = ecran; $('ecran').onchange = (e) => { ecran = e.target.value; choisirEcran(); };
 [$('large'), $('haut')].forEach((n, i) => { n.value = libre[i]; n.onchange = () => { libre[i] = borne(+n.value, libre[i]); n.value = libre[i]; choisirEcran(); }; });
 $('grand').onclick = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen().catch((e) => dire(e.message, true)); };
-document.onfullscreenchange = () => { const oui = !!document.fullscreenElement; document.body.classList.toggle('grand', oui); $('grand').textContent = oui ? 'Quitter le plein écran' : 'Plein écran'; $('grand').setAttribute('aria-pressed', String(oui)); cadrer(); };
+document.onfullscreenchange = () => { const oui = !!document.fullscreenElement; document.body.classList.toggle('grand', oui); $('grand').textContent = oui ? 'Quitter le plein écran' : 'Plein écran'; fermerMenus(); $('grand').setAttribute('aria-pressed', String(oui)); cadrer(); };
 new ResizeObserver(cadrer).observe($('vue')); cadrer();
 
 // ---------- Heure et météo ----------

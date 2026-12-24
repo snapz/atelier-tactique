@@ -22,11 +22,15 @@
       if (terrain && gdm) { const g = gdm.split('|'), monde = a.stage.children[0].children[0], q = c.width / a.screen.width, p = monde.toGlobal({ x: -40, y: -30 }), r = monde.toGlobal({ x: (+g[4] - 1) * 53 + 40, y: (+g[5] - 1) * 27 + 26 }); x = Math.max(0, Math.round(p.x * q)); y = Math.max(0, Math.round(p.y * q)); l = Math.min(c.width, Math.round(r.x * q)) - x; h = Math.min(c.height, Math.round(r.y * q)) - y; }
       const t = D.createElement('canvas'); t.width = l; t.height = h; const g = t.getContext('2d'); g.fillStyle = '#14181a'; g.fillRect(0, 0, l, h); g.drawImage(c, x, y, l, h, 0, 0, l, h); return t;
     },
-    // Trois photos de la même carte, l'une après l'autre : notre mode, celui du jeu, et la carte sans mode tactique. Tout est remis comme avant.
-    async vues(liste) {
-      const voulait = voulu, etait = nue, mode = () => D.querySelector('canvas[data-terrain-mode]')?.dataset.terrainMode, pause = (ms) => new Promise((r) => setTimeout(r, ms)), l = [];
-      try { for (const v of liste) { atelier.regler(v === 'nous' ? voulait : { style: 'officiel', options: {} }); atelier.nue(v === 'nue'); if (v === 'nous') t.regler(voulait); const pret = () => (v === 'nous' ? atelier.dit.startsWith('Affiché') && mode() !== 'tactical' : (mode() === 'tactical') === (v === 'officiel')); for (let i = 0; i < 80 && !pret(); i++) await pause(100); if (!pret()) throw new Error('une des vues ne s’affiche pas'); await pause(900); l.push(atelier.photo(true)); } return l; }
-      finally { voulu = voulait; atelier.nue(etait); if (!etait) t.regler(voulait); }
+    // Des photos de la même carte, l'une après l'autre, chacune avec son réglage (« nue » : sans mode tactique). Tout est remis comme avant.
+    async vues(liste, terrain) {
+      const voulait = voulu, etait = nue, mode = () => D.querySelector('canvas[data-terrain-mode]')?.dataset.terrainMode, pause = (ms) => new Promise((r) => setTimeout(r, ms)), l = [], OFF = { style: 'officiel', options: {} };
+      try {
+        for (const v of liste) {
+          const nu = v === 'nue', nous = !nu && v.style !== 'officiel', r = nous ? v : OFF, pret = () => (nous ? atelier.dit.startsWith('Affiché') && mode() !== 'tactical' : (mode() === 'tactical') === !nu); if (nous) { atelier.nue(false); t.regler(OFF); await pause(300); } // on repasse par l'officiel : sinon rien ne dit que le nouveau style est dessiné
+          atelier.regler(r); atelier.nue(nu); for (let i = 0; i < 80 && !pret(); i++) await pause(100); if (!pret()) throw new Error('une des maps ne s’affiche pas'); await pause(900); l.push(atelier.photo(terrain));
+        } return l;
+      } finally { voulu = voulait; atelier.nue(etait); if (!etait) t.regler(voulait); }
     },
     // La mini-carte du jeu, à sa place d'origine, où le combat affiche d'habitude un panneau vide. La page la dessine et l'anime (monde.js).
     carteMonde() {
