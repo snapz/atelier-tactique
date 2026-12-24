@@ -23,9 +23,22 @@ const rater = (texte) => { $('attente').textContent = texte; $('recharger').hidd
 if (location.protocol === 'file:') throw new Error('page ouverte sans adresse web');
 if (!navigator.serviceWorker) { rater('Ce navigateur bloque l’atelier. Ouvre la page dans une fenêtre normale (pas privée), avec un navigateur à jour.'); throw new Error('service worker absent'); }
 navigator.serviceWorker.onmessage = (e) => { for (const k in compte) compte[k] += e.data[k] ?? 0; };
-avancer(3, 'Lecture des cartes…');
-const donnees = await fetch(BASE + 'donnees/cartes.json').then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch((e) => { rater('Les cartes n’arrivent pas. Vérifie ta connexion, puis réessaie.'); throw e; });
-const textes = new Map(), lire = async (id) => { if (!textes.has(String(id))) { const r = await fetch(BASE + 'jeu/converted/world/cells/' + id + '.txt').catch(() => null); if (!r?.ok) throw new Error('Cette carte n’arrive pas. Vérifie ta connexion.'); textes.set(String(id), (await r.text()).trim()); } return textes.get(String(id)); };
+// Nouvelle version : le site donne son numéro dans donnees/version.json, jamais gardé par le navigateur. À l'ouverture, elle s'installe toute seule ; ensuite, la page la propose.
+const VERSION = '1.0.3', rang = (v) => String(v).split('.').reduce((s, n) => s * 1000 + Number(n), 0); let majVue = 0, majRefusee = '';
+const majTentee = (v) => { try { if (v) sessionStorage.setItem('atelier:maj', v); return sessionStorage.getItem('atelier:maj'); } catch { return null; } };
+async function derniere() { majVue = Date.now(); const r = await fetch(BASE + 'donnees/version.json?t=' + majVue, { cache: 'no-store', signal: AbortSignal.timeout(4000) }), v = r.ok ? (await r.json()).version : ''; return rang(v) > rang(VERSION) ? v : null; }
+// Comme un Ctrl+F5 : les images gardées sont jetées et la page est reprise sur le site. Favoris et styles ne bougent pas.
+async function mettreAJour() { try { for (const n of await caches.keys()) if (n.startsWith('jeu-')) await caches.delete(n); await fetch(location.pathname, { cache: 'reload' }); } catch {} location.reload(); }
+function proposerMaj(v) {
+  if (v === majRefusee) return; const force = majTentee() === v; $('maj-texte').replaceChildren(h('b', {}, 'Version ' + v + ' disponible. '), force ? 'Le rechargement n’a pas suffi : cette fois, Ctrl+F5 est obligatoire.' : 'Pas besoin de Ctrl+F5, le bouton suffit.');
+  $('maj-oui').textContent = force ? 'Réessayer' : 'Recharger maintenant'; $('maj-oui').onclick = () => { $('maj-oui').disabled = true; majTentee(v); mettreAJour(); }; $('maj-non').onclick = () => { majRefusee = v; $('maj').hidden = true; }; $('maj').hidden = false;
+}
+const verifierMaj = async () => { const v = await derniere().catch(() => null); if (v) proposerMaj(v); return v; };
+setInterval(() => { if (!document.hidden) verifierMaj(); }, 6e5); document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - majVue > 12e4) verifierMaj(); });
+avancer(3, 'Lecture des cartes…'); const neuve = await derniere().catch(() => null);
+if (neuve && majTentee() !== neuve && majTentee(neuve) === neuve) { $('attente').textContent = 'Mise à jour vers la version ' + neuve + '…'; await mettreAJour(); await new Promise(() => {}); } // une seule fois par version : jamais en boucle
+const donnees = await fetch(BASE + 'donnees/cartes.json?v=' + VERSION, { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }).catch((e) => { rater('Les cartes n’arrivent pas. Vérifie ta connexion, puis réessaie.'); throw e; });
+const textes = new Map(), lire = async (id) => { if (!textes.has(String(id))) { const r = await fetch(BASE + 'jeu/converted/world/cells/' + id + '.txt', { cache: 'no-cache' }).catch(() => null); if (!r?.ok) throw new Error('Cette carte n’arrive pas. Vérifie ta connexion.'); textes.set(String(id), (await r.text()).trim()); } return textes.get(String(id)); };
 const serveur = creerServeur(donnees, lire);
 
 // Favoris et styles : seulement dans ce navigateur.
@@ -259,8 +272,8 @@ function cadrer() {
   const v = $('vue').getBoundingClientRect(), large = compare2 ? v.width / 2 : v.width, [L, H] = ecran === 'libre' ? libre : ecran === 'remplir' ? [2560, Math.round(2560 * Math.max(0.45, Math.min(0.75, v.height / large)))] : ecran === 'entiere' ? [1600, Math.round(1600 * terrain[1] / terrain[0])] : ECRANS[ecran][1], k = Math.min(large / L, v.height / H);
   for (const [i, n] of [$('jeu'), $('jeu2')].entries()) Object.assign(n.style, { width: L + 'px', height: H + 'px', transform: `translate(${i * large + (large - L * k) / 2}px,${(v.height - H * k) / 2}px) scale(${k})` });
   $('libre').hidden = ecran !== 'libre';
-  // « Map à nu / Mon style » : à droite, dans la bande sombre sous le jeu ; s'il n'y a pas de bande, en haut à droite de la zone bleue, pour ne rien cacher.
-  const b = $('bascule'), bande = (v.height - H * k) / 2, maison = bande >= 38 || innerWidth < 900 || document.body.classList.contains('grand') ? $('vue') : $('pions').parentElement; if (b.parentElement !== maison) maison.append(b); b.style.bottom = Math.max(4, (bande - b.offsetHeight) / 2) + 'px';
+  // « Map à nu / Mon style » : à droite, posé sur la bande sombre sous le jeu ; sans bande, au bout de la ligne des persos. Il ne change jamais la taille du jeu.
+  const b = $('bascule'), bande = (v.height - H * k) / 2, sous = bande >= 38 || innerWidth < 900 || document.body.classList.contains('grand'), maison = sous ? $('vue') : $('pions').parentElement; if (b.parentElement !== maison) maison.append(b); b.style.bottom = sous ? Math.max(4, (bande - b.offsetHeight) / 2) + 'px' : '';
 }
 function choisirEcran() { cadrer(); for (const j of [jeu(), jeu2()]) j?.seule?.(seule()); try { localStorage.setItem('atelier:ecran', JSON.stringify({ ecran, libre })); } catch {} }
 $('ecran').append(...Object.entries(ECRANS).map(([k, [n]]) => h('option', { value: k }, n))); $('ecran').value = ecran; $('ecran').onchange = (e) => { ecran = e.target.value; choisirEcran(); };
@@ -309,10 +322,13 @@ for (const b of document.querySelectorAll('nav button')) b.onclick = () => { doc
 $('aide-ouvrir').onclick = () => $('aide').showModal(); $('aide-fermer').onclick = () => $('aide').close(); for (const d of document.querySelectorAll('dialog')) d.addEventListener('click', (e) => { if (e.target === d) d.close(); }); $('utiliser').hidden = !donnees.local;
 { const k = lien.get('ciel'), m = Number(lien.get('heure')), depart = k === 'auto' || SKIES[k] ? { ciel: k, heure: Number.isFinite(m) && lien.has('heure') ? m : undefined } : MIDI, r = serveur.ciel(depart); ciel = r.kind; heure = r.hour; }
 // Le jeu, dans sa fenêtre, parle à la page par ici. toucher : une case sous la souris ou le doigt.
-window.atelierPage = { serveur, commande, proposer: demander, touche, ouvrirMonde: () => ouvrirMonde(), toucher(nom, cellule, traine) { const p = !traine && pions.find((x) => x.cellule === cellule); if (p) { if (p.id !== actif) prendrePion(p.id); return; } if (!serveur.aller({ jeu: nom, cellule }) && !traine) dire(pions.find((x) => x.id === actif)?.libre ? 'Cette case est prise.' : 'Ce perso va seulement sur les cases de départ de sa couleur.'); else dire(''); } };
+window.atelierPage = { serveur, commande, proposer: demander, touche, verifierMaj, version: VERSION, nombre: cartes.length, ouvrirMonde: () => ouvrirMonde(), toucher(nom, cellule, traine) { const p = !traine && pions.find((x) => x.cellule === cellule); if (p) { if (p.id !== actif) prendrePion(p.id); return; } if (!serveur.aller({ jeu: nom, cellule }) && !traine) dire(pions.find((x) => x.id === actif)?.libre ? 'Cette case est prise.' : 'Ce perso va seulement sur les cases de départ de sa couleur.'); else dire(''); } };
 montrerTheme(); montrerThemes(); montrerCiels(); lister(); avancer(6, 'Préparation du jeu…');
-try { await navigator.serviceWorker.register(BASE + 'sw.js', { updateViaCache: 'none' }); await navigator.serviceWorker.ready; } catch (e) { rater('Ce navigateur bloque l’atelier (' + e.message + '). Essaie dans une fenêtre normale, pas privée.'); throw e; }
+try { const r = await navigator.serviceWorker.register(BASE + 'sw.js?v=' + VERSION, { updateViaCache: 'none' }), n = r.installing ?? r.waiting;
+  if (n) await Promise.race([pause(8000), new Promise((bien) => { const voir = () => { if (['activated', 'redundant'].includes(n.state)) bien(); }; n.onstatechange = voir; voir(); })]); await navigator.serviceWorker.ready; // le jeu attend le sw.js de cette version, pas celui d'avant
+  } catch (e) { rater('Ce navigateur bloque l’atelier (' + e.message + '). Essaie dans une fenêtre normale, pas privée.'); throw e; }
 $('jeu').src = 'jeu.html?jeu=a'; const debut = performance.now();
 while (!jeu()?.pret) { await pause(100); const t = performance.now() - debut; avancer(8 + 78 * Math.min(1, compte.finis / FICHIERS_OUVERTURE), 'Téléchargement du jeu' + poids() + ' ·'); if (t > 90000 && compte.finis === compte.lances) { rater('Le jeu ne s’ouvre pas. Réessaie, ou change de navigateur.'); throw new Error('jeu pas prêt'); } }
 avancer(88, 'Première carte…'); jeu().seule(seule()); appliquer(); const demandee = Number(lien.get('carte')); await aller(parId.has(demandee) ? demandee : parId.has(DEPART) ? DEPART : cartes[0].id);
 ecrire('Bienvenue dans l’atelier ! ' + AIDE);
+if (neuve) proposerMaj(neuve); else if (majTentee() === VERSION) { ecrire('Atelier mis à jour : version ' + VERSION + '.'); try { sessionStorage.removeItem('atelier:maj'); } catch {} }
