@@ -1,6 +1,6 @@
 // Le jeu demande ses fichiers à la racine du site (« /converted/… ») ; ils sont en fait dans « jeu/ », à côté de la page. Rien ne part ailleurs.
 const BASE = new URL('./', self.location).pathname, ICI = new Set(['', 'index.html', 'jeu.html', 'sw.js', 'apercu.jpg', 'atelier', 'programme', 'donnees', 'local', 'jeu']), SON = /\/audio\/|\.(?:mp3|ogg|wav|m4a|mp4|webm)$/i;
-const DEDANS = ['liaison.js', 'plateau.js', 'tactique-jeu.js', 'jeu.js'].map((f) => `<script src="${BASE}atelier/${f}?v=1.0.1"></script>`).join('');
+const DEDANS = ['liaison.js', 'plateau.js', 'tactique-jeu.js', 'jeu.js'].map((f) => `<script src="${BASE}atelier/${f}?v=1.0.2"></script>`).join('');
 const REGLES = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; media-src 'none'; worker-src 'self' blob:; object-src 'none'; frame-ancestors 'self'; base-uri 'none'; form-action 'self'";
 self.addEventListener('install', () => self.skipWaiting()); self.addEventListener('activate', (e) => e.waitUntil(Promise.all([self.clients.claim(), caches.keys().then((l) => Promise.all(l.filter((n) => n !== RESERVE).map((n) => caches.delete(n))))])));
 async function page() { const r = await fetch(BASE + 'jeu/index.html'); return new Response((await r.text()).replace('<head>', () => '<head>' + DEDANS), { status: r.status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Content-Security-Policy': REGLES } }); }
