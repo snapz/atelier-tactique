@@ -1,4 +1,3 @@
-/* Bibliothèque visuelle du maître de jeu. Aucun style hors de l'onglet. */
 #vekah-gm .gl { container:looks / inline-size; }
 #vekah-gm .gl-grid {
   display:grid;

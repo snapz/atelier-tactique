@@ -1,4 +1,3 @@
-/* La souris et le doigt traversent le cadre partout sauf sur l'encart. */
 #vekah-incarnation {
   position:fixed; z-index:3; pointer-events:none; inset:6px;
   font:12px/1.3 Verdana,Tahoma,Geneva,sans-serif; text-align:left; color:white;

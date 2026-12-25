@@ -4,7 +4,7 @@
 // Au moindre imprévu (le jeu a changé), tout se retire et le mode tactique du jeu revient, sans message d'erreur à l'écran.
 // eslint-disable-next-line no-unused-vars -- mis à la suite de plateau.js dans l'extension
 const Tactique = (W, Plateau, direEtat) => {
-  const applis = []; let reglages = { style: 'officiel', options: {} }, cle = '', gdm = '', minuterie = 0, pose = null, casse = false, eteint = false, visible = true, clicJoueur = false, attend = 0, dernierDecor = 0, dit = '', pret = null, calme = [0, ''], guet = null, peinture = '', recu = false, apercu = 0, dernierSuivi = 0, prevu = 0, tri = { carte: '', vus: new WeakMap() };
+  const applis = []; let reglages = { style: 'officiel', options: {} }, cle = '', gdm = '', minuterie = 0, pose = null, casse = false, eteint = false, visible = true, clicJoueur = false, attend = 0, dernierDecor = 0, dit = '', pret = null, calme = [0, ''], guet = null, peinture = '', recu = false, apercu = 0, dernierSuivi = 0, prevu = 0, tri = { carte: '', vus: new WeakMap() }, grand = null;
   // Réglages qui ne touchent pas au dessin du terrain : les changer ne le refait pas.
   const HORS_DESSIN = ['decor', 'herbe', 'ombres', 'rayons', 'combler', 'densite', 'flaques', 'ambiance', 'salles', 'lueurs'], APERCU = 20000;
   const noter = (t) => { if (t !== dit) { dit = t; direEtat(t); } };
@@ -22,8 +22,11 @@ const Tactique = (W, Plateau, direEtat) => {
   }
   // Nos propres ajouts parmi le décor du jeu.
   const AJOUT = 'plateau-ajout';
+  // Ce qui va et vient pendant un combat n'est pas du décor : l'image d'un sort (créée vide, au rang 0), ce qui suit un combattant ou un projectile (un rang à virgule, entre deux cases), et l'ombre d'un combattant couchée sur un objet.
+  // Vu le 24/12 en rejouant un vrai combat : les compter refaisait tout le tri du décor à chaque coup, juste quand les chiffres s'affichent, et certains sorts étaient rangés avec les hautes herbes.
+  const DRAPE = 'draped-shadow', passager = (x) => x.label === DRAPE || (x.label === 'Sprite' && !x.zIndex && !(x.texture.frame?.width > 1)) || (!Number.isInteger(x.zIndex) && x.zIndex % 100 > 10 && x.zIndex % 100 < 98);
   // Arbres, murs et plantes : jamais un combattant, dont le rang est case × 100 + 30.
-  const estDecor = (x) => !!x.texture?.source && x.label !== AJOUT && (x.label === 'rooted-plant' || !Number.isInteger(x.zIndex) || x.zIndex % 100 < 10);
+  const estDecor = (x) => !!x.texture?.source && x.label !== AJOUT && !passager(x) && (x.label === 'rooted-plant' || !Number.isInteger(x.zIndex) || x.zIndex % 100 < 10);
   // Dans les grottes et les cryptes, le jeu éclaire chaque objet, et chaque combattant, par un calque à part, rangé juste après lui.
   const LUEUR = /^(?:grotto|crypt)-(?:relief|slab|glow|backlight|bloom|kindle)$/;
   // Le jeu calcule lui-même où est son eau, pour l'animer : une petite image, rouge sur l'eau. Absente s'il n'y a pas d'eau, ou pas encore. Le sol éclairé des grottes a aussi un masque, qui n'est pas de l'eau.
@@ -33,9 +36,10 @@ const Tactique = (W, Plateau, direEtat) => {
   const lumiere = (s) => { const f = (Array.isArray(s.sols.filters) ? s.sols.filters : []).find((x) => x?.matrix?.length === 20 && x.enabled !== false); return f ? f.matrix : null; };
   const neige = (s) => ['village-snow-ground', 'village-moon-snow'].some((n) => { const x = chercher(s.fond, n); return !!x && x.visible !== false && x.alpha > 0.05; });
   // Ce qui change le dessin, et ce qui change seulement le décor à cacher.
-  const cleDessin = (s) => [gdm, peinture, s.sols.children.filter((x) => x.texture?.source?.resource).length, !!eauDuJeu(s), neige(s), neige(s) && !!chercher(s.fond, 'village-moon-snow')].join('|'), cleDecor = (s) => s.devant.children.filter(estDecor).length;
+  // « draped-shadow » : ombres d'un combattant sur un muret, posées et retirées par le jeu en plein combat. Comptées, elles faisaient refaire tout le dessin à chaque pas (nuit du 24/12).
+  const cleDessin = (s) => [gdm, peinture, s.sols.children.filter((x) => x.label !== 'draped-shadow' && x.texture?.source?.resource).length, !!eauDuJeu(s), neige(s), neige(s) && !!chercher(s.fond, 'village-moon-snow')].join('|'), cleDecor = (s) => s.devant.children.filter(estDecor).length;
 
-  function lacher(p) { for (const x of p.parts) if (x.u[x.k] === x.mis) x.u[x.k] = x.base; p.parts.length = 0; for (const x of p.touches) if (!x.o.destroyed) { x.o.renderable = x.rendu; if (x.o.alpha === x.mis) x.o.alpha = x.alpha; } p.touches.length = 0; for (const c of p.herbes ?? []) c.couche.detachAll(); p.pieds?.(); p.pieds = null; decombler(p); }
+  function lacher(p) { for (const x of p.parts) if (x.u[x.k] === x.mis) x.u[x.k] = x.base; p.parts.length = 0; for (const x of p.touches) if (!x.o.destroyed) { x.o.renderable = x.rendu; if (x.o.alpha === x.mis) x.o.alpha = x.alpha; } p.touches.length = 0; for (const c of p.herbes ?? []) c.couche.detachAll(); p.pieds?.(); p.pieds = null; p.drapes?.(); p.drapes = null; decombler(p); }
   const oter = (i) => { if (i && !i.destroyed) { i.onRender = null; i.filters = null; i.destroy({ texture: true, textureSource: true }); } };
   function retirer() { const p = pose; pose = null; if (!p) return; lacher(p); rendreZones(p); for (const i of [p.image, p.relief, p.ombres]) oter(i); for (const c of p.herbes ?? []) if (!c.boite.destroyed) { c.boite.mask = null; c.boite.destroy({ children: true }); } p.masque?.destroy(true); p.grille?.source?.destroy(); for (const f of p.filtres) f?.destroy?.(); }
   // Dessine le terrain et les obstacles de la carte. Gardé tant que rien ne change : le combat suivant sur la même carte ne redessine rien.
@@ -47,13 +51,15 @@ const Tactique = (W, Plateau, direEtat) => {
     // Le vrai sol du jeu, relu en petit, donne sa couleur à chaque case.
     const petit = toile(0.25), copier = (g, x) => { const t = x.texture, r = t?.source?.resource; if (!r) return; const f = t.frame, q = t.source.resolution || 1; g.save(); g.translate(x.x, x.y); g.rotate(x.rotation); g.scale(x.scale.x, x.scale.y); try { g.drawImage(r, f.x * q, f.y * q, f.width * q, f.height * q, -x.anchor.x * f.width, -x.anchor.y * f.height, f.width, f.height); } catch {} g.restore(); };
     for (const x of s.sols.children) if (x.zIndex >= -1e9) copier(petit, x);
+    // Le même en grand, sans les lumières du jeu, quand on veut son relief dans les cases. Gardé d'un réglage à l'autre.
+    const ks = k.replace(peinture, ''); if ((o.motif ?? 'aucun') === 'aucun') grand = null; else if (grand?.cle !== ks) { const g = toile(FIN); for (const x of s.sols.children) if (x.zIndex >= -1e9 && x.zIndex < 5998) copier(g, x); grand = { cle: ks, c: g.canvas }; }
     // Le vrai sol seulement : ni les dalles que le jeu ajoute pour boucher le noir (rang entre -1001 et -1000), ni ses calques de lumière (5998 et plus). Un mur ou une paroi n'est pas un sol : rien n'y tiendrait.
     const ferme = toile(0.25); for (const x of s.sols.children) if (x.zIndex < 5998 && (x.zIndex === -1001 || x.zIndex >= -1000)) { const b = x.zIndex >= 0 && x.texture?.source?.resource ? x.getLocalBounds() : null; ferme.globalCompositeOperation = b && (b.maxY - b.minY) * Math.abs(x.scale.y) > 90 ? 'destination-out' : 'source-over'; copier(ferme, x); }
     let sol = null; const terre = (x, y) => { sol ??= ferme.getImageData(0, 0, ferme.canvas.width, ferme.canvas.height); const X = Math.round((x + MARGE) / 4), Y = Math.round(y / 4); return X >= 0 && Y >= 0 && X < sol.width && Y < sol.height && sol.data[4 * (Y * sol.width + X) + 3] > 120; };
     // La neige du jeu déborde sur l'eau en losanges : on la recopie pour la découper sur la vraie rive.
     let manteau = null; if (neige(s) && eauDuJeu(s)) { const n = chercher(s.fond, 'village-snow-ground'); if (n?.texture?.source?.resource) { manteau = toile(1); copier(manteau, n); } }
     let eau = null; const jeu = eauDuJeu(s); if (jeu) { eau = toile(0.5); eau.drawImage(jeu.c, jeu.x, jeu.y, jeu.c.width * 2, jeu.c.height * 2); }
-    Plateau.etangs(cases, largeur, eau); const g = toile(FIN), relief = toile(FIN), z = Plateau.dessiner(g, cases, largeur, { style: reglages.style, sol: petit, eau, neige: neige(s), manteau: manteau?.canvas, toile: () => toile(FIN), relief, o });
+    Plateau.etangs(cases, largeur, eau); const g = toile(FIN), relief = toile(FIN), z = Plateau.dessiner(g, cases, largeur, { style: reglages.style, sol: petit, fin: grand?.c, eau, neige: neige(s), manteau: manteau?.canvas, toile: () => toile(FIN), relief, o });
     return (pret = { cle: k, manteau: !!manteau, neige: neige(s), sol: g.canvas, relief: relief.canvas, z, cases, toile, terre, /* une salle fermée : ses murs et le noir autour ne portent rien */ porte: s.sols.children.some((x) => x.label === 'crypt-depth') ? () => false : terre });
   }
   const enImage = (c, nom) => { const i = new W.PIXI.Sprite(W.PIXI.Texture.from(c)); i.label = nom; i.x = -MARGE; i.scale.set(1 / FIN); return i; };
@@ -104,7 +110,9 @@ const Tactique = (W, Plateau, direEtat) => {
     // Les pixels de x cachent-ils une case jouable ? max : seulement les cases plus hautes que ce y.
     const cache = (x, max = Infinity) => {
       const a = x.texture && masque(x.texture); if (!a) return false; const b = x.getLocalBounds(), voit = (px, py) => { const l = x.toLocal({ x: px, y: py }, s.devant), u = (l.x - b.minX) / (b.maxX - b.minX), v = (l.y - b.minY) / (b.maxY - b.minY); return u > 0 && u < 1 && v > 0 && v < 1 && a[4 * ((v * 48 | 0) * 48 + (u * 48 | 0)) + 3] > 90; };
-      return jouables.some((c) => c.y0 <= max && REPERES.reduce((n, [u, v]) => n + voit(c.x + u, c.y + v), 0) > 1);
+      // Son cadre d'abord : la plupart des objets sont loin des cases, et le calcul fin de tous figeait le jeu près d'une seconde au premier combat d'une carte.
+      const droit = !x.rotation && !x.skew?.x && !x.skew?.y, [x0, x1] = [b.minX, b.maxX].map((v) => x.x + (v - (x.pivot?.x ?? 0)) * x.scale.x).sort((i, j) => i - j), [y0, y1] = [b.minY, b.maxY].map((v) => x.y + (v - (x.pivot?.y ?? 0)) * x.scale.y).sort((i, j) => i - j);
+      return jouables.some((c) => c.y0 <= max && (!droit || (c.x + 13 > x0 && c.x - 13 < x1 && c.y + 6 > y0 && c.y - 6 < y1)) && REPERES.reduce((n, [u, v]) => n + voit(c.x + u, c.y + v), 0) > 1);
     };
     // Ce tri coûte cher : il est gardé pour chaque élément tant que la carte ne change pas et qu'il ne bouge pas.
     if (tri.carte !== gdm) tri = { carte: gdm, vus: new WeakMap() };
@@ -136,6 +144,9 @@ const Tactique = (W, Plateau, direEtat) => {
     }
     // Une lueur suit son objet, sinon il en reste un fantôme. Au choix, elle reste un peu visible si elle ne passe devant aucune case jouable. Celle d'un combattant n'est jamais touchée.
     for (const x of lueurs) { const l = hotes.filter(([h]) => x.zIndex >= h.zIndex && x.zIndex - h.zIndex < 0.3); if (!l.length) continue; const [h, part, g] = l.reduce((a, b) => (b[0].zIndex > a[0].zIndex ? b : a)), reste = g && o.decor === 0 && o.lueurs > 0 && !cache(h) ? o.lueurs : part; if (reste < 100) toucher(x, reste / 100, false); }
+    // L'ombre d'un combattant couchée sur un objet suit cet objet : caché, elle l'est aussi. Le jeu en crée pendant le combat, et leur donne leur nom juste après.
+    const draper = (x) => { if (x.destroyed || x.label !== DRAPE || p.touches.some((t) => t.o === x)) return; const h = hotes.find(([h]) => x.zIndex >= h.zIndex && x.zIndex - h.zIndex < 0.3); if (h && h[1] < 100) toucher(x, h[1] / 100, false); };
+    s.devant.children.forEach(draper); if (s.devant.on) { const arrive = (x) => { if (x.label !== AJOUT) setTimeout(() => { if (pose === p && p.drapes === fin) draper(x); }, 0); }, fin = () => s.devant.off('childAdded', arrive); s.devant.on('childAdded', arrive); p.drapes = fin; }
     if (o.autour > 0) for (const x of pans) ajouter(s, p, x, [x.x, x.y], 1, x.zIndex, true, o.autour / 100); suivreAjouts(p);
     if (o.decor === 0 && ((o.autour > 0 && (o.combler !== 'rien' || o.salles !== 'rien')) || o.ambiance > 0)) combler(s, p, tries, place, masque, pans, (x, part) => coucher(x, part, { ombre: null }));
     coiffer(s, p, masque);
@@ -241,7 +252,7 @@ const Tactique = (W, Plateau, direEtat) => {
   // Le début du combat est vu tout de suite, sans attendre le prochain passage.
   function guetter() { const n = W.document.querySelector('#fight-controls'); if (!n || guet?.n === n || !W.MutationObserver) return; guet?.o.disconnect(); const o = new W.MutationObserver(suivre); o.observe(n, { attributes: true, attributeFilter: ['hidden'] }); guet = { n, o }; }
   function couper(raison) { casse = true; noter(raison); try { retirer(); } catch { pose = null; } if (eteint) try { suivre(); } catch { arreter(); } }
-  function arreter() { clearInterval(minuterie); minuterie = 0; guet?.o.disconnect(); guet = null; pret = null; }
+  function arreter() { clearInterval(minuterie); minuterie = 0; guet?.o.disconnect(); guet = null; pret = grand = null; }
   W.document.addEventListener('click', (e) => { if (minuterie && e.isTrusted && e.target?.closest?.('#tactical')) { clicJoueur = true; setTimeout(suivre, 0); } }, true);
   return {
     regler(r) { const c = JSON.stringify(r ?? null); if (!r || c === cle) return; if (r.style !== reglages.style) { casse = false; dit = ''; } cle = c; reglages = r; peinture = JSON.stringify([r.style, Object.entries(r.options ?? {}).filter(([k]) => !HORS_DESSIN.includes(k) && (k !== 'autour' || r.style === 'tactique'))]); if (recu) apercu = Date.now() + APERCU; recu = true; // changé en direct : visible tout de suite, même hors combat

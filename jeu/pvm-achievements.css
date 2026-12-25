@@ -5,6 +5,7 @@
   border:.3em solid white;border-radius:1.28em;box-shadow:0 .25em .6em #20180d60;
 }
 :is(#pvm-achievements,#pvp-achievements)::backdrop {background:#271f162f}
+#pvp-achievements[open]:not(:modal) {position:fixed;inset:0;margin:auto;z-index:24}
 :is(#pvm-achievements,#pvp-achievements)[open] {display:grid;grid-template: auto minmax(0,1fr) auto / 29% minmax(0,1fr)}
 :is(#pvm-achievements,#pvp-achievements) :is(button,input,select) {color:inherit;min-width:0;font:inherit}
 :is(#pvm-achievements,#pvp-achievements) button {cursor:pointer;border:none;background:none;padding:0}
@@ -30,7 +31,7 @@
 :is(#pvm-achievements,#pvp-achievements) :is(input,select) {border:.1em solid #bca278;background:#fff;padding:.35em;border-radius:.25em}
 :is(#pvm-achievements,#pvp-achievements) input {flex:1}
 :is(#pvm-achievements,#pvp-achievements) select {max-width:45%}
-:is(#pvm-achievements,#pvp-achievements) section {background:#beb898;padding:.6em;overflow:auto;scrollbar-color:#514a3c #d5cfaa}
+:is(#pvm-achievements,#pvp-achievements) section {background:#beb898;padding:.6em;overflow:auto;}
 :is(#pvm-achievements,#pvp-achievements) .book-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.76em .82em}
 :is(#pvm-achievements,#pvp-achievements) :is(.book-cover,.book-grid button) {display:grid;grid-template-columns:minmax(0,1fr) 3.85em;align-items:center;gap:.14em;text-align:right}
 :is(#pvm-achievements,#pvp-achievements) :is(.book-cover,.book-grid) span {white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -57,7 +58,6 @@
 :is(#pvm-achievements,#pvp-achievements) article strong {font-size:1em;color:#9e4c00}
 :is(#pvm-achievements,#pvp-achievements) article p {margin:.3em 0;font-size:.89em}
 :is(#pvm-achievements,#pvp-achievements) .book-meter small {white-space:nowrap}
-/* Catégorie Farm : une carte par série, palier en cours en chiffres romains. */
 :is(#pvm-achievements,#pvp-achievements) .series-head {display:flex;align-items:center;gap:.5em}
 :is(#pvm-achievements,#pvp-achievements) .series-head b {flex:1;min-width:0}
 :is(#pvm-achievements,#pvp-achievements) .series-rank {min-width:1.9em;padding:.08em .45em;border:.1em solid #af5700;border-radius:.55em;text-align:center;
@@ -70,7 +70,6 @@
 :is(#pvm-achievements,#pvp-achievements) .series-tiers li[data-next=true] {color:#9e4c00;background:#fff;border-color:#ff990a;box-shadow:0 0 0 .08em #ff990a}
 :is(#pvm-achievements,#pvp-achievements) footer {font-size:.92em}
 :is(#pvm-achievements,#pvp-achievements) footer button {border:.1em solid #514a3c;border-radius:1.5em;padding:.35em 1em;color:white;background:linear-gradient(#ff9500,#ff6700 50%,#da4d00)}
-/* Kelav : pictogramme de chaque ligne, titres à porter et boutique. */
 #pvp-achievements aside svg {width:2.3em;height:2.3em}
 #pvp-achievements article {--button:linear-gradient(#ff9500,#ff6700 50%,#da4d00)}
 #pvp-achievements .book-icon {flex:none;display:grid;place-items:center;width:3em;height:3em;box-sizing:border-box;padding:.2em;

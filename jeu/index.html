@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" data-client="native" data-release="1d0df15b" data-mode="arena">
+<html lang="fr" data-client="native" data-release="ba0c7fe4" data-mode="arena">
 <head><meta name="robots" content="noindex, nofollow">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -21,10 +21,15 @@
   <link rel="stylesheet" href="/server-stats.css">
   <link rel="stylesheet" href="/market.css">
   <link rel="stylesheet" href="/crafters.css">
+  <link rel="stylesheet" href="/report.css">
+  <link rel="stylesheet" href="/forge.css">
+  <link rel="stylesheet" href="/workshop.css">
+  <link rel="stylesheet" href="/item-recipes.css">
   <link rel="stylesheet" href="/gladiatrool-shop.css">
   <link rel="stylesheet" href="/stable.css">
   <link rel="stylesheet" href="/encyclopedia.css">
   <link rel="stylesheet" href="/documents.css">
+  <link rel="stylesheet" href="/cards.css">
   <script defer src="/vendor/pixi.js"></script>
   <script defer src="/vendor/pixi-csp.js"></script>
   <link rel="stylesheet" href="/character-equipment.css">
@@ -40,7 +45,6 @@
   <script defer src="/arcade/arcade.js"></script>
   <script defer src="/arcade/bouftris.js"></script>
   <script defer src="/arcade/hockey.js"></script>
-  <!-- Panneau Maître de jeu de la version Flash, relié par gm-native.ts. -->
   <link rel="stylesheet" href="/gm.css">
   <link rel="stylesheet" href="/gm-incarnation.css">
   <link rel="stylesheet" href="/gm-world.css">
@@ -54,6 +58,7 @@
   <script defer src="/gm-hand.js"></script>
   <script defer src="/gm-looks.js"></script>
   <script defer src="/gm-powers.js"></script>
+  <script defer src="/gm-commands.js"></script>
   <script defer src="/gm-world.js"></script>
   <script defer src="/gm-maps.js"></script>
   <script defer src="/gm-animations.js"></script>
@@ -64,12 +69,12 @@
   <script defer src="/gm.js"></script>
   <script type="module" src="/client.js"></script>
   <link rel="stylesheet" href="/small-touch.css">
-<link rel="modulepreload" href="/m-5QJDHL5Z.js">
-<link rel="modulepreload" href="/m-ZZSZ3Q7B.js">
-<link rel="modulepreload" href="/m-7B446ZAP.js">
+<link rel="modulepreload" href="/m-PNRR65R6.js">
 <link rel="modulepreload" href="/m-RUSPRM2Y.js">
-<link rel="modulepreload" href="/m-YHRPT3U5.js">
-<link rel="modulepreload" href="/m-ASOFFI7N.js">
+<link rel="modulepreload" href="/m-3LCUIYUN.js">
+<link rel="modulepreload" href="/m-34MOCVPM.js">
+<link rel="modulepreload" href="/m-L6QTKO3X.js">
+<link rel="modulepreload" href="/m-65PVIOZU.js">
 </head>
 <body class="login-active">
   <dialog id="incarnam-intro" aria-label="Les origines d’Incarnam">
@@ -200,6 +205,7 @@
           <strong></strong>
           <button type="button" id="atlas-tp">Se téléporter</button>
           <button type="button" id="atlas-walk">Y aller à pied</button>
+          <button type="button" id="atlas-unflag">Retirer le repère</button>
         </section>
       </div>
       <footer>
@@ -344,12 +350,16 @@
             <symbol id="chat-duel" viewBox="0 0 44 44">
               <use href="#chat-blade"/><use href="#chat-blade" transform="translate(44 0) scale(-1 1)"/>
             </symbol>
-            <symbol id="chat-bubbles" viewBox="0 0 48 36">
-              <g stroke="#393226" stroke-width="1.4" fill="#f6f2e5" stroke-linejoin="round">
-                <path d="M15 9C2 9-2 21 8 26L2 33Q12 33 17 29L30 26Z"/>
-                <path d="M13 23C2 11 15 2 29 2 50 2 54 27 30 28L15 32 19 26Z"/>
-              </g>
-              <path d="M21 15h.1m7 0h.1m7 0h.1" stroke="#514a3c" stroke-linecap="round" stroke-width="4"/>
+            <linearGradient id="chat-gold" x2="0" y2="1">
+              <stop stop-color="#ffe07a"/><stop offset="1" stop-color="#d98a12"/>
+            </linearGradient>
+            <symbol id="chat-star" viewBox="0 0 32 32">
+              <path fill="url(#chat-gold)" stroke="#5c3508" stroke-linejoin="round" d="M16 1Q18 14 31 16 18 18 16 31 14 18 1 16 14 14 16 1Z"/>
+            </symbol>
+            <symbol id="chat-smiley" viewBox="0 0 32 32">
+              <circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="2.6"/>
+              <path d="M9.5 18.5Q16 27 22.5 18.5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.6"/>
+              <circle cx="11.5" cy="12.5" r="2" fill="currentColor"/><circle cx="20.5" cy="12.5" r="2" fill="currentColor"/>
             </symbol>
             <symbol id="chat-loss" viewBox="0 0 32 32">
               <g stroke="#41521f" stroke-width="1.7" stroke-linejoin="round">
@@ -377,7 +387,6 @@
             <path d="M7 4h6M7 30h6" opacity=".65"/><path d="M13 11l-6 6 6 6"/>
           </svg>
         </button>
-        <div id="chat-grip" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Largeur du chat" aria-controls="chat-logs" title="Glisse pour régler la largeur du chat"></div>
         <div id="chat-logs">
           <section class="chat-panel chat-combat" aria-label="Journal de combat">
             <header>
@@ -394,17 +403,20 @@
           </section>
           <section class="chat-panel chat-discussion" aria-label="Discussion">
             <header>
-              <svg aria-hidden="true"><use href="#chat-bubbles"/></svg>
               <output id="chat-online" hidden></output>
               <button id="chat-expand" type="button" aria-controls="chat-logs" title="Déplier le chat" aria-label="Déplier le chat"></button>
             </header>
             <ol id="messages" role="log" aria-label="Messages"></ol>
+            <div id="chat-grip" role="separator" tabindex="0" aria-orientation="vertical" aria-label="Largeur du chat" aria-controls="chat-logs" title="Glisse pour régler la largeur du chat"></div>
             <form id="chat-form">
               <label class="chat-picker">
                 <span aria-hidden="true">/s</span>
                 <select id="chat-channel" aria-label="Canal d’envoi"></select>
               </label>
-              <input id="chat-input" aria-label="Message" maxlength="220" autocomplete="off">
+              <input id="chat-input" aria-label="Message" placeholder="Écrire un message…" maxlength="220" autocomplete="off">
+              <button id="chat-smileys" type="button" aria-controls="smileys-panel" aria-expanded="false" title="Smileys et émotes" aria-label="Smileys et émotes" hidden>
+                <svg aria-hidden="true"><use href="#chat-smiley"/></svg>
+              </button>
               <button type="submit" class="chat-submit" title="Envoyer" aria-label="Envoyer">
                 <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M2 9h11L9 5l3-3 10 10-10 10-3-3 4-4H2Z"/></svg>
               </button>
@@ -551,6 +563,10 @@
             <strong>Points de vie</strong>
             <label><input id="health-bars" type="checkbox" checked>Afficher les PV en barre au survol</label>
             <label><input id="animate-health" type="checkbox" checked>Animer les variations de PV</label>
+            <strong class="hakef-only">Métiers</strong>
+            <label class="hakef-only"><input id="craft-confirm" type="checkbox" checked>Confirmer la réalisation des recettes inconnues</label>
+            <label class="hakef-only"><input id="hide-item-marks" type="checkbox">Cacher les indicateurs des objets dans les inventaires</label>
+            <label class="hakef-only"><input id="hide-players" type="checkbox" checked>Dissimuler les joueurs en ouvrant certaines interfaces</label>
           </section>
           <section hidden id="audio-settings">
             <div class="audio-mixer">
@@ -578,7 +594,7 @@
             <label><input type="checkbox" id="sound-guild">Jouer un son lors des messages de guilde</label>
             <label><input type="checkbox" id="sound-turn" checked>Jouer un son au début de son tour en combat</label>
             <label><input type="checkbox" id="sound-achievement" checked>Jouer un son lorsqu'un succès est déverrouillé</label>
-            <button id="game-sound" type="button" aria-pressed="true" title="Activer ou couper les bruitages">Son</button>
+            <button id="game-sound" type="button" aria-pressed="true" title="Coupe la musique et tous les bruitages">Couper tout le son</button>
             <label class="restore-audio"><input id="map-audio" type="checkbox" checked>Réactiver le son du jeu</label>
           </section>
           <section hidden id="display-settings" tabindex="0" aria-label="Affichage">
@@ -609,10 +625,10 @@
             <label><input type="checkbox" id="turn-art" checked>Illustration en début de tour</label>
             <label class="kelav-only"><input type="checkbox" id="crowd-reactions" checked>Afficher les réactions des spectateurs</label>
             <label><input type="checkbox" id="damage-colors" checked>Afficher la couleur des dégâts</label>
-            <label><input type="checkbox" id="colored-tactics" checked>Utiliser le mode tactique coloré</label>
-            <div class="display-children">
-              <label><input type="checkbox" id="forever-tactics">Utiliser le plateau Forever</label>
-            </div>
+            <label class="point-choice">Mode tactique<select id="tactical-style">
+              <option value="map" selected>Sur la carte</option><option value="retro">Rétro coloré</option>
+              <option value="grey">Rétro gris</option><option value="forever">Plateau Forever</option>
+            </select></label>
             <label><input type="checkbox" id="display-points" checked>Afficher les valeurs au-dessus des personnages</label>
             <div class="display-children">
               <label class="point-choice">Style des valeurs<select id="point-style">
@@ -622,9 +638,7 @@
             </div>
           </section>
           <div class="display-rail">
-            <button type="button" aria-label="Défiler vers le haut"></button>
             <input type="range" aria-label="Défilement des options d'affichage" min="0" max="1000" value="0">
-            <button type="button" aria-label="Défiler vers le bas"></button>
           </div>
           <section hidden id="optimizations">
             <strong>Optimisations</strong>
@@ -704,8 +718,8 @@
         <div id="map-help-panel" class="map-popover" popover>
           <strong>Aide du jeu</strong>
           <button id="spectate-open" type="button" hidden popovertarget="map-help-panel" popovertargetaction="hide">Combats en cours</button>
-          <p>Clique sur le sol pour te déplacer. À partir de trois cases, ton personnage court.</p>
-          <p>Survole un personnage pour voir son nom. Clique dessus pour ouvrir ses actions.</p>
+          <p>Clique ou touche le sol pour te déplacer. À partir de trois cases, ton personnage court.</p>
+          <p>Clique ou touche un personnage pour ouvrir ses actions. À la souris, son nom s’affiche au survol.</p>
           <p class="kelav-only">Pour t’entraîner, clique sur le Poutch du village. En combat, sélectionne un sort puis sa cible.</p>
           <p class="hakef-only">Pour combattre, clique sur un groupe de monstres. En combat, sélectionne un sort puis sa cible. À Incarnam, l’épouvantail te laisse essayer tes sorts sans risque.</p>
           <button type="button" popovertarget="map-help-panel" popovertargetaction="hide">Retour au jeu</button>
@@ -757,12 +771,29 @@
             </div>
           </section>
           <section id="camp-regions" hidden>
-            <h3>Territoires</h3><p></p>
-            <div class="camp-list"><table><thead><tr><th>Région</th><th>Alignement</th></tr></thead><tbody></tbody></table></div>
+            <label class="camp-filter">Filtrer <select aria-label="Territoires à montrer"></select></label>
+            <p class="camp-count"><b>Zones</b><span></span></p>
+            <h4><b>Zone</b><span>État / Prisme</span></h4>
+            <ul class="camp-list"></ul>
+            <p class="camp-count"><b>Villages</b><span></span></p>
+            <h4><b>Village</b><span>État / Porte / Prisme</span></h4>
+            <ul class="camp-villages"></ul>
           </section>
           <section id="camp-defense" hidden>
-            <h3>Défense de prisme</h3><p></p>
-            <button type="button" hidden>Rejoindre la défense</button>
+            <h3>Rejoindre un combat de prisme</h3>
+            <p class="camp-state" role="status"></p>
+            <strong>Défenseurs du Prisme</strong>
+            <div class="camp-front"></div>
+            <div class="camp-clock" role="timer" aria-label="Secondes avant le combat"></div>
+            <p class="camp-count"><b>Attaquants</b><span class="camp-attackers">0</span></p>
+            <strong>Réservistes</strong>
+            <div class="camp-back"></div>
+          </section>
+          <section id="camp-neutral" hidden>
+            <img src="/converted/hud/alignment-neutral.png" alt="">
+            <strong>Tu ne possèdes aucun alignement.</strong>
+            <button type="button" class="hakef-only" data-join="1"><img src="/converted/hud/banner-bonta.png" alt=""><b>Rejoindre Bonta</b><span>Amayiro</span></button>
+            <button type="button" class="hakef-only" data-join="2"><img src="/converted/hud/banner-brakmar.png" alt=""><b>Rejoindre Brâkmar</b><span>Oto Mustam</span></button>
           </section>
           <output role="status"></output>
         </dialog>
@@ -814,11 +845,12 @@
           <ul hidden></ul>
           <button type="button" data-social="ignore">Ignorer pour la session</button>
           <button type="button" data-social="BW">Informations</button>
-          <button type="button" data-social="report" disabled title="Signalement indisponible sur ce serveur">Signaler le joueur</button>
+          <button type="button" data-social="report">Signaler le joueur</button>
           <button type="button" data-social="FA">Ajouter à mes amis</button>
           <button type="button" data-social="iA">Ajouter à mes ennemis</button>
           <button id="player-whisper" type="button" hidden>Message privé</button>
           <button type="button" data-social="PI">Inviter dans mon groupe</button>
+          <button type="button" data-social="ts" hidden>Voir la collection de cartes</button>
           <button type="button" data-social="gJR" hidden>Inviter dans ma guilde</button>
           <button type="button" data-social="ER">Échange</button>
           <button id="duel-challenge" type="button"></button>
@@ -855,6 +887,24 @@
             <button type="button">Non</button>
           </footer>
         </dialog>
+        <dialog id="player-report" aria-labelledby="report-title">
+          <header><strong id="report-title">Signaler le joueur</strong><button type="button" aria-label="Fermer le signalement"></button></header>
+          <form>
+            <p>Joueur signalé&nbsp;: <b></b></p>
+            <label class="report-reason"><span>Raison&nbsp;:</span><select></select></label>
+            <div hidden>
+              <label class="report-chat" title="Tes messages privés avec ce joueur, et ceux des canaux où il a parlé depuis dix minutes. Jamais ceux d’un autre joueur."><input type="checkbox"><span>Joindre l’historique des messages du chat au signalement</span></label>
+              <label class="report-ignore"><input type="checkbox"><span>Ne plus voir les messages de cette personne (Ignorer pour la session)</span></label>
+              <label class="report-note"><span>Informations complémentaires</span><textarea maxlength="280"></textarea></label>
+            </div>
+            <footer><button type="button">Annuler</button><button type="submit">Valider</button></footer>
+          </form>
+        </dialog>
+        <dialog id="report-confirm" aria-labelledby="report-confirm-title" aria-describedby="report-confirm-text">
+          <header><strong id="report-confirm-title">Attention</strong></header>
+          <p id="report-confirm-text">Veux-tu vraiment envoyer ce signalement&nbsp;? Un signalement abusif peut être sanctionné par l’équipe de modération.</p>
+          <footer><button type="button">Oui</button><button type="button">Non</button></footer>
+        </dialog>
         <dialog id="wedding-request" aria-labelledby="wedding-title">
           <header><strong id="wedding-title">Mariage</strong></header>
           <p></p>
@@ -864,7 +914,7 @@
           </footer>
         </dialog>
         <dialog id="soul-request" aria-labelledby="soul-title">
-          <header><strong id="soul-title"></strong></header>
+          <header><strong id="soul-title"></strong><button type="button" aria-label="Fermer">×</button></header>
           <p></p>
           <footer><button type="button"></button></footer>
         </dialog>
@@ -897,11 +947,11 @@
           </footer>
         </dialog>
         <dialog id="craft-request" aria-labelledby="craft-request-title">
-          <header><strong id="craft-request-title">Atelier</strong></header>
+          <header><strong id="craft-request-title">Echange</strong></header>
           <p></p>
           <footer>
-            <button type="button">Accepter</button>
-            <button type="button" autofocus>Refuser</button>
+            <button type="button">Oui</button>
+            <button type="button">Non</button>
             <button type="button">Ignorer</button>
           </footer>
         </dialog>
@@ -1086,7 +1136,6 @@
                     <stop stop-color="#fff"/><stop offset=".52" stop-color="#fff3cc"/>
                     <stop offset="1" stop-color="var(--flare)"/>
                   </linearGradient>
-                  <!-- Condensed numerals share a 60 × 100 box centered on the dial. -->
                   <path id="finale-1" d="M6 15Q21 12 25 0H42V83H54V100H6V83H19V30H6Z"/>
                   <path id="finale-2" d="M1 36V27Q1 0 30 0Q59 0 59 26C59 43 49 55 25 81H59V100H1V83C27 48 37 38 37 25Q37 16 30 16Q23 16 23 26V36Z"/>
                   <path id="finale-3" d="M1 33V25Q1 0 30 0Q59 0 59 25V30Q59 44 47 48Q60 52 60 68V73Q60 100 30 100Q0 100 0 74V65H23V74Q23 84 30 84Q37 84 37 74V67Q37 57 27 57H19V41H27Q36 41 36 31V25Q36 16 30 16Q23 16 23 25V33Z"/>
@@ -1186,6 +1235,10 @@
                     </g>
                     <circle cx="16" cy="11" r="7.5" fill="#ffda56"/>
                     <path fill="none" stroke="#fff2a0" stroke-width="1.5" d="M10 10Q11 5 16 5"/>
+                  </svg>
+                  <svg viewBox="0 0 32 32" aria-hidden="true">
+                    <path fill="#ffc136" stroke="#51270f" stroke-width="1.8" stroke-linejoin="round" d="M19 1.5L5 18H14L11 30.5L27 12.5H17.5Z"/>
+                    <path fill="none" stroke="#fff2a0" stroke-width="1.8" stroke-linecap="round" d="M16.5 7L9.5 15.6"/>
                   </svg>
                 </template>
                 <strong class="hero-level"></strong>
@@ -1485,7 +1538,15 @@
               <div role="status"></div>
               <table></table>
             </dialog>
-            <button id="alignment-open" type="button" data-menu-art="round" aria-label="Alignement" aria-controls="alignment-panel" aria-haspopup="dialog" title="Alignement"><span>Alignement</span></button>
+            <button id="more-open" type="button" hidden data-menu-art="round" popovertarget="more-menu" aria-label="Plus" title="Plus">
+              <span>Plus</span>
+              <svg class="more-plus" viewBox="0 0 48 48" aria-hidden="true" focusable="false">
+                <path d="M19.5 8.5h9v11h11v9h-11v11h-9v-11h-11v-9h11Z" fill="#fff3d6" stroke="#432411" stroke-width="2.4" stroke-linejoin="round"/>
+                <path d="M21.6 21.6h-11m11 0V10.6m7.2 11h8.6" stroke="#fff" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+              </svg>
+            </button>
+            <div id="more-menu" popover aria-label="Autres catégories"></div>
+            <button id="alignment-open" type="button" hidden data-menu-art="round" aria-label="Alignement" title="Alignement" aria-controls="alignment-panel" aria-haspopup="dialog"><span>Alignement</span></button>
             <button id="arena-open" type="button" hidden data-menu-art="arena-maps" title="Carte" aria-label="Carte" aria-controls="world-atlas" aria-haspopup="dialog"><span>Carte</span></button>
             <button id="server-stats-open" type="button" data-menu-art="round" title="Statistiques du serveur" aria-label="Statistiques du serveur" aria-controls="server-stats" aria-expanded="false">
               <span>Statistiques</span>
@@ -1617,7 +1678,7 @@
                 </form>
                 <div id="koli-cards">
                   <button type="button" data-format="1"><strong>1 contre 1</strong><img src="/converted/hud/kolizeum.png" alt=""><b>Un adversaire, en duel</b><small></small></button>
-                  <button type="button" data-format="2"><strong>2 contre 2</strong><img src="/converted/hud/friends.png" alt=""><b>Avec un allié de ton groupe</b><small></small></button>
+                  <button type="button" data-format="2"><strong>2 contre 2</strong><img src="/converted/hud/friends.png" alt=""><b>Seul ou avec un allié</b><small></small></button>
                 </div>
                 <div id="koli-data" aria-label="Résultats du Kolizéum"></div>
                 <footer>
@@ -1723,6 +1784,7 @@
               <dialog aria-labelledby="spell-title">
                 <header>
                   <h2 id="spell-title">Sorts</h2>
+                  <p id="spell-capital">Capital&nbsp;: <b>0</b></p>
                   <button type="button" data-close aria-label="Fermer">×</button>
                 </header>
                 <div class="spell-book-columns">
@@ -1738,7 +1800,7 @@
                     <div class="book-edit">
                       <p id="spell-description" class="book-summary" hidden></p>
                       <div id="spell-invest" hidden>
-                        <div><strong id="spell-budget"></strong><button type="button" id="spell-refund">Réinitialiser</button></div>
+                        <div><button type="button" id="spell-refund">Réinitialiser</button></div>
                         <div><button id="spell-lower" type="button" aria-label="Baisser le rang">−</button>
                           <span id="spell-current-rank"></span>
                           <button id="spell-boost" type="button" aria-label="Monter le rang">+</button>

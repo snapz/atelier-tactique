@@ -66,6 +66,7 @@ const Plateau = (() => {
     const connus = brut.filter(Boolean), moy = connus.length ? [0, 1, 2].map((j) => connus.reduce((t, v) => t + v[j], 0) / connus.length) : [150, 145, 120];
     let l = brut.map((v, c) => v ?? pas.map((p) => brut[voisine(cases, c, p)]).find(Boolean) ?? moy);
     for (let n = 0; n < 2; n++) l = l.map((v, c) => { if (cases[c].genre === DEHORS) return v; const t = v.map((x) => x * 2); let q = 2; for (const p of pas) { const o = voisine(cases, c, p); if (o >= 0 && cases[o].genre !== DEHORS) { l[o].forEach((x, j) => (t[j] += x)); q++; } } return t.map((x) => x / q); });
+    if (o.nettete) l = l.map((v, c) => (brut[c] ? v.map((x, j) => x + (brut[c][j] - x) * o.nettete / 100) : v));
     const calme = (v) => { const [h, s, c] = tsl(v); return [h, borne(Math.min(s * 0.86, h > 160 && h < 350 ? 0.2 : 0.62) * (o.couleur ?? 100) / 100, 0, 0.9), borne(0.255 + 0.52 * c + (o.clarte ?? 0) / 100, 0.08, 0.92)]; };
     return { cases: l.map(calme), vrais: l.map(tsl), moyenne: calme(moy), vraie: tsl(moy) };
   }
@@ -78,13 +79,15 @@ const Plateau = (() => {
 
   const losange = (g, x, y, r = 0) => { g.beginPath(); g.moveTo(x - LX + r, y); g.lineTo(x, y - LY + r * 0.51); g.lineTo(x + LX - r, y); g.lineTo(x, y + LY - r * 0.51); g.closePath(); };
   // Même case aux coins arrondis. r : retrait, k : arrondi, de 0 à 0,5.
-  const arrondi = (g, x, y, r, k) => { const a = LX - r, b = LY - r * 0.51, p = [[-a, 0], [0, -b], [a, 0], [0, b]]; g.beginPath(); p.forEach(([u, v], n) => { const [pu, pv] = p[(n + 3) % 4], [su, sv] = p[(n + 1) % 4]; g[n ? 'lineTo' : 'moveTo'](x + u + (pu - u) * k, y + v + (pv - v) * k); g.quadraticCurveTo(x + u, y + v, x + u + (su - u) * k, y + v + (sv - v) * k); }); g.closePath(); };
+  // travers : numéro de la case, pour des coins un peu de travers, comme taillés à la main.
+  const arrondi = (g, x, y, r, k, travers = null) => { const a = LX - r, b = LY - r * 0.51, p = [[-a, 0], [0, -b], [a, 0], [0, b]].map(([u, v], n) => { if (travers === null) return [u, v]; const s = 1 - 0.085 * hasard(travers, 1600 + n), m = (hasard(travers, 1610 + n) - 0.5) * 0.1; return u ? [u * s, Math.abs(u) * 0.5 * m] : [Math.abs(v) * 2 * m, v * s]; }); g.beginPath(); p.forEach(([u, v], n) => { const [pu, pv] = p[(n + 3) % 4], [su, sv] = p[(n + 1) % 4]; g[n ? 'lineTo' : 'moveTo'](x + u + (pu - u) * k, y + v + (pv - v) * k); g.quadraticCurveTo(x + u, y + v, x + u + (su - u) * k, y + v + (sv - v) * k); }); g.closePath(); };
   // Face avant d'une case, à droite (s = 1) ou à gauche (s = -1), de haut en bas.
   const face = (g, x, y, s, h) => { g.beginPath(); g.moveTo(x, y + LY); g.lineTo(x + s * LX, y); g.lineTo(x + s * LX, y + h); g.lineTo(x, y + LY + h); g.closePath(); };
   // Dégradé qui suit la pente de la face : toutes les faces d'un même bord se raccordent. y : haut de la face à la pointe basse de la case.
   const PENTE = LX * LX + LY * LY;
   const degrade = (g, x, y, s, h, a, b) => { const n = h * LX / PENTE, d = g.createLinearGradient(x, y, x + s * LY * n, y + LX * n); d.addColorStop(0, a); d.addColorStop(1, b); return d; };
   const tache = (g, x, y, a, b, r = 0) => { g.beginPath(); g.ellipse(x, y, a, b, r, 0, 7); g.fill(); };
+  const dansCase = (g, x, y) => { g.moveTo(x - LX, y); g.lineTo(x, y - LY); g.lineTo(x + LX, y); g.lineTo(x, y + LY); g.closePath(); };
   const arete = (g, x, y, [, sx, sy], r = 0) => { g.moveTo(x + sx * (LX - r), y); g.lineTo(x, y + sy * (LY - r * 0.51)); };
   const calque = (g, image) => { g.save(); g.setTransform(1, 0, 0, 1, 0, 0); g.drawImage(image, 0, 0); g.restore(); };
 
@@ -150,23 +153,62 @@ const Plateau = (() => {
     for (const [c, q] of bords(z)) { const { x, y } = z.cases[c]; for (let n = 0; n < 9; n++) { const u = (n + hasard(c, 50 + n + q[0])) / 9, r = (1 + 3.2 * hasard(c, 60 + n + q[0]) ** 2) * force; g.globalAlpha = 0.75; tache(g, x + q[1] * (LX * u + 0.6), y + q[2] * (LY * (1 - u) + 0.6), r * 1.5, r * 0.8); } } g.restore();
   }
   // Herbe, terre, cailloux ou neige sur le bord du terrain et le long de l'eau, de la couleur du sol juste à côté.
-  function lisiere(z, g, force, { fleurs = true, trous = 0 } = {}) {
+  function lisiere(z, g, force, { fleurs = true, trous = 0, seulement = false } = {}) {
     if (!force) return; const l = [], f = Math.min(force, 1.4), eau = (co) => co[0] > 125 && co[0] < 260; // couleur prise dans l'eau
     const longer = (c, q, t, n0) => { const { x, y } = z.cases[c], [, sx, sy] = q; for (let n = 0; n < n0; n++) { const id = c * 31 + n + q[0] * 7, u = (n + hasard(id, 1)) / n0, r = sy > 0 ? 0.6 : -1.6, px = x + sx * (LX * u + r * 0.5), py = y + sy * (LY * (1 - u) + r), co = z.la(px + sx * 5, py + sy * 5); if (!co || (z.rive && (z.rive.niveau(px, py) > RIVE - 0.08 || (eau(co) && z.rive.niveau(px + sx * 5, py + sy * 5) > 0.02)))) continue; l.push([px, py, co, t, id, hasard(id, 2) < 0.2 * force, t === f]); } };
-    for (const [c, q] of bords(z)) longer(c, q, f, Math.round(11 * Math.min(force, 1.6)));
+    if (!seulement) for (const [c, q] of bords(z)) longer(c, q, f, Math.round(11 * Math.min(force, 1.6)));
     if (trous) for (const c of z.ordre) if (z.cases[c].genre === SOL) for (const q of z.pas) if (z.cases[voisine(z.cases, c, q)]?.genre === TROU) longer(c, q, f * trous, 6);
-    if (z.rive) { const pres = z.ordre.filter((c) => z.cases[c].genre === SOL && !z.ponts.has(c) && [[0, 0], [-1, 0], [1, 0], [0, -1], [0, 1]].some(([u, v]) => z.rive.niveau(z.cases[c].x + u * LX, z.cases[c].y + v * LY) > 0.05)), [x0, y0, x1, y1] = z.rive.boite;
+    if (z.rive && !seulement) { const pres = z.ordre.filter((c) => z.cases[c].genre === SOL && !z.ponts.has(c) && [[0, 0], [-1, 0], [1, 0], [0, -1], [0, 1]].some(([u, v]) => z.rive.niveau(z.cases[c].x + u * LX, z.cases[c].y + v * LY) > 0.05)), [x0, y0, x1, y1] = z.rive.boite;
       for (let y = y0, n = 0; y < y1; y += 1.5) for (let x = x0; x < x1; x += 1.5) { n++; if (hasard(n, 3) > 0.3 * force) continue; const v = z.rive.niveau(x, y); if (v < RIVE - 0.075 || v > RIVE - 0.01 || !pres.some((c) => Math.abs(x - z.cases[c].x) / LX + Math.abs(y - z.cases[c].y) / LY < 1.02)) continue; const co = z.la(x, y); if (co && !eau(co)) l.push([x, y, co, f * 0.8, n, hasard(n, 2) < 0.16, true]); } }
     l.sort((a, b) => a[1] - b[1]); for (const [x, y, co, t, n, gros, dehors] of l) debord(g, x, y, co, t, n, gros, fleurs && dehors);
   }
 
   // ---------- Trous ----------
+  // Des trous qui se touchent n'en font qu'un : même fond, même profondeur. Rend la première case de chacun.
+  function reunir(z) { const de = new Map(); for (const c of z.ordre) { if (z.cases[c].genre !== TROU || de.has(c)) continue; de.set(c, c); for (const l = [c]; l.length;) { const n = l.pop(); for (const q of z.pas) { const v = voisine(z.cases, n, q); if (z.cases[v]?.genre === TROU && !de.has(v)) { de.set(v, c); l.push(v); } } } } return de; }
+  // Les genres de fond. Rouge, bleu et violet vifs restent au combat : l'eau est verte et sombre, les braises orange.
+  const MELANGE = ['noir', 'carte', 'pierre', 'eau', 'noir', 'carte', 'pierre', 'cristaux'];
   function trous(z, g, terre = 0.24) {
-    for (const c of z.ordre) if (z.cases[c].genre === TROU) { losange(g, z.cases[c].x, z.cases[c].y, -0.7); g.fillStyle = '#0b0805'; g.fill(); }
+    const { o } = z, de = reunir(z); if (!de.size) return; const va = (o.trousVaries ?? 0) / 100, [mh, ms] = z.moyenne, clair = 1 - (o.noirceur ?? 100) / 100, noir = clair ? teinte(mh, ms * 0.7, 0.031 + 0.26 * clair) : '#0b0805', humide = (l, a) => teinte(172, 0.34, l + 0.08 * clair, a);
+    const vus = new Map(), trou = (c) => { const i = de.get(c); if (!vus.has(i)) { const r = (n) => hasard(i, 1700 + n), genre = o.vide === 'varie' ? MELANGE[(r(0) * MELANGE.length) | 0] : o.vide ?? 'noir'; vus.set(i, { genre, h: (o.profondeur ?? FOND) * (1 + va * (r(1) - 0.5) * 1.1), dt: va * (r(2) - 0.5) * 44, dl: va * (r(3) - 0.5) * 0.2, r }); } return vus.get(i); };
+    const FONDS = { eau: humide(0.13), braises: teinte(14, 0.6, 0.07 + 0.06 * clair), etoiles: teinte(236, 0.3, 0.05 + 0.08 * clair), plat: teinte(mh, ms * 0.6, 0.11 + 0.2 * clair), brume: teinte(mh, ms * 0.5, 0.09 + 0.2 * clair) };
+    for (const c of de.keys()) { losange(g, z.cases[c].x, z.cases[c].y, -0.7); g.fillStyle = FONDS[trou(c).genre] ?? noir; g.fill(); }
     // Les parois sont plus hautes qu'une demi-case : on les garde dans les trous.
-    g.save(); g.beginPath(); for (const { genre, x, y } of z.cases) if (genre === TROU) { g.moveTo(x - LX, y); g.lineTo(x, y - LY); g.lineTo(x + LX, y); g.lineTo(x, y + LY); g.closePath(); } g.clip();
-    for (const c of z.ordre) if (z.cases[c].genre !== TROU) for (const q of [z.pas[0], z.pas[1]]) if (z.cases[voisine(z.cases, c, q)]?.genre === TROU) { const { x, y } = z.cases[c], s = q[1]; face(g, x, y, s, FOND); g.fillStyle = degrade(g, x, y + LY, s, FOND, teinte(30, terre, s > 0 ? 0.3 : 0.42), '#0b0805'); g.fill(); }
+    g.save(); g.beginPath(); for (const c of de.keys()) dansCase(g, z.cases[c].x, z.cases[c].y); g.clip();
+    for (const c of de.keys()) { // ce qu'il y a au fond, avant les parois
+      const { x, y } = z.cases[c], { genre } = trou(c), r = (n) => hasard(c, 1720 + n), ou = (n) => [x + (r(n) - 0.5) * 44, y + (r(n + 1) - 0.5) * 22 + 3];
+      if (genre === 'eau') for (let n = 0; n < 7; n++) { const [u, v] = ou(n * 3); g.fillStyle = humide(n % 3 ? 0.24 : 0.5, n % 3 ? 0.5 : 0.55); tache(g, u, v, 3 + 6 * r(n * 3 + 2), n % 3 ? 1.1 : 0.5); }
+      else if (genre === 'braises') { g.lineWidth = 1; for (let n = 0; n < 5; n++) { const [u, v] = ou(n * 5); g.beginPath(); g.moveTo(u, v); g.lineTo(u + (r(n * 5 + 2) - 0.5) * 16, v + (r(n * 5 + 3) - 0.3) * 6); g.lineTo(u + (r(n * 5 + 4) - 0.5) * 26, v + 4 + 5 * r(n * 5 + 3)); g.strokeStyle = teinte(24 + 14 * r(n), 0.95, 0.52, 0.85); g.stroke(); } }
+    }
+    for (const c of z.ordre) if (z.cases[c].genre !== TROU) for (const q of [z.pas[0], z.pas[1]]) { const v = voisine(z.cases, c, q); if (z.cases[v]?.genre !== TROU) continue; const { x, y } = z.cases[c], s = q[1], { genre, h, dt, dl } = trou(v); if (genre === 'plat') continue;
+      const cote = s > 0 ? 0 : 0.12, [ch, cs, cl] = z.teintes[c], carte = teinte(ch + dt, cs * 0.75, borne(cl * 0.62 + cote - 0.05 + dl, 0.1, 0.7)), haut = { carte, brume: teinte(ch + dt, cs * 0.6, borne(cl * 0.4 + cote + dl, 0.1, 0.45)), eau: carte, pierre: teinte(38 + dt * 0.5, 0.12, 0.42 + cote + dl), etoiles: teinte(236, 0.1, 0.2 + cote * 0.7 + dl), braises: teinte(22 + dt * 0.3, 0.28, 0.17 + cote * 0.8), cristaux: teinte(180 + dt, 0.16, 0.3 + cote + dl) }[genre] ?? teinte(30 + dt, terre, 0.3 + cote + dl), bas = { eau: humide(0.17), braises: teinte(22, 0.8, 0.21 + cote * 0.4), brume: FONDS.brume, etoiles: FONDS.etoiles }[genre] ?? noir;
+      face(g, x, y, s, h); g.fillStyle = degrade(g, x, y + LY, s, h, haut, bas); g.fill();
+      if (genre === 'pierre') { g.beginPath(); for (let n = 0, y0 = y; y0 < y + h; n++, y0 += 5.5) { if (n) { g.moveTo(x, y0 + LY); g.lineTo(x + s * LX, y0); } for (const u of n % 2 ? [0.17, 0.5, 0.83] : [0.34, 0.67, 1]) { g.moveTo(x + s * LX * u, y0 + LY * (1 - u)); g.lineTo(x + s * LX * u, y0 + LY * (1 - u) + 5.5); } } g.lineWidth = 0.8; g.strokeStyle = 'rgb(16 12 6 / .6)'; g.stroke(); }
+      if (genre === 'eau') { g.beginPath(); g.moveTo(x, y + LY + h); g.lineTo(x + s * LX, y + h); g.lineWidth = 0.9; g.strokeStyle = humide(0.55, 0.6); g.stroke(); }
+      habiller(z, g, c, s, h, (o.parois ?? 0) / 100, teinte(ch, cs * 0.6, borne(cl * 0.75 + 0.1, 0.2, 0.75)), genre); }
+    for (const c of de.keys()) { // devant les parois
+      const { x, y } = z.cases[c], { genre, r } = trou(c), rond = (co, a, t, dy = 5) => { const d = g.createRadialGradient(0, 0, 0, 0, 0, t); d.addColorStop(0, co(a)); d.addColorStop(1, co(0)); g.save(); g.translate(x, y + dy); g.scale(1, 0.5); g.fillStyle = d; g.fillRect(-t, -t, 2 * t, 2 * t); g.restore(); };
+      if (genre === 'brume') { rond((a) => teinte(mh, 0.14, 0.72, a), 0.42, 21, 8); for (let n = 0; n < 4; n++) { g.fillStyle = teinte(mh, 0.1, 0.86, 0.1); tache(g, x + (hasard(c, 1760 + n) - 0.5) * 26, y + 4 + 7 * hasard(c, 1765 + n), 7 + 8 * hasard(c, 1770 + n), 2.2 + 2 * hasard(c, 1775 + n)); } }
+      else if (genre === 'braises') rond((a) => `rgb(255 140 40 / ${a})`, 0.26, 24);
+      else if (genre === 'etoiles') { const r = (n) => hasard(c, 1720 + n), ou = (n) => [x + (r(n) - 0.5) * 44, y + (r(n + 1) - 0.5) * 22 + 3]; for (let n = 0; n < 11; n++) { const [u, v] = ou(n * 3), t = 0.3 + 0.55 * r(n * 3 + 2) ** 2; g.fillStyle = teinte(n % 3 ? 200 : 46, 0.6, 0.86, 0.5 + 0.5 * r(n + 50)); tache(g, u, v, t, t); if (t > 0.72) { g.globalAlpha = 0.3; tache(g, u, v, t * 3, t * 0.5); tache(g, u, v, t * 0.5, t * 2.4); g.globalAlpha = 1; } } }
+      else if (genre === 'cristaux') { rond((a) => teinte(168, 0.7, 0.6, a), 0.3, 26); for (let n = 0; n < 3; n++) { const a = (m) => hasard(c, 1780 + n * 6 + m), u = x + (n - 1) * 9 + (a(0) - 0.5) * 6, v = y + 9 - Math.abs(n - 1) * 3, t = 6 + 6 * a(1), p = (a(2) - 0.5) * 7, l = 1.6 + 1.4 * a(3), th = 158 + 26 * r(5); for (const [m, k] of [[-l, 0.62], [l, 0.42]]) { g.beginPath(); g.moveTo(u, v); g.lineTo(u + m, v - 1.2); g.lineTo(u + m * 0.9 + p * 0.75, v - t * 0.75); g.lineTo(u + p, v - t); g.closePath(); g.fillStyle = teinte(th, 0.5, k); g.fill(); } } }
+      else if (genre === 'plat') { g.save(); losange(g, x, y, 3.5); g.lineWidth = 1; g.strokeStyle = teinte(mh, ms * 0.5, 0.05 + 0.12 * clair, 0.8); g.stroke(); g.restore(); } }
     g.restore();
+  }
+  // Ce qui rend une paroi vivante : couches de terre, pierres prises dedans, racines qui pendent. couleur : celle du sol au-dessus.
+  function habiller(z, g, c, s, h, force, couleur, genre) {
+    if (!force || h < 4) return; const { x, y } = z.cases[c], r = (n) => hasard(c, 1800 + n + (s > 0 ? 60 : 0)), point = (u, v) => [x + s * LX * u, y + LY * (1 - u) + h * v]; g.save(); face(g, x, y, s, h); g.clip();
+    if (genre !== 'pierre') for (let n = 0; n < 3; n++) { if (r(n) > 0.45 + 0.3 * force) continue; const v = 0.16 + 0.24 * n; g.beginPath(); for (let i = 0; i <= 6; i++) { const [a, b] = point(i / 6, v + (r(3 + n * 7 + i) - 0.5) * 0.09); g[i ? 'lineTo' : 'moveTo'](a, b); } g.lineWidth = 1 + 1.4 * r(24 + n); g.strokeStyle = n % 2 ? 'rgb(255 236 200 / .13)' : 'rgb(10 6 0 / .3)'; g.stroke(); }
+    if (genre !== 'pierre') for (let n = 0; n < 4 * force; n++) { const [a, b] = point(0.08 + 0.84 * r(28 + n), 0.15 + 0.5 * r(32 + n)), t = 1.1 + 1.5 * r(36 + n); g.fillStyle = 'rgb(8 5 0 / .4)'; tache(g, a + 0.4, b + 0.7, t * 1.1, t * 0.8); g.fillStyle = teinte(38, 0.12, 0.5 - 0.2 * r(40 + n), 0.85); tache(g, a, b, t, t * 0.72); }
+    g.lineCap = 'round'; for (let n = 0; n < 5 * force; n++) { const u = 0.05 + 0.9 * r(44 + n), [a, b] = point(u, -0.02), l = h * (0.2 + 0.4 * r(49 + n)); g.beginPath(); g.moveTo(a, b); g.quadraticCurveTo(a + (r(52 + n) - 0.5) * 4, b + l * 0.6, a + (r(55 + n) - 0.5) * 5, b + l); g.lineWidth = 0.6 + 0.6 * r(57 + n); g.strokeStyle = n % 3 ? couleur : 'rgb(70 46 22 / .9)'; g.stroke(); } g.restore();
+  }
+  // Le bord d'un trou : celui du style, ou celui qu'on a choisi. herbe : force de l'herbe que le style y met de lui-même.
+  function border(z, g, couleur, l, herbe = 0) {
+    const m = z.o.margelle ?? 'auto'; if (m === 'aucun') return; if (m === 'auto') { cernerTrous(z, g, couleur, l); if (herbe) lisiere(z, g, 1, { fleurs: false, trous: herbe, seulement: true }); return; }
+    if (m === 'clair') return cernerTrous(z, g, teinte(48, 0.5, 0.88, 0.9), 1.3); if (m === 'sombre') return cernerTrous(z, g, 'rgb(20 14 6 / .85)', 1.6);
+    if (m === 'herbe') { cernerTrous(z, g, z.t(z.ordre[0] ?? 0, -0.2, 0.9), 1.4); return lisiere(z, g, 1, { fleurs: false, trous: 0.75, seulement: true }); }
+    const l0 = []; for (const c of z.ordre) if (z.cases[c].genre !== TROU) for (const q of z.pas) if (z.cases[voisine(z.cases, c, q)]?.genre === TROU) { const { x, y } = z.cases[c]; for (let n = 0; n < 5; n++) { const u = (n + 0.5) / 5, i = c * 7 + q[0] * 3 + n; l0.push([x + q[1] * LX * u, y + q[2] * LY * (1 - u), i]); } }
+    l0.sort((a, b) => a[1] - b[1]); for (const [x, y, i] of l0) { const t = 2.5 + 0.9 * hasard(i, 1850), k = 0.52 + 0.16 * hasard(i, 1851); g.fillStyle = 'rgb(14 10 4 / .5)'; tache(g, x + 0.4, y + 1, t * 1.12, t * 0.72); g.fillStyle = teinte(40, 0.13, k); tache(g, x, y, t, t * 0.62); g.fillStyle = teinte(44, 0.14, k + 0.16); tache(g, x - 0.4, y - 0.5, t * 0.66, t * 0.32); }
   }
   // Un trait net tout autour des trous.
   function cernerTrous(z, g, couleur, l) { g.beginPath(); for (const c of z.ordre) if (z.cases[c].genre !== TROU) for (const q of z.pas) if (z.cases[voisine(z.cases, c, q)]?.genre === TROU) arete(g, z.cases[c].x, z.cases[c].y, q, 0.6); g.lineWidth = l; g.strokeStyle = couleur; g.stroke(); }
@@ -226,23 +268,76 @@ const Plateau = (() => {
   // ---------- Les styles ----------
   const impaire = (k) => Math.round(k.x / LX) & 1, SOLS = (z) => z.ordre.filter((c) => z.cases[c].genre !== TROU);
   // Forme d'un carreau doux : [retrait, arrondi].
-  const FORMES = { carreaux: [1.5, 0.17], nets: [0.9, 0.05] };
+  const FORMES = { carreaux: [1.5, 0.17], nets: [0.9, 0.05], tailles: [0.7, 0.07] }, formeDe = (o) => { const [r, k] = FORMES[o.forme] ?? FORMES.nets; return [r + (o.espace ?? 0), k]; };
   const plateau = (z, g, r = -0.3) => { g.beginPath(); for (const c of z.ordre) { const { x, y } = z.cases[c]; g.moveTo(x - LX + r, y); g.lineTo(x, y - LY + r * 0.51); g.lineTo(x + LX - r, y); g.lineTo(x, y + LY - r * 0.51); g.closePath(); } };
   // Voile uni sur tout ce qui n'est ni une case, ni de l'eau.
   function voiler(z, couleur, a) { if (!a) return; const g = z.toile(), t = g.getTransform(); g.fillStyle = couleur; g.fillRect(-t.e / t.a, 0, g.canvas.width / t.a, g.canvas.height / t.a); g.globalCompositeOperation = 'destination-out'; if (z.rive) calque(g, bande(z, 0.42, 1)); z.g.save(); z.g.globalAlpha = a; calque(z.g, g.canvas); z.g.restore(); }
   // Cases dessinées par f sur un calque, coupées à la rive. Un pont posé sur l'eau reste entier.
-  function poserCases(z, f, { ourlet, ronge = 0, estompe = 0, avant } = {}) { const g = z.toile(); avant?.(g); const l = SOLS(z); for (const c of l) if (!z.ponts.has(c)) f(g, c); eclairer(z, g, 1); estomper(z, g, estompe); ronger(z, g, ronge); if (!z.entieres) couper(z, g, ourlet); for (const c of l) if (z.ponts.has(c)) f(g, c); calque(z.g, g.canvas); }
+  // dessus : ce qui se dessine après le motif du vrai sol (contour, reflets).
+  function poserCases(z, f, { ourlet, ronge = 0, estompe = 0, avant, dessus } = {}) { const g = z.toile(); avant?.(g); const l = SOLS(z), poser = (q, l) => { for (const c of l) f(q, c); texturer(z, q, l); if (dessus) for (const c of l) dessus(q, c); }; poser(g, l.filter((c) => !z.ponts.has(c))); eclairer(z, g, 1); estomper(z, g, estompe); ronger(z, g, ronge); if (!z.entieres) couper(z, g, ourlet); if (z.ponts.size) { const p = z.toile(); poser(p, l.filter((c) => z.ponts.has(c))); calque(g, p.canvas); } calque(z.g, g.canvas); }
+
+  // ---------- Le vrai sol, redessiné dans la couleur des cases ----------
+  // z.fin : le vrai sol en grand. On n'en garde que l'écart avec son alentour flou : les pavés, les brins et les taches reviennent, mais la case garde sa couleur et sa clarté. Rien n'est transparent.
+  const lus = new WeakMap(); // relectures du sol, gardées d'un réglage à l'autre : glisser un curseur ne relit rien
+  function relire(z, X, Y, w, h, taille) {
+    let m = lus.get(z.fin); const cle = [X, Y, w, h].join(); if (m?.cle !== cle) lus.set(z.fin, (m = { cle, net: null, flous: new Map() })); const lire = (flou) => { const g = z.toile(); g.filter = `blur(${flou}px)`; calque(g, z.fin); g.filter = 'none'; return g.getImageData(X, Y, w, h).data; };
+    m.net ??= lire(0.6); if (!m.flous.has(taille)) { if (m.flous.size > 3) m.flous.clear(); m.flous.set(taille, lire(taille)); } return [m.net, m.flous.get(taille)];
+  }
+  const marche = (v, a, b) => { const t = borne((v - a) / (b - a), 0, 1); return t * t * (3 - 2 * t); };
+  function texturer(z, g, liste) {
+    const { motif = 'aucun', motifForce = 100, motifTaille = 20, calme = 0 } = z.o, l = liste.filter((c) => z.cases[c].genre === SOL); if (!z.fin || motif === 'aucun' || !motifForce || !l.length) return;
+    const { a, e, f } = g.getTransform(), W = g.canvas.width, xs = l.map((c) => z.cases[c].x), ys = l.map((c) => z.cases[c].y), X = Math.max(0, Math.floor((Math.min(...xs) - LX) * a + e)), Y = Math.max(0, Math.floor((Math.min(...ys) - LY - 12) * a + f)), w = Math.min(W, Math.ceil((Math.max(...xs) + LX) * a + e)) - X, h = Math.min(g.canvas.height, Math.ceil((Math.max(...ys) + LY + 12) * a + f)) - Y; if (!(w > 2 && h > 2)) return;
+    const [net, flou] = relire(z, X, Y, w, h, motifTaille * a / 2), im = g.getImageData(X, Y, w, h), D = im.data, k = motifForce / 100 * (z.neige ? 0.35 : 1), lum = (d, i) => d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11;
+    for (const c of l) { const { x, y, y0 } = z.cases[c], cx = x * a + e - X, cy = y * a + f - Y, saut = Math.round((y0 - y) * a), j0 = Math.max(1, Math.ceil(cy - LY * a)), j1 = Math.min(h - 2, cy + LY * a), i0 = Math.max(1, Math.ceil(cx - LX * a)), i1 = Math.min(w - 2, cx + LX * a);
+      for (let j = j0; j <= j1; j++) { const js = j + saut; if (js < 1 || js > h - 2) continue; const v = Math.abs(j - cy) / (LY * a);
+        for (let i = i0; i <= i1; i++) { const m = v + Math.abs(i - cx) / (LX * a); if (m >= 1) continue; const s = 4 * (js * w + i), n = 4 * (j * w + i); if (net[s + 3] < 200 || !D[n + 3]) continue;
+          const p = k * Math.min(1, (1 - m) * 14) * (1 - calme / 100 * (1 - m * m)); if (p <= 0) continue; const base = lum(flou, s) + 14, d = (lum(net, s) + 14) / base - 1;
+          if (motif === 'couleurs' && !z.neige) { /* sous la neige, plus de couleur : seulement le relief */ for (let q = 0; q < 3; q++) D[n + q] *= Math.max(0, 1 + ((net[s + q] + 14) / (flou[s + q] + 14) - 1) * p); continue; }
+          let t = d; if (motif === 'dessin') t = 0.13 * (marche(d, 0.03, 0.055) + marche(d, 0.13, 0.16) - marche(-d, 0.03, 0.055) - marche(-d, 0.13, 0.16));
+          else if (motif === 'traits') { const pente = Math.hypot(lum(net, s + 4) - lum(net, s - 4), lum(net, s + 4 * w) - lum(net, s - 4 * w)) / base; t = -0.42 * marche(pente, 0.07, 0.26) + 0.25 * d; }
+          const u = Math.max(0, 1 + t * p); D[n] *= u; D[n + 1] *= u; D[n + 2] *= u; } } }
+    g.putImageData(im, X, Y);
+  }
+
+  // ---------- Petits détails ----------
+  // Ce qui rend une case moins plate, de sa propre couleur [teinte, vivacité, clarté] : taches, saletés, fissures, bords ébréchés, et des brins, des cailloux ou des rides de sable selon le vrai sol. trace : dessine la forme de la case.
+  function orner(z, q, c, trace, [h, s, l]) {
+    const { o } = z, k = z.cases[c], { brins = 0, nuances = 0, grain = 0, usure = 0, ebreche = 0, joints = 0, calme = 0 } = o; if (k.genre !== SOL || !(brins || nuances || grain || usure || ebreche || joints)) return;
+    const r = (n) => hasard(c, 2000 + n), co = (dl, a = 1, dt = 0) => teinte(h + dt, s, l + (z.neige && dl > 0 ? dl * 0.5 : dl), a), ou = (n, max = 0.88) => { const u = (r(n) * 2 - 1) * max, v = (r(n + 1) * 2 - 1) * max; return Math.max(Math.abs(u), Math.abs(v)) < calme / 100 * 0.72 ? null : [k.x + (u + v) * LX / 2, k.y + (u - v) * LY / 2]; };
+    q.save(); trace(); q.clip();
+    for (let n = 0; n < 7 * Math.min(1.6, nuances / 100); n++) { const p = ou(n * 6, 0.95); if (!p) continue; q.fillStyle = co((r(n * 6 + 2) - 0.5) * 0.15 * Math.max(1, nuances / 130), 0.4, (r(n * 6 + 3) - 0.5) * 20); const g0 = 5 + 9 * r(n * 6 + 4); tache(q, ...p, g0, g0 * (0.3 + 0.18 * r(n * 6 + 5)), (r(n * 6 + 2) - 0.5) * 0.6); }
+    if (brins) semer(z, q, c, brins / 100, co, ou);
+    for (let n = 0; n < 11 * grain / 100; n++) { const p = ou(200 + n * 3); if (!p) continue; const t = 0.4 + 0.7 * r(202 + n * 3) ** 2; q.fillStyle = co(n % 4 ? -0.18 : 0.14, 0.5); tache(q, ...p, t * 1.3, t * 0.85); }
+    for (let i = 0; i < 2; i++) if (r(320 + i) < usure / 100 * 0.6 - i * 0.5) { let u = k.x + (r(322 + i) - 0.5) * 26, v = k.y - LY * (0.7 - 0.5 * i); q.beginPath(); q.moveTo(u, v); for (let n = 0; n < 4; n++) { u += (r(324 + n + i * 5) - 0.5) * 12; v += 5; q.lineTo(u, v); } q.lineWidth = 0.7; q.strokeStyle = co(-0.26, 0.7); q.stroke(); }
+    if (ebreche) for (const [i, [sx, sy]] of [[1, 1], [-1, 1], [-1, -1], [1, -1]].entries()) for (let n = 0; n < 3 * ebreche / 100; n++) { const u = r(340 + i * 9 + n), t = 1 + 2.2 * r(341 + i * 9 + n) ** 2, x = k.x + sx * LX * u, y = k.y + sy * LY * (1 - u); q.fillStyle = co(0.12, 0.6); tache(q, x, y + 0.5, t * 1.5 + 0.7, t * 0.8 + 0.5, sx * sy * -0.45); q.fillStyle = co(-0.24, 0.9); tache(q, x, y, t * 1.5, t * 0.8, sx * sy * -0.45); }
+    q.restore();
+  }
+  // Un motif dessiné, choisi par le vrai sol de la case.
+  function semer(z, q, c, f, co, ou) {
+    const r = (n) => hasard(c, 2100 + n), [th, ts, tl] = z.vrais[c], m = matiere(z.vrais[c]), l = []; for (let n = 0; n < 4.5 * f; n++) { const p = ou(500 + n * 7); if (p) l.push([...p, n * 7]); } l.sort((a, b) => a[1] - b[1]);
+    for (const [x, y, n] of l) {
+      const t = 0.75 + 0.5 * r(n);
+      if (m === 'herbe') { const fonce = r(n + 1) > 0.5; for (let i = -1; i < 2 + (r(n + 2) > 0.6); i++) brin(q, x + i * 1.6 * t, y + (i % 2 ? 0.4 : 0), i * 2 * t + (r(n + 3) - 0.5) * 2.4, (6.4 - Math.abs(i) * 1.3) * t, 0.75, co(fonce ? -0.1 - 0.04 * (i === 0) : 0.09 + 0.05 * (i === 0), 0.9)); }
+      else if (m === 'neige') { q.fillStyle = co(-0.05, 0.6); tache(q, x, y, 5 * t, 1.7 * t); q.fillStyle = co(0.08, 0.8); tache(q, x - 0.6, y + 0.9, 4.4 * t, 1.1 * t); }
+      else if (m === 'terre' && th > 26 && ts > 0.22 && tl > 0.42) { const a = 5 + 6 * r(n + 1), b = 1.2 + r(n + 2); for (const [dy, dl] of [[0, -0.07], [0.8, 0.07]]) { q.beginPath(); q.moveTo(x - a, y + dy); q.quadraticCurveTo(x - a / 2, y - b * 1.6 + dy, x, y + dy); q.quadraticCurveTo(x + a / 2, y + b * 1.6 + dy, x + a, y + dy); q.lineWidth = 0.8; q.strokeStyle = co(dl, 0.75); q.stroke(); } }
+      else if (m === 'pierre' && r(n + 1) > 0.35) { const a = 3 + 4 * r(n + 2), s = r(n + 3) > 0.5 ? 1 : -1; for (const [dy, dl] of [[0.7, 0.1], [0, -0.13]]) { q.beginPath(); q.moveTo(x - a, y + s * a * 0.5 + dy); q.lineTo(x, y + dy); q.lineTo(x + a * 0.8, y + s * a * (r(n + 4) - 0.2) * 0.7 + dy); q.lineWidth = 0.8; q.strokeStyle = co(dl, 0.7); q.stroke(); } }
+      else { const g0 = 0.9 + 1.5 * r(n + 2); q.fillStyle = co(-0.2, 0.45); tache(q, x + 0.5, y + 0.7, g0 * 1.15, g0 * 0.7); q.fillStyle = co(-0.05, 0.95); tache(q, x, y, g0, g0 * 0.62); q.fillStyle = co(0.12, 0.9); tache(q, x - 0.2, y - 0.25, g0 * 0.65, g0 * 0.33); }
+    }
+  }
+  // Herbe qui pousse entre deux cases.
+  function pousser(z, q, c, force, co) { const k = z.cases[c], r = (n) => hasard(c, n); if (k.genre === SOL) for (let n = 0; n < 7 * force; n++) { const s = r(160 + n) > 0.5 ? 1 : -1, u = r(170 + n); brin(q, k.x + s * LX * u, k.y + LY * (1 - u) + 0.6, (r(180 + n) - 0.5) * 2.5, 1.8 + 2.2 * r(190 + n), 0.6, co(0.04 + 0.12 * r(181 + n))); } }
 
   // ---------- Lumière ----------
   // La lumière vient d'en haut à gauche et traverse le terrain en larges bandes : de 0 (terne) à 1 (la case brille).
   const eclat = (c, x, y) => borne(0.32 + 0.5 * Math.max(0, Math.sin((x * 0.5 + y) / 62 + 0.6)) ** 3 + 0.22 * (hasard(c, 1200) - 0.3), 0.12, 1);
   // Arêtes du haut qui accrochent la lumière, rebond léger en bas à droite, et un voile brillant sur la case. forme : trace la case, en retrait.
-  function refleter(q, c, { x, y }, force, forme, r) {
-    if (!force) return; const e = eclat(c, x, y), f = force / 100, a = LX - r - 0.6, b = LY - (r + 0.6) * 0.51, blanc = (v) => `rgb(255 252 232 / ${borne(v, 0, 0.95).toFixed(3)})`; q.save(); forme(); q.clip();
-    const v = q.createLinearGradient(x - 13, y - 8, x + 11, y + 9); v.addColorStop(0, blanc(0.2 * e * f)); v.addColorStop(0.42, blanc(0.07 * e * f)); v.addColorStop(0.5, blanc(0)); v.addColorStop(1, blanc(0)); q.fillStyle = v; q.fillRect(x - LX, y - LY, 2 * LX, 2 * LY);
-    for (const [x0, y0, x1, y1, m, p, l] of [[x - a, y, x, y - b, 0.95, 0.35 + 0.4 * e, 1.7], [x, y - b, x + a, y, 0.55, 0.12 + 0.2 * e, 1.3], [x, y + b, x + a, y, 0.26, 0.6, 1]]) { const d = q.createLinearGradient(x0, y0, x1, y1); d.addColorStop(0, blanc(0.08 * m * f)); d.addColorStop(p, blanc(m * e * f)); d.addColorStop(1, blanc(0.05 * m * f)); q.beginPath(); q.moveTo(x0, y0); q.lineTo(x1, y1); q.lineWidth = l; q.strokeStyle = d; q.stroke(); }
+  // o.reflets : les arêtes ; o.brillance : le voile ; o.eclats : les petites boules de lumière. Chacun se règle seul.
+  function refleter(q, c, { x, y }, o, forme, r) {
+    const f = o.reflets / 100, fv = (o.brillance ?? 0) / 100, fe = (o.eclats ?? 0) / 100; if (!f && !fv && !fe) return; const i = (o.inegal ?? 100) / 100, e = 0.55 + (eclat(c, x, y) - 0.55) * i, gros = 1 + 0.3 * Math.max(0, f - 1), a = LX - r - 0.6, b = LY - (r + 0.6) * 0.51, blanc = (v) => `rgb(255 252 232 / ${borne(v, 0, 0.95).toFixed(3)})`; q.save(); forme(); q.clip();
+    const v = q.createLinearGradient(x - 13, y - 8, x + 11, y + 9); v.addColorStop(0, blanc(0.2 * e * fv)); v.addColorStop(0.42, blanc(0.07 * e * fv)); v.addColorStop(0.5, blanc(0)); v.addColorStop(1, blanc(0)); if (fv) { q.fillStyle = v; q.fillRect(x - LX, y - LY, 2 * LX, 2 * LY); }
+    if (f) for (const [x0, y0, x1, y1, m, p, l] of [[x - a, y, x, y - b, 0.95, 0.35 + 0.4 * e, 1.7], [x, y - b, x + a, y, 0.55, 0.12 + 0.2 * e, 1.3], [x, y + b, x + a, y, 0.26, 0.6, 1]]) { const d = q.createLinearGradient(x0, y0, x1, y1); const bout = 0.08 + 0.75 * (1 - i); d.addColorStop(0, blanc(bout * m * f)); d.addColorStop(p, blanc(m * e * f)); d.addColorStop(1, blanc((bout - 0.03) * m * f)); q.beginPath(); q.moveTo(x0, y0); q.lineTo(x1, y1); q.lineWidth = l * gros; q.strokeStyle = d; q.stroke(); }
     q.restore();
-    if (e > 0.72 && f > 0.4) { const px = x - a * 0.5, py = y - b * 0.5, h = q.createRadialGradient(px, py, 0, px, py, 7); h.addColorStop(0, blanc(0.55 * f * e)); h.addColorStop(1, blanc(0)); q.fillStyle = h; q.fillRect(px - 7, py - 7, 14, 14); }
+    if (fe && eclat(c, x, y) > 0.72 - 0.25 * Math.max(0, fe - 1)) { const px = x - a * 0.5, py = y - b * 0.5, h = q.createRadialGradient(px, py, 0, px, py, 7); h.addColorStop(0, blanc(0.75 * fe * e)); h.addColorStop(1, blanc(0)); q.fillStyle = h; q.fillRect(px - 7, py - 7, 14, 14); }
   }
   // Ambiance lumineuse, peinte seulement sur ce qui est déjà dessiné. force : 1 sur le terrain, moins sur les obstacles.
   function eclairer(z, g, force) {
@@ -267,43 +362,45 @@ const Plateau = (() => {
       const { g, o, moyenne: [h, s, l] } = z, clair = borne(0.75 + (l - 0.5) * 0.2 + o.clarte / 100, 0.3, 0.9), sat = borne(s * 0.6, 0.05, 0.24) * o.couleur / 100, c0 = (dl, a = 1) => teinte(h, sat, clair + dl, a);
       voiler(z, teinte(h, sat * 1.15, clair - 0.23), 1 - o.autour / 100);
       // Une petite épaisseur sous le plateau le détache du fond.
-      poserCases(z, (q, c) => { const k = z.cases[c]; losange(q, k.x, k.y, -0.3); q.fillStyle = c0((impaire(k) ? -1 : 1) * o.damier / 200); q.fill(); if (o.contour) { losange(q, k.x, k.y); q.lineWidth = 0.9; q.strokeStyle = c0(-0.3, 0.75 * o.contour / 100); q.stroke(); } if (k.genre === SOL) refleter(q, c, k, o.reflets, () => losange(q, k.x, k.y), 0.4); }, { ourlet: [[70, 66, 52], 0.85, 0.07], avant: (q) => { for (const [c, e] of bords(z)) if (e[2] > 0) { const k = z.cases[c]; face(q, k.x, k.y, e[1], 5); q.fillStyle = c0(e[1] > 0 ? -0.46 : -0.4); q.fill(); } trous(z, q, 0.1); } });
-      cernerTrous(z, g, c0(-0.42), 1.4); g.beginPath(); for (const [c, q] of bords(z)) { const k = z.cases[c]; if (!z.rive || z.entieres || z.rive.niveau(k.x + q[1] * LX / 2, k.y + q[2] * LY / 2) < RIVE - 0.12) arete(g, k.x, k.y, q); } g.lineWidth = 1.5; g.strokeStyle = c0(-0.42); g.stroke();
+      poserCases(z, (q, c) => { const k = z.cases[c]; losange(q, k.x, k.y, -0.3); const dl = (impaire(k) ? -1 : 1) * o.damier / 200; q.fillStyle = c0(dl); q.fill(); orner(z, q, c, () => losange(q, k.x, k.y), [h, sat, clair + dl]); }, { dessus: (q, c) => { const k = z.cases[c]; if (o.contour) { losange(q, k.x, k.y); q.lineWidth = 0.9; q.strokeStyle = c0(-0.3, 0.75 * o.contour / 100); q.stroke(); } if (k.genre === SOL) refleter(q, c, k, o, () => losange(q, k.x, k.y), 0.4); }, ourlet: [[70, 66, 52], 0.85, 0.07], avant: (q) => { for (const [c, e] of bords(z)) if (e[2] > 0) { const k = z.cases[c]; face(q, k.x, k.y, e[1], 5); q.fillStyle = c0(e[1] > 0 ? -0.46 : -0.4); q.fill(); } trous(z, q, 0.1); } });
+      border(z, g, c0(-0.42), 1.4); g.beginPath(); for (const [c, q] of bords(z)) { const k = z.cases[c]; if (!z.rive || z.entieres || z.rive.niveau(k.x + q[1] * LX / 2, k.y + q[2] * LY / 2) < RIVE - 0.12) arete(g, k.x, k.y, q); } g.lineWidth = 1.5; g.strokeStyle = c0(-0.42); g.stroke();
       const b = [h > 20 && h < 160 ? 34 : h, 0.13], p = { dessus: teinte(...b, 0.45), bord: teinte(...b, 0.17), grave: teinte(...b, 0.3), cote: [teinte(...b, 0.3), ''], cote2: [teinte(...b, 0.2), ''] }; obstacles(z, 'net', p);
     },
     // Façon Dofus 3 : carreaux doux aux coins arrondis, couleur de la carte, lumière du haut, bord qui se fond.
     fondu(z) {
-      const { g, o, t } = z, [r, a0] = FORMES[o.forme]; voiler(z, teinte(z.moyenne[0], z.moyenne[1] * 0.8, z.moyenne[2] + 0.12), (o.brume ?? 0) / 100);
-      poserCases(z, (q, c) => { const k = z.cases[c], dl = (hasard(c) - 0.5) * 0.02 + (impaire(k) ? -1 : 1) * o.damier / 200, a = k.genre === BLOC ? 1 : o.voile / 100 * (o.teinte === 'verre' ? 0.5 : 1), d = q.createLinearGradient(k.x - 6, k.y - LY, k.x + 6, k.y + LY); d.addColorStop(0, t(c, dl + 0.07, a)); d.addColorStop(1, t(c, dl - 0.02, a)); arrondi(q, k.x, k.y, r, a0); q.fillStyle = d; q.fill();
+      const { g, o, t } = z, [r, a0] = formeDe(o), tracer = (q, c, plus = 0) => arrondi(q, z.cases[c].x, z.cases[c].y, r + plus, a0, o.forme === 'tailles' ? c : null), la = Math.min(1, o.voile / 80); voiler(z, teinte(z.moyenne[0], z.moyenne[1] * 0.8, z.moyenne[2] + 0.12), (o.brume ?? 0) / 100); // la : avec des cases transparentes, le fond sombre s'efface aussi
+      poserCases(z, (q, c) => { const k = z.cases[c], dl = (hasard(c) - 0.5) * o.varier / 500 + (impaire(k) ? -1 : 1) * o.damier / 200, a = k.genre === BLOC && o.obstacles !== 'rochers' ? 1 : o.voile / 100 * (o.teinte === 'verre' ? 0.5 : 1), b = o.bombe / 100, d = q.createLinearGradient(k.x - 6, k.y - LY, k.x + 6, k.y + LY); d.addColorStop(0, t(c, dl + 0.07 * b, a)); d.addColorStop(1, t(c, dl - 0.02 * b, a)); tracer(q, c); q.fillStyle = d; q.fill();
         if (o.teinte === 'aquarelle' && k.genre === SOL) { q.save(); q.clip(); for (let n = 0; n < 9; n++) { const h = (m) => hasard(c, 1100 + n * 5 + m); q.fillStyle = t(c, (h(0) - 0.45) * 0.24, 0.24, 0.1); tache(q, k.x + (h(1) - 0.5) * 46, k.y + (h(2) - 0.5) * 22, 5 + 11 * h(3), 2.5 + 5 * h(4), h(0) * 3); } q.restore(); }
-        if (o.contour) { const f = o.contour / 100; q.save(); arrondi(q, k.x, k.y, r + 0.4, a0); q.clip(); q.lineWidth = 1.6; q.beginPath(); q.moveTo(k.x - LX, k.y + 0.6); q.lineTo(k.x, k.y - LY + 1.8); q.lineTo(k.x + LX, k.y + 0.6); q.strokeStyle = t(c, 0.27, borne(0.6 * f, 0, 1)); q.stroke(); q.beginPath(); q.moveTo(k.x - LX, k.y - 0.2); q.lineTo(k.x, k.y + LY - 1.4); q.lineTo(k.x + LX, k.y - 0.2); q.strokeStyle = t(c, -0.14, borne(0.5 * f, 0, 1)); q.stroke(); q.restore(); } if (k.genre === SOL) refleter(q, c, k, o.reflets, () => arrondi(q, k.x, k.y, r, a0), r); },
-      { ronge: o.fondu === 'doux' ? 0 : 0.8 * o.bordure / 100, estompe: { doux: 17, pinceau: 5 }[o.fondu] * o.bordure / 100 || 9 * o.bordure / 100, ourlet: [[255, 250, 214], 0.5, 0.07], avant: (q) => { q.save(); q.shadowColor = `rgb(16 22 6 / ${0.42 * Math.min(1, o.bordure / 100)})`; q.shadowBlur = 30; plateau(z, q); q.fillStyle = teinte(z.moyenne[0], z.moyenne[1], z.moyenne[2] - 0.3); q.fill(); q.restore(); q.save(); q.globalCompositeOperation = 'destination-out'; q.globalAlpha = 0.45; plateau(z, q); q.fill(); q.restore(); trous(z, q); } });
-      if (o.fondu === 'pinceau') pinceau(z, g, Math.min(1.5, o.bordure / 100)); cernerTrous(z, g, teinte(48, 0.5, 0.88, 0.9), 1.3); if (o.fondu !== 'doux') lisiere(z, g, (o.fondu === 'pinceau' ? 0.25 : 0.7) * o.bordure / 100); poserObstacles(z, o.obstacles, o.pierre);
+        const [h, s, l] = z.teintes[c]; orner(z, q, c, () => tracer(q, c), [h, s, l + dl]); },
+      { dessus: (q, c) => { const k = z.cases[c], f = o.contour / 100; if (o.coeur && k.genre === SOL) { const d = q.createRadialGradient(0, 0, 0, 0, 0, LX * 0.86); d.addColorStop(0, `rgb(0 0 0 / ${o.coeur / 100})`); d.addColorStop(0.45, `rgb(0 0 0 / ${o.coeur / 100})`); d.addColorStop(1, 'rgb(0 0 0 / 0)'); q.save(); tracer(q, c); q.clip(); q.globalCompositeOperation = 'destination-out'; q.translate(k.x, k.y); q.scale(1, LY / LX); q.fillStyle = d; q.fillRect(-LX, -LX, 2 * LX, 2 * LX); q.restore(); }
+        if (f) { const ep = o.epais / 100; q.save(); tracer(q, c, 0.4); if (o.trait === 'encre') { q.lineWidth = 0.9 * ep; q.strokeStyle = t(c, -0.34, borne(0.8 * f, 0, 1)); q.stroke(); } else { q.clip(); q.lineWidth = 1.6 * ep; q.beginPath(); q.moveTo(k.x - LX, k.y + 0.6); q.lineTo(k.x, k.y - LY + 1.8); q.lineTo(k.x + LX, k.y + 0.6); q.strokeStyle = o.trait === 'sombre' ? t(c, -0.16, borne(0.5 * f, 0, 1)) : t(c, 0.27, borne(0.6 * f, 0, 1)); q.stroke(); q.beginPath(); q.moveTo(k.x - LX, k.y - 0.2); q.lineTo(k.x, k.y + LY - 1.4); q.lineTo(k.x + LX, k.y - 0.2); q.strokeStyle = o.trait === 'clair' ? t(c, 0.22, borne(0.5 * f, 0, 1)) : t(c, -0.14, borne(0.5 * f, 0, 1)); q.stroke(); } q.restore(); }
+        if (k.genre === SOL) refleter(q, c, k, o, () => tracer(q, c), r); if (o.joints) { const [h, s, l] = z.vert(c); pousser(z, q, c, o.joints / 100, (dl) => teinte(h, s, Math.max(0.2, l * 0.85) + dl)); } },
+      ronge: o.fondu === 'doux' ? 0 : 0.8 * o.bordure / 100, estompe: { doux: 17, pinceau: 5 }[o.fondu] * o.bordure / 100 || 9 * o.bordure / 100, ourlet: [[255, 250, 214], 0.5, 0.07], avant: (q) => { const sombre = teinte(z.moyenne[0], z.moyenne[1], z.moyenne[2] - 0.3); q.save(); q.shadowColor = `rgb(16 22 6 / ${0.42 * Math.min(1, o.bordure / 100) * la * Math.min(2, o.halo / 100)})`; q.shadowBlur = 30; plateau(z, q); q.fillStyle = sombre; q.fill(); q.restore(); q.save(); q.globalCompositeOperation = 'destination-out'; plateau(z, q); q.fill(); q.restore(); q.save(); q.globalAlpha = o.dessous / 100 * la; plateau(z, q); q.fillStyle = sombre; q.fill(); q.restore(); trous(z, q); } });
+      if (o.fondu === 'pinceau') pinceau(z, g, Math.min(1.5, o.bordure / 100)); border(z, g, teinte(48, 0.5, 0.88, 0.9), 1.3); if (o.fondu !== 'doux') lisiere(z, g, (o.fondu === 'pinceau' ? 0.25 : 0.7) * o.bordure / 100); poserObstacles(z, o.obstacles, o.pierre);
     },
     // Vieilles dalles claires et verdies, herbe dans les joints.
     dalles(z) {
-      const { g, o } = z, base = borne(0.7 + (z.vraie[2] - 0.45) * 0.3 + o.clarte / 100, 0.3, 0.86), joint = (c, dl = 0, a = 1) => { const [h, s, l] = z.vert(c); return teinte(h, s, Math.max(0.2, l * 0.8) + dl, a); };
-      poserCases(z, (q, c) => { const k = z.cases[c], r = (n) => hasard(c, n), verte = r(3) * 0.5 + impaire(k) * 0.5 < o.vertes / 100, h = verte ? 64 : 37 + 6 * r(4), s0 = verte ? 0.27 : 0.44, s = z.neige ? s0 * 0.35 : s0, l = (z.neige ? 0.08 : 0) + base - (verte ? 0.07 : 0) + (r(5) - 0.5) * 0.05, e = o.joints / 100 * 1.05 + 0.3;
+      const { g, o } = z, joint = (c, dl = 0, a = 1) => { const [h, s, l] = z.vert(c); return teinte(h, s, Math.max(0.2, l * 0.8) + dl, a); }, vif = o.couleur / 100, jour = (z.vraie[2] - 0.45) * 0.3 + o.clarte / 100;
+      // Couleur d'une dalle : la première du damier, ou la deuxième. Sous la neige, il n'en reste qu'un souvenir.
+      const roche = (nom, c, ton) => (nom === 'carte' ? z.teintes[c] : nom === 'libre' ? [ton, 0.4 * vif, 0.56 + jour] : (([h, s, l]) => [h, s * vif, l + jour])(COULEURS[nom] ?? COULEURS.calcaire)), dalle = (c) => { const k = z.cases[c], r = (n) => hasard(c, n), deux = o.seconde !== 'meme' && r(3) * 0.5 + impaire(k) * 0.5 < o.vertes / 100, un = roche(o.roche, c, o.ton), [h, s, l] = !deux ? un : o.seconde === 'verdie' ? [64, 0.27 * vif, un[2] - 0.07] : roche(o.seconde, c, o.ton2); return [h + 6 * r(4) - 3, z.neige ? s * 0.35 : s, borne(l + (z.neige ? 0.08 : 0) + (r(5) - 0.5) * 0.05 + (impaire(k) ? -1 : 1) * o.damier / 200, 0.12, 0.9)]; };
+      poserCases(z, (q, c) => { const k = z.cases[c], r = (n) => hasard(c, n), [h, s, l] = dalle(c), e = o.joints / 100 * 1.05 + 0.3;
         losange(q, k.x, k.y, -0.3); q.fillStyle = joint(c); q.fill(); if (k.genre === BLOC) return;
         // Quatre coins un peu de travers, comme taillés à la main.
         const j = (n) => (r(n) - 0.5) * 1.3, pts = [[k.x - LX + 2 * e + j(6), k.y + j(7) * 0.5], [k.x + j(8), k.y - LY + e + j(9) * 0.5], [k.x + LX - 2 * e + j(10), k.y + j(11) * 0.5], [k.x + j(12), k.y + LY - e + j(13) * 0.5]], forme = () => { q.beginPath(); pts.forEach(([u, v], n) => q[n ? 'lineTo' : 'moveTo'](u, v)); q.closePath(); };
-        q.save(); forme(); q.fillStyle = teinte(h, s, l); q.fill(); q.clip(); for (let n = 0; n < 7; n++) { q.fillStyle = teinte(h + (r(20 + n) - 0.5) * 22, s * 0.9, l + (r(30 + n) - 0.5) * 0.15, 0.4); tache(q, k.x + (r(40 + n) - 0.5) * 42, k.y + (r(50 + n) - 0.5) * 20, 4 + 8 * r(60 + n), 2 + 3.5 * r(70 + n), r(80 + n)); }
-        for (let n = 0; n < 9; n++) { q.fillStyle = teinte(h - 8, s, l - 0.2, 0.45); tache(q, k.x + (r(140 + n) - 0.5) * 44, k.y + (r(150 + n) - 0.5) * 20, 0.6, 0.4); }
-        if (r(90) < o.usure / 100 * 0.6) { let u = k.x + (r(91) - 0.5) * 20, v = k.y - LY * 0.7; q.beginPath(); q.moveTo(u, v); for (let n = 0; n < 4; n++) { u += (r(92 + n) - 0.5) * 12; v += 5; q.lineTo(u, v); } q.lineWidth = 0.7; q.strokeStyle = teinte(h - 6, s, l - 0.3, 0.7); q.stroke(); } q.restore();
-        q.lineWidth = 0.9; q.beginPath(); q.moveTo(...pts[0]); q.lineTo(...pts[1]); q.lineTo(...pts[2]); q.strokeStyle = teinte(h, s, l + 0.14, 0.8); q.stroke(); q.beginPath(); q.moveTo(...pts[0]); q.lineTo(...pts[3]); q.lineTo(...pts[2]); q.strokeStyle = teinte(h - 6, s, l - 0.24, 0.75); q.stroke();
-        for (let n = 0; n < 7 * o.joints / 100; n++) { const s1 = r(160 + n) > 0.5 ? 1 : -1, u = r(170 + n); brin(q, k.x + s1 * LX * u, k.y + LY * (1 - u) + 0.6, (r(180 + n) - 0.5) * 2.5, 1.8 + 2.2 * r(190 + n), 0.6, joint(c, 0.04 + 0.12 * r(181 + n))); } },
-      { ourlet: [[62, 66, 26], 0.75, 0.06], ronge: 0.9 * o.touffes / 100, estompe: 4 * o.touffes / 100, avant: (q) => trous(z, q) });
-      cernerTrous(z, g, joint(z.ordre[0] ?? 0, 0.02), 2); lisiere(z, g, o.touffes / 100, { fleurs: o.fleurs, trous: 0.6 }); poserObstacles(z, o.obstacles);
+        forme(); q.fillStyle = teinte(h, s, l); q.fill(); orner(z, q, c, forme, [h, s, l]);
+        q.lineWidth = 0.9; q.beginPath(); q.moveTo(...pts[0]); q.lineTo(...pts[1]); q.lineTo(...pts[2]); q.strokeStyle = teinte(h, s, l + 0.14, 0.8); q.stroke(); q.beginPath(); q.moveTo(...pts[0]); q.lineTo(...pts[3]); q.lineTo(...pts[2]); q.strokeStyle = teinte(h - 6, s, l - 0.24, 0.75); q.stroke(); },
+      { dessus: (q, c) => pousser(z, q, c, o.joints / 100, (dl) => joint(c, dl)), ourlet: [[62, 66, 26], 0.75, 0.06], ronge: 0.9 * o.touffes / 100, estompe: 4 * o.touffes / 100, avant: (q) => trous(z, q) });
+      border(z, g, joint(z.ordre[0] ?? 0, 0.02), 2, o.touffes / 100 * 0.6); lisiere(z, g, o.touffes / 100, { fleurs: o.fleurs }); poserObstacles(z, o.obstacles);
     },
     // Jardin : pelouse tondue en damier (ou sable ratissé selon le sol), haies taillées pour les obstacles.
     jardin(z) {
-      const { g, o } = z, vert = !z.neige && o.saison !== 'zen' && o.saison !== 'automne' && (matiere(z.vraie) === 'herbe' || o.saison === 'printemps'), ton = (c, dl, a = 1) => { const [h, s, l] = z.teintes[c]; return teinte(vert ? borne(h, 70, 105) : h, vert ? borne(s * 1.15, 0.3 * o.couleur / 100, 0.62) : s, l + dl, a); };
+      const { g, o } = z, vert = !z.neige && o.pelouse === 'carte' && o.saison !== 'zen' && o.saison !== 'automne' && (matiere(z.vraie) === 'herbe' || o.saison === 'printemps'), ton = (c, dl, a = 1) => { const [h, s, l] = z.teintes[c]; return teinte(vert ? borne(h, 70, 105) : h, vert ? borne(s * 1.15, 0.3 * o.couleur / 100, 0.62) : s, l + dl, a); }, nu = (c) => { const [h, s, l] = z.teintes[c]; return vert ? [borne(h, 70, 105), borne(s * 1.15, 0.3 * o.couleur / 100, 0.62), l] : [h, s, l]; };
       poserCases(z, (q, c) => { const k = z.cases[c], i = impaire(k), dl = (i ? -1 : 1) * o.damier / 200; losange(q, k.x, k.y, -0.3); q.fillStyle = ton(c, dl, 0.94); q.fill(); q.save(); q.clip();
         // Traces de tonte ou de râteau : un sens par couleur du damier.
-        const s = i ? 1 : -1; for (let n = 0; n < 9; n++) { const u = (n + 0.5) / 9 * 2 - 1, cx = k.x + s * u * LX / 2, cy = k.y - u * LY / 2; q.beginPath(); q.moveTo(cx - s * LX / 2, cy - LY / 2); q.lineTo(cx + s * LX / 2, cy + LY / 2); q.lineWidth = 1.3; q.strokeStyle = ton(c, dl + (n % 2 ? 0.045 : -0.04), 0.55 * o.tonte / 100); q.stroke(); } q.restore();
-        if (o.contour) { q.beginPath(); arete(q, k.x, k.y, z.pas[0]); arete(q, k.x, k.y, z.pas[1]); q.lineWidth = 0.9; q.strokeStyle = ton(c, -0.24, 0.8 * Math.min(1.25, o.contour / 100)); q.stroke(); } },
-      { ourlet: [vert ? [54, 78, 20] : [96, 74, 40], 0.7, 0.05], ronge: 0.7 * o.touffes / 100, estompe: 7 * o.touffes / 100, avant: (q) => trous(z, q, 0.36) });
-      cernerTrous(z, g, 'rgb(48 32 12 / .9)', 1.6); lisiere(z, g, o.touffes / 100, { fleurs: false, trous: 0.5 }); if (o.fleurs && !z.neige) massifs(z, g); if (!z.neige) semis(z, g); poserObstacles(z, o.obstacles);
+        const s = i ? 1 : -1; for (let n = 0; n < 9; n++) { const u = (n + 0.5) / 9 * 2 - 1, cx = k.x + s * u * LX / 2, cy = k.y - u * LY / 2; q.beginPath(); q.moveTo(cx - s * LX / 2, cy - LY / 2); q.lineTo(cx + s * LX / 2, cy + LY / 2); q.lineWidth = 1.3; q.strokeStyle = ton(c, dl + (n % 2 ? 0.045 : -0.04), 0.55 * o.tonte / 100); q.stroke(); } q.restore(); { const [h, s, l] = nu(c); orner(z, q, c, () => losange(q, k.x, k.y), [h, s, l + dl]); } },
+      { dessus: (q, c) => { const k = z.cases[c]; if (o.contour) { q.beginPath(); arete(q, k.x, k.y, z.pas[0]); arete(q, k.x, k.y, z.pas[1]); q.lineWidth = 0.9; q.strokeStyle = ton(c, -0.24, 0.8 * Math.min(1.25, o.contour / 100)); q.stroke(); } },
+      ourlet: [vert ? [54, 78, 20] : [96, 74, 40], 0.7, 0.05], ronge: 0.7 * o.touffes / 100, estompe: 7 * o.touffes / 100, avant: (q) => trous(z, q, 0.36) });
+      border(z, g, 'rgb(48 32 12 / .9)', 1.6, o.touffes / 100 * 0.5); lisiere(z, g, o.touffes / 100, { fleurs: false }); if (o.fleurs && !z.neige) massifs(z, g); if (!z.neige) semis(z, g); poserObstacles(z, o.obstacles);
     },
   };
   // Petits massifs de fleurs aux coins du terrain.
@@ -318,7 +415,7 @@ const Plateau = (() => {
     const { style, o } = z, r = g; g.lineJoin = g.lineCap = 'round';
     for (const [c, camp] of camps) {
       const k = z.cases[c]; if (!k || k.genre === DEHORS) continue; const { x, y } = k, [h, s, l] = camp ? [207, 0.8, 0.47] : [6, 0.76, 0.51], coul = (dl = 0, a = 1, ds = 0) => teinte(h, s + ds, l + dl, a), alea = (n) => hasard(c, 900 + n);
-      const [ret, arr] = style === 'fondu' ? FORMES[o.forme] : style === 'tactique' ? [1.4, 0] : style === 'dalles' ? [1.6, 0.06] : [1, 0.04], forme = (q = 0) => arrondi(r, x, y, ret + q, arr);
+      const [ret, arr] = style === 'fondu' ? formeDe(o) : style === 'tactique' ? [1.4, 0] : style === 'dalles' ? [1.6, 0.06] : [1, 0.04], forme = (q = 0) => arrondi(r, x, y, ret + q, arr, style === 'fondu' && o.forme === 'tailles' ? c : null);
       // Halo de la couleur du camp, puis la case elle-même.
       r.save(); r.shadowColor = coul(0.12, 0.9); r.shadowBlur = 9; forme(); r.fillStyle = coul(); r.fill(); r.restore();
       const d = r.createLinearGradient(x - 6, y - LY, x + 6, y + LY); d.addColorStop(0, coul(style === 'tactique' ? 0 : 0.1)); d.addColorStop(1, coul(style === 'tactique' ? 0 : -0.07)); forme(); r.fillStyle = d; r.fill(); r.save(); forme(); r.clip();
@@ -445,16 +542,18 @@ const Plateau = (() => {
     profonde: ([h, s, l], m) => [vers(h, 130, 0.08), borne(s * 1.25 + 0.03, 0, 0.7), borne(m - 0.15, 0.2, 0.42) + (l - m)],
     bicolore: ([h, s, l], m, i) => [vers(h, i ? 44 : 140, 0.28), borne(s * 1.15 + 0.04, 0, 0.66), l + (i ? 0.045 : -0.045)],
   };
-  // Matières au choix pour les carreaux : teinte et couleur, la clarté suit la carte.
-  const MATIERES = { pierre: [40, 0.14, 0.7], sable: [42, 0.44, 0.66], mousse: [86, 0.36, 0.44], ardoise: [214, 0.13, 0.42] }, SAISONS = { automne: [47, 0.42, 0.5], zen: [42, 0.36, 0.74] };
+  // Couleurs au choix, les mêmes pour tous les styles : teinte, vivacité et clarté, la clarté suit un peu la carte.
+  const COULEURS = { pierre: [40, 0.14, 0.7], calcaire: [40, 0.42, 0.7], craie: [44, 0.16, 0.84], granit: [60, 0.03, 0.56], ardoise: [214, 0.13, 0.42], basalte: [215, 0.07, 0.29], sable: [42, 0.44, 0.66], ble: [45, 0.6, 0.57], gres: [16, 0.32, 0.65], terre: [18, 0.44, 0.5], brun: [28, 0.32, 0.38], tendre: [88, 0.48, 0.56], mousse: [86, 0.36, 0.44], olive: [62, 0.38, 0.42], profond: [116, 0.38, 0.32], emeraude: [152, 0.42, 0.38], menthe: [142, 0.32, 0.68], jade: [160, 0.26, 0.52] }, SAISONS = { automne: [47, 0.42, 0.5], zen: [42, 0.36, 0.74] };
 
   // Dessine tout ce qui se pose sur la carte, fond transparent. g est déjà placé : (0, 0) est le centre de la première case. toile() rend un calque vide de même taille, déjà placé pareil.
-  // sol : petite image du vrai sol ; eau : masque d'eau du jeu ; tous deux facultatifs. neige : vrai quand le jeu en couvre le sol ; manteau : sa neige, à découper sur la rive. relief : calque des obstacles, posé par-dessus les surlignages du jeu. Rend de quoi dessiner les zones ensuite. o : réglages du style (programme/tactique.mjs), tous présents.
-  function dessiner(g, cases, largeur, { style, sol, eau, neige, manteau, toile, relief, o }) {
+  // sol : petite image du vrai sol ; fin : la même en grand, seulement si on veut voir son relief ; eau : masque d'eau du jeu ; tous deux facultatifs. neige : vrai quand le jeu en couvre le sol ; manteau : sa neige, à découper sur la rive. relief : calque des obstacles, posé par-dessus les surlignages du jeu. Rend de quoi dessiner les zones ensuite. o : réglages du style (programme/tactique.mjs), tous présents.
+  function dessiner(g, cases, largeur, { style, sol, fin, eau, neige, manteau, toile, relief, o }) {
     const bord = rive(eau), { cases: teintes, vrais, moyenne, vraie } = couleurs(cases, largeur, sol, o, bord), pas = PAS(largeur), ordre = cases.map((_, c) => c).filter((c) => cases[c].genre !== DEHORS).sort((a, b) => cases[a].y0 - cases[b].y0 || a - b);
-    const z = { g, cases, pas, o, toile, ordre, teintes, vrais, moyenne, vraie, rive: bord, neige, style, r: relief ?? g, haie: o.saison === 'automne' ? [28, 0.55] : [118, 0.42], entieres: o.rive === 'entieres', ponts: new Set(), langues: new Set(), t: (c, dl = 0, a = 1, ds = 0) => teinte(teintes[c][0], teintes[c][1] + ds, teintes[c][2] + dl, a) };
-    const fixe = (style === 'fondu' && MATIERES[o.teinte]) || (style === 'jardin' && SAISONS[o.saison]); if (fixe) { const f = ([, , l]) => [fixe[0], borne(fixe[1] * (o.couleur ?? 100) / 100, 0, 0.9), borne(fixe[2] + (l - moyenne[2]) * 0.7 + (o.clarte ?? 0) / 100, 0.1, 0.92)]; z.teintes = teintes.map(f); z.moyenne = f(moyenne); z.t = (c, dl = 0, a = 1, ds = 0) => teinte(z.teintes[c][0], z.teintes[c][1] + ds, z.teintes[c][2] + dl, a); }
+    const z = { g, cases, pas, o, toile, fin, ordre, teintes, vrais, moyenne, vraie, rive: bord, neige, style, r: relief ?? g, haie: o.saison === 'automne' ? [28, 0.55] : [118, 0.42], entieres: o.rive === 'entieres', ponts: new Set(), langues: new Set(), t: (c, dl = 0, a = 1, ds = 0) => teinte(teintes[c][0], teintes[c][1] + ds, teintes[c][2] + dl, a) };
+    const unie = (nom, ton) => (nom === 'libre' ? [ton, 0.42, 0.52] : COULEURS[nom]), fixe = (style === 'fondu' && unie(o.teinte, o.ton)) || (style === 'jardin' && (unie(o.pelouse, o.ton) || SAISONS[o.saison])); if (fixe) { const f = ([, , l]) => [fixe[0], borne(fixe[1] * (o.couleur ?? 100) / 100, 0, 0.9), borne(fixe[2] + (l - moyenne[2]) * 0.7 + (o.clarte ?? 0) / 100, 0.1, 0.92)]; z.teintes = teintes.map(f); z.moyenne = f(moyenne); z.t = (c, dl = 0, a = 1, ds = 0) => teinte(z.teintes[c][0], z.teintes[c][1] + ds, z.teintes[c][2] + dl, a); }
     const variante = style === 'fondu' && CARTES[o.teinte]; if (variante) { const m = moyenne[2], gris = (o.couleur ?? 100) / 100, f = (v, c) => { const r = variante(v, m, c === undefined ? 0 : impaire(cases[c])); return [(r[0] + 360) % 360, r[1] * Math.min(1, gris), borne(r[2], 0.08, 0.92)]; }; z.teintes = teintes.map(f); z.moyenne = f(moyenne); z.t = (c, dl = 0, a = 1, ds = 0) => teinte(z.teintes[c][0], z.teintes[c][1] + ds, z.teintes[c][2] + dl, a); }
+    // Deuxième couleur du damier : une case sur deux tire vers elle.
+    const autre = (style === 'fondu' || style === 'jardin') && o.seconde !== 'meme' && unie(o.seconde, o.ton2); if (autre) { const p = o.melange / 100, m = z.moyenne[2]; z.teintes = z.teintes.map(([h, s, l], c) => (impaire(cases[c]) ? [(vers(h, autre[0], p) + 360) % 360, s + (autre[1] * (o.couleur ?? 100) / 100 - s) * p, l + (autre[2] + (l - m) * 0.7 + (o.clarte ?? 0) / 100 - l) * p] : [h, s, l])); z.t = (c, dl = 0, a = 1, ds = 0) => teinte(z.teintes[c][0], z.teintes[c][1] + ds, z.teintes[c][2] + dl, a); }
     // Sous la neige, tout blanchit : un reste de la couleur du dessous, de quoi reconnaître le style.
     if (neige) { const f = ([, , l]) => [210, 0.2, borne(0.83 + (l - 0.5) * 0.1 + (o.clarte ?? 0) / 200, 0.6, 0.95)]; z.teintes = z.teintes.map(f); z.moyenne = f(z.moyenne); z.vrais = vrais.map(f); z.vraie = f(vraie); z.t = (c, dl = 0, a = 1, ds = 0) => teinte(210, 0.2 + ds, z.teintes[c][2] + (dl > 0 ? dl * 0.6 : dl), a); }
     // Couleur du vrai sol en un point, ou null hors de la carte.

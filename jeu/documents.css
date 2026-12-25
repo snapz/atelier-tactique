@@ -1,4 +1,3 @@
-/* UI_DocumentBook, UI_DocumentParchment et UI_DocumentRoadSign : positions du client d'origine, en 742 × 432 (--doc-u). */
 #document-reader {
   color-scheme:only light;
   position:fixed;inset:var(--doc-y) auto auto var(--doc-x);transform:translate(-50%,-50%);margin:0;padding:0;border:0;
@@ -15,7 +14,7 @@
 #document-reader h2 {position:absolute;margin:0;color:#514a3c;font:bold max(13px,calc(var(--doc-u)*13))/1.25 Verdana,sans-serif}
 #document-reader .doc-page {
   position:absolute;top:calc(var(--doc-u)*47);width:calc(var(--doc-u)*270);height:calc(var(--doc-u)*268);box-sizing:border-box;
-  overflow:hidden auto;overscroll-behavior:contain;overflow-wrap:break-word;outline:none;scrollbar-width:thin;scrollbar-color:#8a7a58 transparent;
+  overflow:hidden auto;overscroll-behavior:contain;overflow-wrap:break-word;outline:none;--scroll-rail:#8a7a5830;--scroll-thumb:#8a7a58;--scroll-grip:#6d5f42;
 }
 #document-reader .doc-page {left:calc(var(--doc-u)*94)}
 #document-reader .doc-page+.doc-page {left:calc(var(--doc-u)*391)}
@@ -56,7 +55,6 @@
   left:calc(var(--doc-u)*651);top:calc(var(--doc-u)*315);width:calc(var(--doc-u)*26);height:calc(var(--doc-u)*34);
   background-image:url("/converted/documents/next.webp");
 }
-/* Le coin dessiné est petit : la zone de clic déborde un peu. */
 #document-reader :is(.doc-previous,.doc-next)::after {content:"";position:absolute;inset:-.7em}
 #document-reader :is(.doc-previous,.doc-next):hover {filter:brightness(1.08)}
 #document-reader :is(.doc-previous,.doc-next):active {filter:brightness(.8)}
@@ -91,7 +89,6 @@
 #document-reader[data-type^=roadsign] .doc-close {left:calc(var(--doc-u)*622);top:calc(var(--doc-u)*108)}
 #document-reader[data-type=roadsignright] .doc-close {left:calc(var(--doc-u)*120)}
 
-/* Petit écran : la page de droite du livre, agrandie, avec les commandes sur la tranche. */
 #document-reader[data-single] {background:#1c0b04;font-size:15px}
 #document-reader[data-single] .doc-art {background-size:223.5% 111.3%;background-position:92.7% 50%}
 #document-reader[data-single] .doc-page {inset:5% 14% 21% 5%;width:auto;height:auto}

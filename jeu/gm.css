@@ -1,4 +1,3 @@
-/* Le mode GM n'ajoute aucun style aux commandes du joueur. */
 #vekah-gm {
   --titre:#514a3c; --fenetre:#d5cfaa; --case:#beb998; --bord:#4e4028;
   --orange:linear-gradient(#ffbd77,#ff7c15 12%,#fa6000 50%,#f45c00 51%,#bf4700 95%,#a23c01);
@@ -19,7 +18,6 @@
   width:min(1040px * var(--gm-scale),100%); height:min(724px * var(--gm-scale),100% - 14px);
   margin:0; overflow-wrap:anywhere; isolation:isolate;
 }
-/* Agrandir aussi les petits textes des onglets. Le cadre déplacé reste en pixels écran. */
 @media (min-width:860px) and (min-height:640px) {
   #vekah-gm .gm-frame:not(.gm-folded) { --gm-scale:1.14; }
   #vekah-gm .gm-frame:not(.gm-folded) > * { zoom:var(--gm-scale); }
@@ -133,6 +131,40 @@
   position:sticky; bottom:-7px; padding:5px 0; background:var(--fenetre);
   box-shadow:0 -1px #948869,0 6px var(--fenetre);
 }
+#vekah-gm .gm-jobs-bar strong { margin-right:auto; }
+@media (max-width:560px) { #vekah-gm .gm-jobs-bar strong { flex:1 0 100%; } }
+#vekah-gm .gm-jobs h4 { color:var(--titre); font-size:13px; }
+#vekah-gm .gm-job-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(270px,1fr)); gap:5px; }
+#vekah-gm .gm-job {
+  display:grid; grid-template:auto auto / 34px minmax(0,1fr) 38px 58px; align-items:center; gap:0 5px;
+  padding:4px 5px; background:#ebe5c7; border-radius:7px;
+}
+#vekah-gm .gm-job-icon { grid-area:1/1/3/2; width:34px; height:34px; border-radius:6px; background:var(--case); }
+#vekah-gm .gm-job-icon img { display:block; width:100%; height:100%; object-fit:contain; }
+#vekah-gm .gm-job-name { grid-area:1/2/2/4; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-size:12px; }
+#vekah-gm .gm-job-gauge {
+  grid-area:2/2; width:100%; min-width:0; min-height:18px; height:18px; padding:0; border:none; background:none;
+  accent-color:#e85b00; cursor:pointer; touch-action:pan-y;
+}
+#vekah-gm .gm-job-level {
+  grid-area:2/3; width:38px; min-height:22px; height:22px; padding:0; border-width:1px; text-align:center; font-weight:bold;
+  font-variant-numeric:tabular-nums; appearance:textfield;
+}
+#vekah-gm .gm-job-level::-webkit-inner-spin-button { appearance:none; margin:0; }
+#vekah-gm .gm-job-level:invalid { outline:2px solid #aa3710; }
+#vekah-gm .gm-job-full .gm-job-gauge { accent-color:#6d9a22; }
+#vekah-gm .gm-job-full .gm-job-level { color:#425621; }
+#vekah-gm .gm-job button { grid-area:1/4/3/5; padding-inline:4px; white-space:nowrap; }
+#vekah-gm .gm-job[data-job="0"] { grid-template-columns:minmax(0,1fr) 38px 58px; background:#d6d0ae; }
+#vekah-gm .gm-job[data-job="0"] .gm-job-icon { display:none; }
+#vekah-gm .gm-job[data-job="0"] .gm-job-name { grid-area:1/1/2/3; }
+#vekah-gm .gm-job[data-job="0"] .gm-job-gauge { grid-area:2/1; }
+#vekah-gm .gm-job[data-job="0"] .gm-job-level { grid-area:2/2; }
+#vekah-gm .gm-job[data-job="0"] button { grid-area:1/3/3/4; }
+@media (pointer:coarse) {
+  #vekah-gm .gm-job-gauge { min-height:28px; height:28px; }
+  #vekah-gm .gm-job-level { min-height:30px; height:30px; padding:0; }
+}
 #vekah-gm .gm-equipment { font-weight:bold; }
 #vekah-gm .gm-equipment select { flex:1; font-weight:normal; }
 #vekah-gm .gm-bonuses { gap:3px 8px; }
@@ -144,6 +176,27 @@
 #vekah-gm .gm-stat input { min-height:28px; width:100%; padding:2px 3px; border-width:1px; text-align:center; }
 #vekah-gm .gm-stat output { text-align:right; font-size:12px; font-weight:bold; color:#425621; }
 #vekah-gm .gm-stat input:invalid { outline:2px solid #aa3710; }
+#vekah-gm .gm-sheet { grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) 54px; min-height:32px; }
+#vekah-gm .gm-sheet select { min-height:28px; padding:2px 3px; border-width:1px; grid-column:2/4; width:100%; }
+#vekah-gm .gm-sheet > button:only-of-type:last-child:nth-child(2) { grid-column:2/4; }
+#vekah-gm .gm-sheet button { padding-inline:4px; }
+#vekah-gm .gm-sheet input { font-variant-numeric:tabular-nums; font-weight:bold; }
+#vekah-gm .gm-hold { display:flex; align-items:center; gap:6px; font-weight:bold; cursor:pointer; }
+#vekah-gm .gm-hold input { width:18px; min-height:18px; height:18px; margin:0; accent-color:#e85b00; }
+#vekah-gm .gm-power-footer .gm-hold span { margin:0; }
+#vekah-gm .gm-commands { flex:1 0 auto; align-content:start; }
+#vekah-gm .gm-command-list { display:grid; gap:4px; }
+#vekah-gm .gm-command {
+  display:flex; align-items:center; flex-wrap:wrap; gap:5px; padding:5px 7px; background:#ebe5c7; border-radius:6px;
+}
+#vekah-gm .gm-command-text { flex:1 1 260px; display:grid; gap:1px; }
+#vekah-gm .gm-command-text span { font-size:11px; }
+#vekah-gm .gm-command input { flex:0 1 128px; width:128px; min-height:28px; padding:2px 6px; border-width:1px; }
+#vekah-gm .gm-command-output {
+  position:sticky; top:0; z-index:1; max-height:190px; overflow:auto; padding:7px 9px; border-radius:7px;
+  background:#3b3529; color:#f2ebcd; font-size:12px; white-space:pre-wrap; user-select:text; -webkit-user-select:text;
+}
+#vekah-gm .gm-command-output b { color:#ffc56e; }
 #vekah-gm .gm-search input { width:auto; flex:1; }
 #vekah-gm .gm-results { display:grid; gap:4px; }
 #vekah-gm .gm-results:empty, #vekah-gm .gm-paging:empty { display:none; }
@@ -204,7 +257,6 @@
   #vekah-gm .gm-brushes { grid-template-columns:repeat(auto-fit,minmax(110px,1fr)); }
 }
 
-/* Grimoire et bestiaire : feuillet de gauche et fiche du rang choisi. */
 #vekah-gm .gm-book { display:grid; grid-template-columns:42fr 58fr; gap:10px; height:clamp(345px,100dvh - 234px,475px); }
 #vekah-gm .gm-book-list { min-height:0; display:flex; flex-direction:column; gap:7px; }
 #vekah-gm .gm-book-list form { flex-wrap:nowrap; }
@@ -279,7 +331,6 @@
   #vekah-gm .gm-book-head > div { flex:1; }
 }
 
-/* Onglet Gladiadéfi (gm-gladiadefi.js). Les couleurs des cartes sont celles du combat. */
 #vekah-gm .gm-duel-teams { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:9px; }
 #vekah-gm .gm-duel-teams > div { display:grid; gap:4px; align-content:start; }
 #vekah-gm .gm-duel-slot { display:flex; align-items:center; justify-content:space-between; width:100%; min-height:40px;
@@ -302,7 +353,6 @@
 #vekah-gm .gm-rarity-2 { background:#5e4c81; }
 #vekah-gm .gm-rarity-3 { background:#a65c00; }
 
-/* Sur le terrain tactile le bouton Ouvrir suffit pour retrouver tous les outils. */
 html.touch-game #vekah-gm .gm-folded .gm-identity,
 html.touch-game #vekah-gm .gm-folded .gm-hand-start,
 html.touch-game #vekah-gm .gm-folded .gm-exit {display:none;}
@@ -311,7 +361,6 @@ html.touch-game #vekah-gm .gm-folded .gm-handle {gap:4px;min-height:40px;padding
 html.touch-game #vekah-gm .gm-folded {border-width:2px;}
 html.touch-game #vekah-gm .gm-folded .gm-fold {min-height:38px;min-width:76px;}
 
-/* Téléportation GM. Seuls les résultats et la carte occupent la hauteur restante. */
 #vekah-gm .gm-tabs .gm-travel-tab { flex:1.55; }
 #vekah-gm .gm-pane > .gm-destinations { flex:1; min-height:360px; }
 #vekah-gm .gm-destinations > :is(h3,.gm-row) { flex-shrink:0; }
@@ -371,15 +420,14 @@ html.touch-game #vekah-gm .gm-folded .gm-fold {min-height:38px;min-width:76px;}
   #vekah-gm .gm-tabs button, #vekah-gm .gm-tabs .gm-travel-tab { flex:1 1 23%; }
 }
 
-/* L’écu reste accolé à Héros. Le compteur de joueurs reste au bord du bandeau. */
 #heroes-open:has(+ #gm-admin-open) {margin-right:0}
 #gm-admin-open {
   flex:none; display:inline-flex; align-items:center; justify-content:center; position:relative;
-  box-sizing:border-box; margin:0 auto 0 .35em; padding:0 .27em; height:1.48em; border-radius:1em;
-  border:1px solid #e0c480; background:linear-gradient(#72644a,#473e2b); cursor:pointer; font:inherit;
+  box-sizing:border-box; margin:0 auto 0 .35em; padding:0; height:1.48em;
+  border:0; background:none; cursor:pointer; font:inherit;
 }
-#gm-admin-open svg {display:block; width:1.2em; height:1.2em}
-#gm-admin-open:is(:hover,:focus-visible) {background:#884513;border-color:white}
+#gm-admin-open svg {display:block; width:1.48em; height:1.48em}
+#gm-admin-open:is(:hover,:focus-visible) {filter:brightness(1.2)}
 #gm-admin-open.gm-unread::after {content:'';position:absolute;top:-2px;right:-2px;background:#ca2d12;border:1px solid white;border-radius:50%;width:.5em;height:.5em}
 #vekah-gm .gm-tabs .gm-reports-tab {flex:1.6}
 #vekah-gm .gm-tabs button {white-space:nowrap}
@@ -391,7 +439,6 @@ html.touch-game #vekah-gm .gm-folded .gm-fold {min-height:38px;min-width:76px;}
   padding:14px; width:min(395px,100vw - 20px); max-height:calc(100dvh - 24px); overflow:auto; overflow-wrap:anywhere;
 }
 .gm-vigie-toast {top:max(12px,env(safe-area-inset-top)); right:max(12px,env(safe-area-inset-right));z-index:72; text-align:left}
-/* Panneau ouvert : la bulle passe en bas, elle couvrait les onglets. */
 body:has(#vekah-gm) .gm-vigie-toast {top:auto; bottom:max(12px,env(safe-area-inset-bottom))}
 .gm-vigie-toast h3 {margin:-14px -14px 12px; background:#514a3c;color:#fff1c1;font:bold 14px Verdana;padding:9px 14px}
 .gm-vigie-confirm::backdrop {background:#24150570}

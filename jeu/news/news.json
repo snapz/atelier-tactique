@@ -1,6 +1,945 @@
 {
   "news": [
     {
+      "title": "Puissance Sylvestre protège mieux",
+      "date": "25/12/2026",
+      "lines": [
+        "Sous Puissance Sylvestre, les coups qui retirent un pourcentage de la vie de l’attaquant sont réduits comme les autres. Ils traversaient l’arbre.",
+        "L’arbre arrête aussi les poisons, y compris Vent Empoisonné et Tremblement que tu as lancés sur toi. Ils te blessaient encore.",
+        "L’arbre protège, mais ne te rend plus de vie à chaque tour.",
+        "L’aperçu des dégâts suit la même règle.",
+        "Si un tacle bloque ton déplacement, le sort que tu avais enchaîné derrière ne part pas, mais ton tour ne se termine plus tout seul. Un message te prévient."
+      ]
+    },
+    {
+      "title": "Les équipements rapides gardent toute ta tenue",
+      "date": "25/12/2026",
+      "monde": "hakef",
+      "lines": [
+        "L’équipement rapide garde aussi les objets pris au catalogue de test, familier compris. Un clic sur « Équiper » te les remet.",
+        "Ranger un objet à la main ne casse plus la tenue qui le contient, même si tu en as un autre identique dans ton sac.",
+        "Pour une tenue déjà enregistrée sans ses objets du catalogue, enregistre-la une fois de plus."
+      ]
+    },
+    {
+      "title": "Les cartes à collectionner de Rétro",
+      "date": "24/12/2026",
+      "monde": "hakef",
+      "lines": [
+        "Beaucoup de monstres peuvent laisser un paquet de cartes. Double-clique dessus dans ton sac, onglet Cartes, et tu reçois une carte de leur famille.",
+        "Il y a 464 cartes à trouver, et autant de brillantes. Ton classeur est déjà dans ton sac, onglet Objets de quête, et il est commun aux personnages de ton compte. Pour y coller une carte, double-clique dessus.",
+        "À la Foire du Trool, en [-9,-37], la table magique transforme trois cartes pareilles en une brillante, ou deux si tu l’as déjà collée. Le concasseur détruit tes doublons et rend parfois un paquet à la place.",
+        "Lainu Prof t’attend près des machines avec une quête, et Grizmine joue aussi aux cartes dans sa taverne.",
+        "Clique sur un joueur pour voir sa collection, ou passe par ta liste d’amis et ta guilde. Les cartes s’échangent et se vendent en mode marchand."
+      ]
+    },
+    {
+      "title": "Les butins aux taux de Rétro, niveau par niveau",
+      "date": "24/12/2026",
+      "monde": "hakef",
+      "lines": [
+        "Les butins suivent maintenant l’encyclopédie du client Rétro. Le taux dépend du niveau du monstre : un Bouftou de niveau 3 laisse sa laine 60 fois sur 100, un Bouftou de niveau 15, 80 fois.",
+        "Jusqu’ici, tous les niveaux avaient le taux du plus haut. Les petits monstres donnent donc un peu moins.",
+        "Les archimonstres ont le vrai butin de Rétro, et quelques objets oubliés reviennent, comme la Peau de Don Duss Ang. L’encyclopédie du jeu affiche les bons taux.",
+        "Un objet de quête que Rétro réserve à sa quête ne tombe que si tu la fais, et jamais en trop. Les 32 dents de bouftou des deux dentistes tombent enfin."
+      ]
+    },
+    {
+      "title": "La forgemagie de Rétro arrive sur Hakef",
+      "date": "24/12/2026",
+      "monde": "hakef",
+      "lines": [
+        "Mêmes chances, mêmes poids de runes, même magie résiduelle et mêmes pertes que sur Dofus Rétro. Une ligne qui dépasse son maximum ou un bonus ajouté paie d’abord quand une rune échoue, comme là-bas.",
+        "Une petite rune ne passe presque plus quand le bonus dépasse une vingtaine de fois ce qu’elle donne : prends alors une Pa ou une Ra. Ratée, elle n’est pas plus dangereuse que les petites runes qu’elle remplace.",
+        "La fenêtre est celle de Rétro : pose ton objet et ta pile de runes, puis « Fusionner une fois » ou « Fusionner tout ». Les bonus ajoutés s’affichent en bleu, les jets au-dessus du maximum en gras.",
+        "Passe la souris sur un objet : une bulle donne son niveau et ses jets. Dans ton inventaire aussi, un bonus ajouté ou un jet au-dessus du maximum ressort, malus allégés compris.",
+        "À la forge, au concasseur et devant la liste des artisans, les personnages de la carte s’effacent, comme sur Rétro. Pour les garder, décoche « Dissimuler les joueurs en ouvrant certaines interfaces » dans les options.",
+        "Une forgemagie s’apprend quand son métier de base atteint le niveau 65, sans outil à acheter. Si tu l’avais déjà commencée, ton expérience t’attend.",
+        "Forge pour un autre joueur : passe en mode public près d’un atelier. Ton client te confie son objet, ses runes et ton salaire, et il regarde chaque essai.",
+        "Potions d’élément, réparation des armes éthérées et Rune de Signature passent par la même fenêtre.",
+        "Concasseur : la fenêtre de Rétro aussi. Double-clique pour poser un objet. Pour en poser plusieurs, choisis-les avec Ctrl, puis fais Ctrl + double-clic sur l’un d’eux. Les runes obtenues suivent les taux relevés sur Rétro.",
+        "La magie résiduelle déjà accumulée sur tes objets repart de zéro avec cette mise à jour."
+      ]
+    },
+    {
+      "title": "Les métiers, les récoltes et les ateliers de Rétro sur Hakef",
+      "date": "24/12/2026",
+      "monde": "hakef",
+      "lines": [
+        "Les ateliers ont la fenêtre de Rétro : pose tes ingrédients ou clique sur une recette, choisis la quantité, et arrête la série quand tu veux.",
+        "Un atelier s’anime dès que quelqu’un l’ouvre : une petite créature fait tourner la scie, le marteau frappe l’enclume, la lampe du bijoutier s’allume. Tu vois d’un coup d’œil qui travaille.",
+        "À deux, ton client apporte les ingrédients et te paie en kamas, avec une prime si l’objet est réussi. Toi, tu ne fournis que la Rune de Signature. Pour lui écrire, « Message privé » ouvre une petite fenêtre devant l’atelier.",
+        "242 recettes affichées n’étaient pas les bonnes : la Klebik demande 6 Cuivre, pas 9. Elles sont toutes corrigées.",
+        "Dix équipements sortaient de l’atelier avec de mauvais jets, dont l’Ilyzanneau, L’Arc Adie et l’Amulette de Qu’Tan : les nouveaux ont ceux de Rétro.",
+        "Bifstèque de Démon, Entrecôtes d’Ange et Carpe vapeur **** te rendent enfin tout ce que leur fiche annonce.",
+        "Le livre affiche les recettes connues de Rétro. Ses recettes secrètes marchent aussi, et vingt-six de plus t’attendent : pose tes ingrédients et essaie. L’une d’elles te change en wabbit.",
+        "Les vieux objets d’élevage en bois, en cuir et en plume ne se fabriquent plus, comme sur Rétro depuis la 1.50. Le Bricoleur fabrique les nouveaux à la place.",
+        "Deux nouveaux filets de capture chez le Bricoleur : 20 % de chances au niveau 80 et 40 % au niveau 120, contre 10 % pour le filet simple.",
+        "« Mes métiers », la « Liste des artisans » et la fiche d’un artisan reprennent les fenêtres de Rétro. « Localiser » tourne ta boussole vers lui.",
+        "Clic droit sur un objet, dans ton sac, à la banque, en boutique ou à l’hôtel de vente : « Recettes associées » montre comment le fabriquer et ce qu’il permet de faire. Dans une recette, le clic droit sur un ingrédient mène aussi aux monstres qui le donnent.",
+        "Clic droit sur un atelier : il s’ouvre directement sur ton métier. Et une recette collée dans la discussion donne un lien vers chaque objet : un clic ouvre sa fiche.",
+        "Double-clique sur la rune de ton métier pour entrer dans la liste des artisans : elle ne s’use pas, et un second double-clic t’en retire. Ta position ne s’y lit que dans un atelier.",
+        "Le Mineur peut réunir les runes de métier : une seule Rune du Forgeur vaut pour six métiers, et la Rune du Labeur pour tous.",
+        "Récolte : chaque ressource reprend sa durée et son expérience de Rétro. Au niveau 100, l’or demande 4 secondes, l’ébène 6 et l’orme 10. Dès le Bombu, les bois rapportent un peu moins d’expérience qu’avant.",
+        "Au niveau 100, les cinq ressources en plus comptent aussi pour les plus grosses récoltes : 6 à 27 Fer au lieu de 6 à 22, 6 à 9 Bois d’Orme au lieu de toujours 6.",
+        "Pêche : une prise peut manquer, surtout avant le niveau 30, sauf les pichons. Chaque banc a son poisson le plus courant, et les gros poissons et les géants rapportent plus d’expérience.",
+        "Les protecteurs de ressources arrivent dès le niveau 20 du métier, mais bien moins souvent, et leur niveau suit celui de ton personnage. Ton groupe peut te rejoindre par l’épée. En récoltant, tu peux aussi tomber sur une rareté : un épi magique comme le Blé d’Or, ou une pierre précieuse dans une mine.",
+        "Comme sur Rétro, ton personnage reste sur place jusqu’à la fin d’une récolte : un clic ailleurs ne l’interrompt plus. Tu peux toujours cliquer sur d’autres ressources pour les ajouter à ta liste, puits et patates compris.",
+        "Un combat ou une téléportation en pleine récolte ne bloque plus ton personnage ni la ressource. En combat, le quadrillage reste bien affiché, et ce qui était coupé le reste après.",
+        "Les ressources tombent et repoussent sous tes yeux comme sur Rétro : l’arbre s’abat, le filon éclate, le blé est fauché. À la pêche, ton flotteur danse sur l’eau et ton personnage ramène sa canne.",
+        "La nuit aussi, le blé se couche bien sous la faux.",
+        "Une ressource déjà coupée à ton arrivée montre sa souche. Un tas de patates ramassé ne laisse que quelques patates à terre, puis un nouveau tombe d’en haut. Vide, il ne se clique plus, comme le puits : attends qu’il se remplisse.",
+        "Pods : comme sur Rétro, tes six métiers les plus hauts comptent, avec 5 pods par niveau et 1 000 de plus au niveau 100.",
+        "Vingt-deux succès de Rétro à débloquer : objets fabriqués, commandes, runes fusionnées et concassées, récoltes et protecteurs vaincus.",
+        "Garde Y appuyé : une ressource qui repousse s’éclaire tout de suite.",
+        "Sur un téléphone couché, la forge, le concasseur et la liste des artisans s’écrivent plus gros, et leurs boutons se touchent sans viser."
+      ]
+    },
+    {
+      "title": "Barre du bas et discussion",
+      "date": "24/12/2026",
+      "lines": [
+        "Téléphone : touche deux icônes voisines de la barre du bas coup sur coup, la seconde répond aussi.",
+        "Téléphone : quand une question s’affiche (défi, échange, demande d’un artisan), la place de la discussion garde sa couleur, sans trou noir ni bout de carte qui dépasse.",
+        "iPhone et iPad : en combat, retouche l’étoile des sorts pour les voir tous en grand.",
+        "Deux exemplaires du même objet, choisis ensemble dans ton sac puis insérés dans la discussion, gardent chacun leur lien.",
+        "Pendant un échange, citer l’objet de l’autre joueur ne montre plus le tien à sa place."
+      ]
+    },
+    {
+      "title": "Écris tranquille, joue sans perdre un clic",
+      "date": "24/12/2026",
+      "lines": [
+        "Un message avec deux fois « où », comme « Tu es où ? Je ne sais pas où aller », s’affiche enfin. Avant, il disparaissait sans rien dire.",
+        "Tu écris dans le chat et quelqu’un t’invite, te défie ou te propose un échange : ta phrase continue. Avant, la barre d’espace répondait à ta place. Pareil à la fin d’un combat.",
+        "Le bouton Retour du navigateur, de la souris ou du téléphone ne quitte plus la partie : il ferme la fenêtre ouverte, ou ouvre le menu.",
+        "Double-clique sans crainte sur « Attaquer » ou « Y aller à pied » : le second clic ne te fait plus partir ailleurs.",
+        "Un clic de trop en choisissant ton serveur n’ouvre plus l’inscription ni « Mot de passe oublié » par-dessus tes personnages.",
+        "Appuyer deux fois sur Échap dans la liste des serveurs ne bloque plus l’écran de connexion.",
+        "Un double clic sur un cadeau ne donne plus aussi le suivant au même personnage.",
+        "Le menu d’une ressource se ferme quand un combat commence, et tes raccourcis répondent encore après une case cochée dans « Mes métiers ».",
+        "Pendant un échange, ton sac et tes sorts s’ouvrent devant, et Échap les ferme en premier. « Ta monture » ne cache plus l’échange.",
+        "Kolizéum et tournois : l’alerte de match passe devant toutes les fenêtres, même les Options et le menu principal, et tu réponds sans rien fermer. En 2 contre 2, un bouton cherche seul, l’autre avec ton groupe.",
+        "Quand beaucoup de joueurs marchent au même endroit, le jeu reste fluide.",
+        "Nouvelles commandes du chat, comme sur Rétro : /me salue, /pense, /roll 2d6 pour lancer des dés, /invite, /f, /ignore, /whois, /away, /time, /clear… Tape /help pour la liste.",
+        "Guilde : quand un membre arrive ou part, la fenêtre de guilde te le dit et sa liste se met à jour toute seule.",
+        "Entrée valide la quantité chez un marchand et le prix de ton lot à l’hôtel de vente.",
+        "Atelier : Échap le ferme toujours, et les flèches de page du catalogue restent visibles.",
+        "Les épées de combat reprennent celles de Rétro : une épée différente te montre qu’un membre de ton groupe y est.",
+        "Dans le chat, « <3 » arrive enfin entier.",
+        "Un joueur t’insulte ou triche ? Clique dessus, puis « Signaler » : choisis une raison, joins la discussion si tu veux, et l’équipe le voit tout de suite."
+      ]
+    },
+    {
+      "title": "Combat : tes protections comme sur Rétro",
+      "date": "24/12/2026",
+      "lines": [
+        "Tes résistances fixes et tes armures se retirent avant tes résistances en %, comme sur Rétro : 200 dégâts Feu sur 30 fixe et 30 % font 119 au lieu de 110. L’aperçu au survol et l’onglet Dégâts de l’atelier suivent.",
+        "Un poison déjà posé traverse Immunité, Trêve et les armures du Féca. Seuls tes résistances en % et ton équipement le réduisent. Contre ne le renvoie plus et Chance d’Écaflip ne le transforme plus en soin.",
+        "Quand un coup t’est renvoyé, tes résistances le réduisent. Avec 20 de renvoi, 10 fixe et 10 %, tu perds 7 PV au lieu de 20.",
+        "Quand un lanceur meurt, ses effets disparaissent aussi à l’écran : un allié qu’il avait rendu invisible réapparaît tout de suite.",
+        "Une très forte poussée contre un obstacle fait ses vrais dégâts : jusqu’à 400 pour 10 cases bloquées au niveau 200, au lieu de 211 au plus.",
+        "Retirer des PA ou des PM à une invocation marche mieux : sa sagesse comptait deux fois dans son esquive. Un Dopeul de rang 6 passe de 92 % à 47 %, comme sur Rétro.",
+        "Le Double du Sram ne se trahit plus au survol : mêmes esquives et même barre de vie que son maître.",
+        "Un sort ou une arme qui ne part pas te dit pourquoi : les PA que tu as et ceux qu’il te faut, la relance, ou le nombre de lancers déjà atteint.",
+        "Ta fiche de caractéristiques affiche tes bonus et malus dès le lancer du sort et au début de ton tour.",
+        "Résumé du combat : les dégâts renvoyés ont la couleur de leur élément et sont comptés pour celui qui les renvoie.",
+        "Si un joueur perd la connexion pendant le placement, les autres sont prévenus.",
+        "Coopération sur un allié ou Transposition sur un adversaire : le sort est refusé, avec la raison, et tes PA restent."
+      ]
+    },
+    {
+      "title": "Sorts, tenues et sac : tout suit",
+      "date": "24/12/2026",
+      "lines": [
+        "Ta monture s’arrête de manger quand son énergie est pleine : le reste des poissons reste dans ton sac.",
+        "Gueule de Bois, Poing Enflammé et les autres sorts au contact à portée modifiable ne touchent plus à 2 cases sans bonus de portée, comme sur Rétro.",
+        "Dans la fiche d’un sort, « Avec mes stats » marche aussi pour le Bellaphone, coups critiques compris, et pour l’explosion des bombes du Roublard.",
+        "Caractéristiques avancées : tes bonus aux soins et aux pièges sont chacun à leur ligne. Les soins s’affichaient à la place des pièges.",
+        "Le volume de tes bruits de pas est gardé sur ton compte : tu le retrouves sur tous tes appareils.",
+        "Sur Hakef, tes tenues d’« Équipement rapide » et tes favoris du sac te suivent d’un ordinateur à l’autre, pour chacun de tes personnages. Ce que tu avais enregistré est repris à ta première connexion depuis chaque navigateur, et tout est réuni.",
+        "Quand tu changes de build ou de tenue, plus de message rouge sur ton ancienne arme, et l’arme que tu gardes reste en main. Si une arme ne te convient plus, ta fiche se met à jour tout de suite.",
+        "Tu peux te connecter même pendant la sauvegarde du monde, et le message ne dit plus le contraire. Un souci de lecture à la connexion d’un joueur ne coupe plus le serveur pour tout le monde."
+      ]
+    },
+    {
+      "title": "Hakef : familiers, récoltes et PNJ",
+      "date": "24/12/2026",
+      "monde": "hakef",
+      "lines": [
+        "Ton Glouton et ton El Palador grandissent enfin en dévorant des âmes : jusqu’à 1 000 pods pour l’un, 20 % de résistance par élément pour l’autre. En échange, ils perdent leur ancien bonus (+1 PA ou +1 PM, et les dommages), même si tu en avais déjà un.",
+        "Le Marcassin, les Bouloutes, le Miniminotot, la Dragoune Noire, la Vampyrette et le Tofoudre comptent les bons monstres.",
+        "Le Shigekax Citron rend ses 100 points d’énergie et ne remplace plus ton bonbon en cours.",
+        "Un maître de métier ne te répète plus que tous les métiers sont disponibles : il le dit une fois, quand tu lui en parles.",
+        "Lainu Prof ne porte plus de « ! » une fois sa quête prise.",
+        "Puits et tas de patates suivent la règle des récoltes : sac trop lourd, rien ne se ramasse et la ressource t’attend.",
+        "Le vendeur de la Foire du Trool et le PNJ qui te rend neutre te disent quand il te manque des kamas. À la foire, ton ticket du jour suffit, même la bourse vide.",
+        "Le Gladiatroc annonce ses vrais prix : 2, 4, 6 et 8 médailles du Gladiatrool, et un familier pour le dernier lot.",
+        "Quand un de tes héros ne peut pas rejoindre le combat, le jeu te dit lequel et pourquoi.",
+        "Canopée du Kimbo : quand tu bats le Kimbo, tu reçois sa relique, comme les autres vainqueurs de ton équipe.",
+        "Trois bords de carte qui répondaient « Passage indisponible » te laissent enfin passer, en [-8,18], [1,8] et [13,0].",
+        "Blitzkrieg : un monstre blessé par une poussée ou un mur de bombes compte aussi, et le message nomme le bon joueur.",
+        "Un certificat de dragodinde te dit où le déposer : à l’étable d’un enclos.",
+        "Temples : si tu as déjà battu le Dopeul du jour, le maître te dit de revenir demain."
+      ]
+    },
+    {
+      "title": "Kelav : bords de carte et profil",
+      "date": "24/12/2026",
+      "monde": "kelav",
+      "lines": [
+        "31 bords de carte qui te bloquaient ou te posaient dans un mur mènent maintenant sur une vraie case.",
+        "Ton personnage tout juste créé apparaît tout de suite dans l’onglet Personnages, sans te reconnecter.",
+        "Ton profil affiche les mêmes nombres que ta fiche : prospection, invocations, PA, PM, esquives et résistances, malus compris.",
+        "Glisser un objet du sac sur la carte te dit que rien ne se jette au sol sur Kelav.",
+        "Le Chaferfu, le Chaton, les Dopeuls et dix panoplies ont maintenant leurs valeurs de Rétro.",
+        "Le Glouton donne des pods et l’El Palador des résistances, comme sur Rétro. Ils n’ont plus leur +1 PA et leur +1 PM."
+      ]
+    },
+    {
+      "title": "Le site et l’Œil d’Énutrof",
+      "date": "24/12/2026",
+      "lines": [
+        "Classements : le bouton Retour annule ton dernier filtre ou te ramène à la page d’avant. Sur Kelav il quittait le classement, et sur Hakef il pouvait sauter une page. Sur Hakef, changer de classe ou de métier garde aussi le nom que tu as tapé.",
+        "Si tu partages le lien d’un profil qui n’existe pas, l’aperçu ne fait plus croire que ce joueur existe.",
+        "L’Œil d’Énutrof : sur la fiche d’une ressource, les prix pour 10 et pour 100 sont annoncés pour ce qu’ils sont, le prix habituel multiplié. Un vrai lot peut partir plus cher ou moins cher.",
+        "L’Œil d’Énutrof : sur la carte, les noms de zones ne passent plus sous la légende. La courbe des prix d’un objet récent s’arrête bien à aujourd’hui, au lieu d’aller quatre jours trop loin.",
+        "Classement de Hakef, onglet Classes : la colonne « Joueurs » s’appelle « Persos », car elle compte les personnages de chaque classe.",
+        "Une soixantaine de monstres retrouvent leurs accents sur le site."
+      ]
+    },
+    {
+      "title": "Toutes les cartes se raccordent",
+      "date": "24/12/2026",
+      "lines": [
+        "Sur tous les mondes, le décor continue d’une carte à l’autre. L’herbe, les chemins, les rivières, les falaises et la lave ne s’arrêtent plus net au bord de l’écran.",
+        "Tu vois les mêmes arbres, les mêmes maisons et les mêmes rochers des deux côtés d’un passage, au même endroit.",
+        "Un arbre de la carte voisine ne se pose plus sur un toit.",
+        "Les plages, les ponts, les remparts de Brâkmar, les falaises de Pandala et l’entrée des forêts sombres ont été repris un par un.",
+        "Les ombres et les rayons de soleil passent le bord avec toi au lieu de changer d’un coup.",
+        "Là où aucune carte ne suit, un vrai paysage remplace le reflet de la tienne."
+      ]
+    },
+    {
+      "title": "Les phénix gardent leurs couleurs la nuit",
+      "date": "24/12/2026",
+      "lines": [
+        "Sur tous les mondes, les ailes des phénix ne virent plus au blanc la nuit. Elles restent orange, sans bords en escalier.",
+        "La statue éclaire doucement l’herbe autour d’elle, comme celle d’Incarnam. Un fantôme la repère de plus loin."
+      ]
+    },
+    {
+      "title": "Un jeu plus fluide, surtout sur les petits PC",
+      "date": "24/12/2026",
+      "lines": [
+        "En combat, ton processeur travaille environ trois fois moins à chaque image. Le compte à rebours de ton tour lui prenait plus de temps que tout le reste du jeu.",
+        "Tu entres en combat sans long arrêt, et la nuit ou l’orage figent moins l’image quand ils arrivent.",
+        "Les places bien remplies, les champs de quête, la pluie et plusieurs donjons demandent aussi moins de calcul. Rien ne change à l’écran.",
+        "Ouvrir une fenêtre ou ta fiche recalcule aussi moins de choses. Sur Hakef, tous les filtres de quêtes de la carte du monde sont visibles."
+      ]
+    },
+    {
+      "title": "Ton reflet dans les flaques des égouts",
+      "date": "24/12/2026",
+      "lines": [
+        "Sur tous les mondes, l’eau des lieux fermés prend vie : égouts de Bonta et de Brâkmar, donjon des Rats, cale de l’Arche, bateaux, maisons de Sufokia, cryptes, caves et grottes. Tu te vois dedans, comme dehors après la pluie, et les monstres aussi.",
+        "Chaque pas dans une flaque y fait des ronds, en balade comme en combat.",
+        "Les flaques ne sont plus coupées net au bord d’une salle, et la paille, les tapis et les peaux restent secs."
+      ]
+    },
+    {
+      "title": "Tu sais ce qu’une quête rapporte avant de la prendre",
+      "date": "24/12/2026",
+      "monde": "hakef",
+      "lines": [
+        "Sur Hakef, chaque quête à prendre montre ses récompenses sous son niveau : XP, kamas et objets, chacun dans sa petite case.",
+        "Les grandes sommes s’écrivent en court, comme 10K5 pour 10 500. Passe la souris dessus pour voir la somme entière. Sur l’XP, ta barre de niveau montre aussi où la quête te mènerait.",
+        "Les missions de runes montrent la rune demandée et sa quantité.",
+        "La bulle des missions est plus étroite et cache moins la carte.",
+        "Le parchemin « Nouvelle quête » s’ouvre toujours au même endroit, en haut au centre."
+      ]
+    },
+    {
+      "title": "Tes transformations sont immédiates",
+      "date": "24/12/2026",
+      "lines": [
+        "Sur tous les mondes, le Sadida devient un arbre dès que son sort est lancé. Avant, il gardait son apparence une à deux secondes, le temps de finir son geste.",
+        "Pareil pour la Momification du Xélor. Tu deviens une momie tout de suite, et les bandelettes s’enroulent en un éclair."
+      ]
+    },
+    {
+      "title": "Cinq monstres jouent moins vite",
+      "date": "24/12/2026",
+      "monde": "hakef",
+      "lines": [
+        "Sur Hakef, la Momie Nova, le Dragoeuf Volant, la Moumoule, Oto Mustam et Fanstatik l’Étonnant ont moins d’initiative. Avec une bonne initiative, tu joues avant eux."
+      ]
+    },
+    {
+      "title": "Tes vrais points de vie au placement",
+      "date": "24/12/2026",
+      "monde": "hakef",
+      "lines": [
+        "Si tu entres blessé en combat, le cœur montre tes vrais points de vie dès le placement, pour toi comme pour tes héros. Il ne te croit plus en pleine forme."
+      ]
+    },
+    {
+      "title": "La Gardienne des Egouts et le Rat d’Hyoactif redeviennent rares",
+      "date": "24/12/2026",
+      "monde": "hakef",
+      "lines": [
+        "Sur Hakef, la Gardienne des Egouts ne traîne plus en permanence dans les égouts de Bonta. Elle passe de temps en temps, une seule à la fois, et repart si personne ne la bat.",
+        "Sur Hakef, le Rat d’Hyoactif n’est plus dans un groupe des égouts sur deux, mais dans un sur dix, à Bonta comme à Brâkmar. Il n’y en a jamais deux sur la même carte. Pour la quête « Les rats d’Hyoactif », change de carte jusqu’à en croiser un."
+      ]
+    },
+    {
+      "title": "Le combat se joue sur la vraie carte",
+      "date": "24/12/2026",
+      "lines": [
+        "Sur tous les mondes, le mode tactique pose ses carreaux directement sur la carte où tu te bats. Les arbres, l’eau, la lave et les murs du lieu restent autour de toi.",
+        "Les carreaux prennent la couleur du sol : herbe, sable, pierre ou neige. Il fait jour, nuit, il pleut ou il neige comme sur la carte.",
+        "La nuit, les carreaux sont plus vifs et plus lumineux que le décor. Sur les côtés, le terrain s’efface en fondu.",
+        "Les cases de départ sont d’une couleur unie, et il n’y a ni ombres du décor ni flaques de pluie sur le terrain pendant le combat.",
+        "Un muret bloque le passage et la ligne de vue. Un trou bloque le passage, mais tu peux viser par-dessus.",
+        "Le décor qui passait devant une case s’efface pendant le combat, puis revient à la fin.",
+        "Tu préfères l’ancien plateau ? Choisis « Rétro coloré », « Rétro gris » ou « Plateau Forever » dans Options → Affichage → Mode tactique."
+      ]
+    },
+    {
+      "title": "Ta barre d’énergie revient sur ta fiche",
+      "date": "24/12/2026",
+      "monde": "hakef",
+      "lines": [
+        "Sur Hakef, ta fiche de caractéristiques montre de nouveau ton énergie, juste au-dessus de l’expérience. Les résistances prennent un peu moins de place.",
+        "Chaque défaite contre des monstres te coûte de l’énergie. La barre devient rouge quand la prochaine te la prendrait toute.",
+        "À 0, tu meurs vraiment. Ton personnage devient une tombe, tu libères ton âme, puis ton fantôme rejoint un phénix pour revivre avec 1 000 points d’énergie.",
+        "Un fantôme ne peut plus manger de pain, prendre un zaap, récolter ni rejoindre un combat. Seul un phénix le ramène à la vie.",
+        "Quand tu meurs, la fenêtre s’ouvre au milieu de la carte avec un son, juste après le résultat du combat.",
+        "Une tombe ne bouge plus. Ni un pas, ni un zaap, ni une potion, ni un passeur : libère d’abord ton âme."
+      ]
+    },
+    {
+      "title": "Des « ! » et des « ? » qui s’animent",
+      "date": "24/12/2026",
+      "monde": "hakef",
+      "lines": [
+        "Sur Hakef, les « ! » et les « ? » au-dessus des PNJ prennent vie : ils surgissent, sautent, brillent et lancent quelques étincelles, dans une lueur de leur couleur. Une quête trop facile garde un signe gris, sans mouvement.",
+        "Le « ? » disparaît à l’instant où tu rends ta quête, au-dessus du PNJ comme sur les cartes.",
+        "Les cartes n’ont plus de « ? » transparent. Un « ? » s’affiche seulement quand tu as tout ce qu’il faut pour avancer.",
+        "Dans la bulle d’un PNJ, la réponse qui mène à une nouvelle quête porte son « ! » dès le premier dialogue, même s’il en reste plusieurs avant de la lancer."
+      ]
+    },
+    {
+      "title": "Un arbre coupé disparaît aussitôt",
+      "date": "24/12/2026",
+      "monde": "hakef",
+      "lines": [
+        "Sur Hakef, quand tu coupes un arbre, il tombe à l’instant et laisse sa souche. Avant, il pouvait rester debout tant que tu ne changeais pas de carte.",
+        "Pareil pour les minerais, les céréales, les fleurs et les poissons, que ce soit toi qui récoltes ou un autre joueur.",
+        "La nuit, les souches et les chaumes prennent les couleurs de la nuit, comme le reste du décor."
+      ]
+    },
+    {
+      "title": "Ta quête te montre quoi ramasser et à qui parler",
+      "date": "24/12/2026",
+      "monde": "hakef",
+      "lines": [
+        "Sur Hakef, les ressources que ta quête te demande brillent en bleu sur la carte, comme ses monstres : blé, lin, arbres, poissons, puits, tas de patates. La lueur s’éteint dès que tu en as assez.",
+        "Passe la souris sur l’une d’elles pour lire la quête et ton compte, par exemple « Blé 4 / 10 ».",
+        "Un « ? » jaune te montre à qui parler pour avancer ou finir ta quête : sur la mini-carte, sur la carte du monde et au-dessus de sa tête.",
+        "Le même « ? » marque dans la discussion la réponse qui fait avancer ta quête, « Poursuivre » compris. Il reste gris tant qu’il te manque quelque chose.",
+        "Sur les cartes, les zones de couleur servent seulement aux monstres à vaincre et aux ressources à récolter."
+      ]
+    },
+    {
+      "title": "Meurs pour de vrai avec Aymé",
+      "date": "24/12/2026",
+      "monde": "hakef",
+      "lines": [
+        "Sur Hakef, le sort d’Aymé Tairnaile te tue vraiment dans « Un décès temporaire ». Tu deviens une tombe, puis tu libères ton âme.",
+        "Ton personnage tombe avec l’animation et le cri de sa classe avant de laisser sa tombe.",
+        "Tu te relèves en fantôme dans le cimetière d’Incarnam. Marche jusqu’au phénix, en [1, 5], pour revenir à la vie, puis retourne voir Aymé.",
+        "Au phénix, une lumière divine descend du ciel et te ramène à la vie, avec son propre bruitage.",
+        "En fantôme, tu passes librement d’une carte à l’autre. La fenêtre du phénix ne s’affiche qu’une fois et se ferme avec sa croix.",
+        "Le bouton « Rejoindre le phénix » te guide depuis une autre carte, jusqu’à la statue.",
+        "Rapporte ensuite sa bière à Aymé dans « Restauration. » : il te rend toute l’énergie que tu as perdue.",
+        "Les tombes retrouvent leur dessin d’origine, et les fantômes flottent quand ils avancent, sans bruit de pas.",
+        "À la sélection des personnages, ton fantôme est aussi net que les autres, de face, de dos et quand il marche.",
+        "Vus de près, les monstres en marche n’ont plus de tache ronde sous les pieds, en plus de leur ombre."
+      ]
+    },
+    {
+      "title": "Les bruitages retrouvent leur mordant",
+      "date": "24/12/2026",
+      "lines": [
+        "Sur les deux mondes, les bruitages des monstres, des sorts et des coups sonnent comme dans le client d’origine, avec des aigus plus présents.",
+        "L’attaque de l’Arakne, celle des Scarafeuilles et la mort du Dragon Cochon sont celles qui y gagnent le plus."
+      ]
+    },
+    {
+      "title": "Récolte d’un clic droit",
+      "date": "24/12/2026",
+      "monde": "hakef",
+      "lines": [
+        "Sur Hakef, fais un clic droit sur une ressource et ton personnage part la récolter aussitôt, sans passer par le menu. Le clic gauche ouvre toujours le menu.",
+        "Enchaîne les clics droits sur plusieurs ressources et il les récolte dans l’ordre.",
+        "Le lin et le chanvre se fauchent ou se cueillent. Le clic droit reprend le métier de ta dernière récolte."
+      ]
+    },
+    {
+      "title": "Le Sac Animé joue seul",
+      "date": "24/12/2026",
+      "lines": [
+        "Le Sac Animé de l’Enutrof joue seul, comme le Cadran et l’Aiguille du Xélor. Il te protège, puis se met à l’abri.",
+        "Le Sac, le Cadran et l’Aiguille arrivent dans le bon sens, puis restent tournés vers leur dernière cible ou leur dernier pas, même si tu reviens dans le combat ou si tu le regardes."
+      ]
+    },
+    {
+      "title": "La pioche et la canne à pêche ont leur bruit",
+      "date": "24/12/2026",
+      "lines": [
+        "Quand tu mines, trois sons de pioche se relaient au hasard, un à chaque coup sur la roche.",
+        "Quand tu pêches, tu entends ta canne fouetter l’air au moment où tu lances ta ligne.",
+        "La nuit aussi, les arbres tremblent de nouveau sous la hache."
+      ]
+    },
+    {
+      "title": "Ta table d’alchimie prend vie",
+      "date": "24/12/2026",
+      "monde": "hakef",
+      "lines": [
+        "Sur Hakef, quand tu prépares des potions, tu entends ton Alchimiste travailler : quatre bruits différents, dans le désordre, avec une petite pause entre chacun.",
+        "Ils s’arrêtent dès que tu fermes l’atelier. En atelier à deux, celui qui prépare les entend aussi."
+      ]
+    },
+    {
+      "title": "D’abord ton XP, puis ton niveau",
+      "date": "24/12/2026",
+      "monde": "hakef",
+      "lines": [
+        "Dès que ton dernier adversaire tombe, le résultat s’ouvre presque aussitôt, sans que le jeu se fige.",
+        "À la fin d’un combat, ta barre d’XP monte sous tes yeux. Si elle va jusqu’au bout, elle s’illumine d’un coup et ta carte de niveau arrive aussitôt.",
+        "À côté de « XP gagnée », lis quelle part de ton niveau le combat t’a rapportée, par exemple « 4 % d’XP gagnée ».",
+        "Passe la souris sur l’icône des caractéristiques pour voir ton pourcentage d’expérience avant le prochain niveau.",
+        "Quand tu fermes la carte, la barre repart de zéro et te montre ce que tu as déjà gagné pour le niveau suivant.",
+        "Même un tout petit gain se voit dans la barre, surtout au début d’un niveau.",
+        "L’anneau autour de ton portrait ne se cache plus derrière le cœur. Expérience, métier, monture, pods ou énergie : tu vois où tu en es dès le début."
+      ]
+    },
+    {
+      "title": "Plus de cent quêtes à terminer pour de bon",
+      "date": "24/12/2026",
+      "monde": "hakef",
+      "lines": [
+        "Sur Hakef, cent six quêtes qui restaient bloquées en cours de route se jouent jusqu’à la récompense : Astrub, Amakna, les villages bworks, l’île des Wabbits, Pandala, Bonta et Brâkmar.",
+        "Si tu en as une en cours, tu la reprends là où tu t’étais arrêté.",
+        "La carte montre l’endroit où aller pour chacune, et les personnages te confient l’objet ou la recette dont tu as besoin pour la suite.",
+        "Quand il te manque un objet, ton journal te dit d’où il vient : à qui le demander, où le ramasser, où l’acheter ou comment le fabriquer.",
+        "Des monstres laissent de nouveau leurs objets de quête, comme le venin de Scorbute, le badge brâkmarien, le caleçon de milicien et la peluche de la foire. Le Scarafeuille Noir laisse aussi ses ailes.",
+        "Quatre taverniers reviennent servir à Brâkmar, et les marchands de légumes vendent aubergines, pommes de terre et chocolat.",
+        "Deux lieux de quête jusque-là inaccessibles s’ouvrent, avec leurs soleils : le puits en [-3, 11] et la mine en [14, 18]."
+      ]
+    },
+    {
+      "title": "Construis le radeau de Kib Roche",
+      "date": "24/12/2026",
+      "monde": "hakef",
+      "lines": [
+        "Sur l’île de Moon, tu peux enfin construire le radeau de Kib Roche. En échange, il t’offre Nomoon, son petit singe, et te ramène à Amakna.",
+        "Kara Hibe échange 2 planches et 1 Kole contre du rhum. Issé Heau donne un tonneau par bouteille, et sa toile contre 10 noix de Kokoko.",
+        "Les planches et la poutre se taillent à l’établi de Kib Roche. Dans sa bulle, tu vois chaque pièce et combien tu en as."
+      ]
+    },
+    {
+      "title": "Des quêtes de ton niveau, jusqu’au 199",
+      "date": "24/12/2026",
+      "monde": "hakef",
+      "lines": [
+        "Sur Hakef, chaque quête a son niveau, et son « ! » a une couleur. Jaune, elle est faite pour toi. Plus elle te dépasse, plus il vire à l’orange, jusqu’au rouge à 20 niveaux d’écart. Les difficiles rapportent moitié plus d’XP. Grise, elle est trop facile et ne rapporte plus grand-chose.",
+        "Toutes les quêtes rapportent de l’XP, même celles qui n’en donnaient pas : elles en donnent juste un peu moins. Tu peux atteindre le niveau 199 rien qu’avec elles, sans compter L’éternelle moisson. Le niveau 200 se gagne en combat. Jusqu’au niveau 30, elles te font avancer très vite, puis le rythme se calme jusqu’au niveau 50.",
+        "Plus une quête est dure, plus elle rapporte. Au niveau 198, vaincre Ilyzaelle ou Qu’Tan donne 19 % du niveau, une chasse au Fungus 4 %, et une rune, une livraison ou une course environ 1 %. Au niveau 199, seize fois plus long, elles donnent la même quantité d’XP qu’au 198.",
+        "Une quête s’affiche et se prend au plus tôt 20 niveaux avant le sien. Les plus dures apparaissent à mesure que tu montes. Celles que tu as déjà prises restent dans ton journal, et tu peux les finir.",
+        "La mini-carte et la carte du monde montrent les quêtes de ton niveau. Dans ton journal, trois boutons choisissent celles que tu veux voir : faciles, de ton niveau ou difficiles. Les deux cartes et les zones de tes quêtes suivent ton choix.",
+        "Ce « ! » coloré se voit au-dessus des PNJ, dans leurs missions, sur les cartes et devant chaque nom de ton journal.",
+        "Quand un PNJ propose plusieurs quêtes, tu les prends à la suite. Sa bulle reste ouverte tant qu’il en reste une, et rétrécit à mesure. Le parchemin de chacune se joue aussitôt, à côté.",
+        "Chaque mission de combat montre la tête des monstres à vaincre, et leurs consignes sont plus claires : « Vaincre 3 monstres des Landes de Sidimote en un seul combat ».",
+        "Le dernier palier du « Parcours du Mercenaire » demande 349 rapports de mission au lieu de 365. Il était impossible à finir."
+      ]
+    },
+    {
+      "title": "La carte ne montre que ta prochaine étape",
+      "date": "24/12/2026",
+      "monde": "hakef",
+      "lines": [
+        "Sur Hakef, les zones de quête indiquent seulement les endroits où tu peux avancer maintenant. Le PNJ à revoir à la fin n’a son « ? » que lorsque tout le reste est fait.",
+        "Dans le journal, une étape qui en attend une autre est grisée.",
+        "Exemple avec « Par monts et par vaux » : la carte montre les Miliciens Kerubim qu’il te reste à voir, puis Disskray Nhin."
+      ]
+    },
+    {
+      "title": "L’eau et les patates à pleines mains",
+      "date": "24/12/2026",
+      "monde": "hakef",
+      "lines": [
+        "Sur Hakef, ton personnage s’accroupit devant le puits et y plonge les mains, comme pour cueillir une plante. L’eau éclabousse, puis le puits se vide.",
+        "Même geste devant un tas de patates. Tu fouilles dedans à deux mains, et des patates roulent à tes pieds.",
+        "Une petite barre au-dessus de lui montre quand il a fini, et tu vois aussi les autres joueurs puiser ou ramasser."
+      ]
+    },
+    {
+      "title": "Les objets à rapporter en un coup d’œil",
+      "date": "24/12/2026",
+      "monde": "hakef",
+      "lines": [
+        "Sur Hakef, quand un PNJ attend des objets pour une quête, sa bulle montre leur icône et ton compte : Blé 4 / 10. Le bouton passe en orange dès que tu as tout.",
+        "C’est le cas pour toutes les quêtes où il faut remettre des objets, en montrer ou rapporter des âmes. Passe la souris sur l’icône pour voir la fiche de l’objet.",
+        "Quand on te propose une mission de livraison, l’objet et la quantité s’affichent aussi avant d’accepter."
+      ]
+    },
+    {
+      "title": "Un soleil sur chaque sortie des maisons",
+      "date": "24/12/2026",
+      "lines": [
+        "Sur les deux mondes, dans les maisons, ateliers, tavernes, temples et châteaux, un soleil doré brille sur chaque passage : pour sortir, monter à l’étage ou descendre à la cave. Clique dessus et ton personnage y va.",
+        "Le soleil reste visible de jour comme de nuit. Rien ne passe par-dessus : devant une sortie, il se pose sur une marche de pierre, en avant du muret.",
+        "Le muret du premier plan s’ouvre seulement devant une vraie sortie. Les trous, les piles et les bouts de pierre en trop au pied des escaliers ont disparu.",
+        "Les bords des pièces sont plus propres : dalles en dents de scie, escaliers qui traversaient le mur, morceaux de rue isolés autour de la maison."
+      ]
+    },
+    {
+      "title": "Les PNJ répondent enfin juste",
+      "date": "24/12/2026",
+      "monde": "hakef",
+      "lines": [
+        "Sur Hakef, 65 PNJ proposaient une réponse sans rapport avec la discussion, ou en avaient perdu une. Leurs dialogues sont réparés.",
+        "Tu peux suivre leurs histoires jusqu’au bout, à Incarnam, à la taverne d’Amakna, à Bonta, sur Moon et sur l’île d’Otomaï.",
+        "À Incarnam, discute avec Anta Brok jusqu’à « C’est d’accord. » pour commencer sa quête « Marché équitable ».",
+        "Des réponses fermaient la discussion sans rien dire. Ziho te raconte enfin le gros trou et le village dévasté, Kib Roche son naufrage, et Ernesto Rouste te parle d’Ougah.",
+        "À Astrub, demande ton chemin aux mercenaires : ils te donnent la position des quatorze hôtels des ventes et d’Ahenn Peuh.",
+        "À Astrub, « Se rendre au temple » chez Allisteria t’emmène à l’entrée du temple Féca."
+      ]
+    },
+    {
+      "title": "Des « ! » et des « ? » qui disent vrai",
+      "date": "24/12/2026",
+      "monde": "hakef",
+      "lines": [
+        "Sur Hakef, passe la souris sur un « ! » ou un « ? » pour lire le nom de la quête, sur la mini-carte, sur la carte du monde et au-dessus du PNJ. Au doigt, touche la case sur la carte.",
+        "Le « ? » jaune n’apparaît que chez un PNJ à qui parler maintenant, jamais quand il te manque encore quelque chose pour lui. Le « ! » disparaît dès que tu prends la quête.",
+        "Devant les statues d’Incarnam, Amaché perd son « ! » dès que tu as pris « Battre le blé. » chez Atapé.",
+        "Un PNJ n’a son « ! » que s’il est prêt à te donner sa quête. Posteur Nhin attend d’abord que sa recette soit livrée à Pipelette Nhin.",
+        "Si tu as fermé trop vite la fenêtre d’Aymé Tairnaile, il te propose de nouveau « Restauration. ».",
+        "À la taverne d’Incarnam, Grobid n’a plus de « ! » trompeur, ni la réponse « Proposer son aide » qui ne faisait rien. La quête « Restauration. » se prend chez Aymé Tairnaile, en [3, 6], après « Un décès temporaire ».",
+        "Les douze maîtres de temple annoncent aussi « Un bon gros par Douze. »."
+      ]
+    },
+    {
+      "title": "Tes récompenses de quête bien visibles",
+      "date": "24/12/2026",
+      "monde": "hakef",
+      "lines": [
+        "Sur Hakef, quand une quête te fait passer un niveau, la fenêtre du niveau s’affiche d’abord. Le parchemin de la quête vient dès que tu la fermes.",
+        "Si une quête te donne des objets, ils apparaissent sur son parchemin avec leur quantité. Passe la souris dessus, ou touche-les du doigt, pour voir leurs effets.",
+        "Le parchemin reste ouvert tant que ta souris est dessus. Un clic à côté des objets le range."
+      ]
+    },
+    {
+      "title": "L’avancée de tes quêtes à l’écran",
+      "date": "24/12/2026",
+      "monde": "hakef",
+      "lines": [
+        "Sur Hakef, quand tu bats un monstre demandé par une quête, un avis s’affiche sur le côté : Bouftou 1 / 3, avec une jauge qui se remplit.",
+        "Pareil pour les objets à rapporter, que tu les récoltes, les ramasses en combat ou les reçois.",
+        "Clique sur l’avis pour le fermer. S’il tombe au dernier monstre, il attend que tu fermes la fenêtre de victoire.",
+        "La mini-carte, la carte du monde et ton journal changent en même temps que l’avis, à chaque objet ramassé et à chaque monstre battu."
+      ]
+    },
+    {
+      "title": "Un grimoire plus clair et un clic sur tes caractéristiques",
+      "date": "24/12/2026",
+      "lines": [
+        "Sur les deux mondes, le niveau de chaque sort que tu connais s’affiche en haut à droite de sa carte. À sa gauche, le même « + » que pour tes caractéristiques apparaît dès que tu peux le monter.",
+        "Clique sur ce « + » pour monter le sort d’un niveau, sans passer par sa fiche. Tu peux cliquer plusieurs fois de suite.",
+        "Ton capital de points de sort s’affiche en haut de la fenêtre des sorts, à côté de la croix.",
+        "Sur les deux mondes, les sorts que tu n’as pas encore sont grisés, avec leur icône en noir et blanc. Le niveau à atteindre reste affiché.",
+        "Les fenêtres du jeu défilent avec la même barre arrondie et sans flèches que le chat : sorts, caractéristiques, inventaire, banque, quêtes, hôtel de vente, encyclopédie et classements.",
+        "Placer un point de caractéristique fait le même clic que l’ouverture des fenêtres."
+      ]
+    },
+    {
+      "title": "Un soleil pour quitter le temple d’Incarnam",
+      "date": "24/12/2026",
+      "monde": "hakef",
+      "lines": [
+        "Sur Hakef, au temple d’Incarnam en [-1, 3], un soleil brille en haut du tapis rouge. Clique dessus pour revenir devant le temple, du côté d’Evayée Doureve."
+      ]
+    },
+    {
+      "title": "Retourne à Incarnam quand tu veux",
+      "date": "24/12/2026",
+      "monde": "hakef",
+      "lines": [
+        "À Astrub, « Se rendre à Incarnam » sur une statue de classe marche à tous les niveaux. Avant, elle te refusait le voyage à partir du niveau 16."
+      ]
+    },
+    {
+      "title": "Ta carte montre où aller pour tes quêtes",
+      "date": "24/12/2026",
+      "monde": "hakef",
+      "lines": [
+        "Sur Hakef, quand une quête demande plusieurs objets, la mini-carte montre ceux qui manquent, même si tu as déjà les autres. Dans « Piou ? », le lin reste affiché une fois le blé dans ton sac.",
+        "Quand tu as tout, passe la souris sur la zone pour lire la liste des objets et le nom de celui qui les attend.",
+        "Les puits sont indiqués quand il te faut de l’eau. Pour un minerai ou un poisson, tu vois où le récolter en plus des monstres qui le donnent.",
+        "Une quête de donjon montre l’entrée du donjon, avec la tête du boss et le nom du lieu. Pareil quand elle demande seulement de vaincre le boss.",
+        "Tes duels d’entraînement contre Tarche et Torche, les Crocodailles de la Chasse à courre et le temple de ta classe ont aussi leur zone."
+      ]
+    },
+    {
+      "title": "Des escaliers dans les Pitons rocheux d’Incarnam",
+      "date": "23/12/2026",
+      "lines": [
+        "En [-2, 3], le rocher pointu et la crevasse disparaissent. Les deux plateaux se rejoignent à plat jusqu’au pont, et un escalier taillé dans la roche descend vers la corniche.",
+        "En [-1, 3], un escalier relie le plateau du haut à l’entrée du pont. Tu ne marches plus sur une paroi.",
+        "Quand il neige sur les Pitons, la neige couvre aussi le dessus des rochers."
+      ]
+    },
+    {
+      "title": "Atapé ne te téléporte plus",
+      "date": "23/12/2026",
+      "lines": [
+        "Sur les deux mondes, répondre « Je suis prêt à vivre la grande aventure » à Atapé Ganymede ferme simplement la discussion. Tu restes dans la salle d’entraînement, puis tu repars à pied par le soleil.",
+        "Devant la statue de ta classe, Amaché te conduit toujours jusqu’à lui. Sur Hakef, il arrête une fois que tu as terminé « Battre le blé. »."
+      ]
+    },
+    {
+      "title": "Des flèches bien placées au bord des cartes",
+      "date": "23/12/2026",
+      "lines": [
+        "Sur les deux mondes, la flèche de changement de carte s’affiche seulement là où tu peux vraiment passer : sur le ponton, le chemin ou le pont, plus jamais au-dessus de l’eau ou d’une falaise.",
+        "Si tu vises juste à côté d’un passage, elle se cale dessus. Toutes les cartes extérieures ont été vérifiées.",
+        "Quand la sortie est plus loin dans la carte, comme en haut d’un escalier, la flèche te montre l’endroit exact."
+      ]
+    },
+    {
+      "title": "Toutes les cartes en haute définition",
+      "date": "23/12/2026",
+      "lines": [
+        "Le Monde des Douze et Incarnam sont redessinés en haute définition. Les traits restent nets quand tu zoomes, sur la carte du monde comme sur la mini-carte.",
+        "Les icônes des zaaps, des ateliers, des tavernes et de tous les autres lieux sont nettes aussi."
+      ]
+    },
+    {
+      "title": "La montgolfière d’Incarnam prend l’air",
+      "date": "23/12/2026",
+      "monde": "hakef",
+      "lines": [
+        "En [7, 4], la montgolfière est redessinée en haute définition, avec ses cordes et ses fanions. Elle flotte au-dessus du vide et tire doucement sur ses amarres.",
+        "Clique dessus pour partir directement à Astrub, sans passer par une discussion. Tu arrives devant la statue de ta classe, comme avec le passeur."
+      ]
+    },
+    {
+      "title": "Les quêtes sur tes cartes",
+      "date": "23/12/2026",
+      "monde": "hakef",
+      "lines": [
+        "Sur Hakef, la mini-carte et la carte du monde montrent où prendre une quête, avec un « ! » vert, et où en rendre une, avec un « ? » jaune.",
+        "Le « ? » apparaît quand il ne te manque plus rien. Passe la souris ou le doigt dessus pour lire le nom du PNJ.",
+        "Deux nouveaux filtres, « Quêtes disponibles » et « Quêtes en cours », les affichent ou les cachent. Ton compte retient ton choix."
+      ]
+    },
+    {
+      "title": "Incarnam se raccorde d’une carte à l’autre",
+      "date": "23/12/2026",
+      "lines": [
+        "Dans la Prairie d’Incarnam, entre [2, 2] et [3, 2], le sol et les rochers restent les mêmes quand tu changes de carte.",
+        "La falaise de la Clairière n’est plus coupée net au bord de [0, 5], et l’herbe de [3, 4] continue jusqu’au Lac."
+      ]
+    },
+    {
+      "title": "Tes pas sonnent comme le sol",
+      "date": "23/12/2026",
+      "lines": [
+        "Sur les deux mondes, le bruit de tes pas suit le sol que tu vois : pierre sur les pavés et les dalles, gravier sur la terre et le sable, herbe dans les prés.",
+        "C’est vrai sur toutes les cartes, y compris dans les donjons, les grottes et les maisons. Les rues de Bonta et d’Astrub ne font plus un bruit de gravier ou d’herbe.",
+        "Quand tu passes d’un chemin à une pelouse, le bruit change au bon endroit.",
+        "Chaque pas fait un seul bruit, au moment où le pied se pose, avec le rythme de ta classe. Sur la pierre, un pas ne sonne plus comme deux ou trois."
+      ]
+    },
+    {
+      "title": "Tes épées s’entrechoquent",
+      "date": "23/12/2026",
+      "lines": [
+        "Sur les deux mondes, quand tu cliques sur « Prêt », deux épées tournoient au-dessus de ta tête et s’entrechoquent, avec leur bruitage.",
+        "En défi, elles restent croisées en attendant l’autre. Contre des monstres, le combat démarre tout de suite et l’animation joue par-dessus."
+      ]
+    },
+    {
+      "title": "Des prismes à poser et à défendre",
+      "date": "23/12/2026",
+      "monde": "hakef",
+      "lines": [
+        "Sur Hakef, plante un prisme de conquête pour ton camp. La zone devient bontarienne ou brâkmarienne, et les deux camps l’apprennent dans la discussion.",
+        "Le prisme se fabrique chez le Bricoleur. Pour le poser, il te faut le grade 3, tes ailes sorties et aucun point de déshonneur. Il n’y en a qu’un par zone.",
+        "Clique sur un prisme de ton camp pour voyager vers un autre, contre quelques kamas.",
+        "Clique sur un prisme ennemi pour l’attaquer, une heure au plus tôt après sa pose. Ton camp a une minute pour te rejoindre.",
+        "Si ton prisme est attaqué, son camp est prévenu. Rejoins sa défense par l’épée ou depuis l’onglet Défendre, où que tu sois.",
+        "Une victoire rapporte de l’honneur. Une défaite ne te fait jamais perdre plus d’un grade.",
+        "Dans une zone de ton camp, ailes sorties, tu gagnes plus d’XP en combat, le butin tombe plus souvent et tes récoltes rapportent plus d’XP de métier. Le bonus est au plus fort quand Bonta et Brâkmar ont autant de zones."
+      ]
+    },
+    {
+      "title": "Seulement les monstres de ta carte",
+      "date": "23/12/2026",
+      "lines": [
+        "Sur les deux mondes, tu ne vois plus les monstres des cartes voisines sur les côtés de l’écran. Tous ceux que tu vois sont sur ta carte.",
+        "Les PNJ et les autres joueurs des cartes voisines restent visibles."
+      ]
+    },
+    {
+      "title": "Ton nouveau personnage en premier",
+      "date": "23/12/2026",
+      "lines": [
+        "Sur les deux mondes, le personnage que tu viens de créer s’affiche tout à gauche de la sélection, devant tous les autres.",
+        "Un petit clic accompagne le choix d’un personnage, ainsi que les flèches et les portraits qui changent de classe à la création."
+      ]
+    },
+    {
+      "title": "Une pluie qui a de la profondeur",
+      "date": "23/12/2026",
+      "lines": [
+        "Sur les deux mondes, de grosses gouttes floues passent tout près de toi, devant des gouttes plus fines et plus nettes.",
+        "La pluie compte bien moins de gouttes : elle demande moins d’effort à ton ordinateur, surtout pendant un orage.",
+        "Une averse ne surgit plus pendant une fraction de seconde quand un orage s’en va.",
+        "Un tapis de plage aperçu au bord de la carte voisine n’ondule plus comme de l’eau."
+      ]
+    },
+    {
+      "title": "Des ombres à leur place",
+      "date": "23/12/2026",
+      "lines": [
+        "Sur les deux mondes, derrière un muret, un rocher ou une maison, ton ombre s’arrête sur l’obstacle. Elle ne tache plus sa face et ne ressort plus par terre devant lui.",
+        "À côté d’un obstacle ou au bord d’une rive, elle reste entière.",
+        "Les palmiers, parasols, seaux, jarres, tonneaux, stèles et bien d’autres décors n’ont plus deux ombres : il ne reste que celle projetée par la lumière.",
+        "L’ombre part du pied exact de chaque arbre, buisson, mur ou clôture, même quand un même décor existe en plusieurs dessins.",
+        "L’Étoile de la Mer d’Asse est bien posée sur le sable : son ombre la touche au lieu de la faire flotter."
+      ]
+    },
+    {
+      "title": "Le blé se referme autour de toi",
+      "date": "23/12/2026",
+      "lines": [
+        "Sur les deux mondes, le blé et les autres cultures s’écartent quand tu les traverses, puis se redressent dès que tu t’arrêtes.",
+        "Ils s’écartent de nouveau quand tu repars."
+      ]
+    },
+    {
+      "title": "Des nénuphars qui flottent vraiment",
+      "date": "23/12/2026",
+      "lines": [
+        "Sur les deux mondes, les feuilles de nénuphar ne se déforment plus avec l’eau. Chacune flotte d’un seul bloc, monte et s’incline avec la vague.",
+        "Leur tige les retient : elles dérivent un peu, tournent à peine et reviennent doucement. Leur ombre reste posée sur l’eau.",
+        "Les petites fleurs d’Incarnam flottent aussi une par une."
+      ]
+    },
+    {
+      "title": "Des sons plus doux et plus logiques",
+      "date": "23/12/2026",
+      "lines": [
+        "Sur les deux mondes, tes pas s’entendent au même niveau sur l’herbe, le gravier et la pierre, un peu plus doucement qu’avant. Les créatures aux pas très lourds ne couvrent plus le reste.",
+        "La nuit, les grillons restent présents mais se font plus discrets derrière la musique.",
+        "Grillons et oiseaux se taisent sous la pluie et sous la neige. Avant un orage, ils chantent tant que l’air est calme, puis s’effacent quand le vent se lève. Ils reviennent peu à peu avec le beau temps.",
+        "Les grillons baissent quand le tonnerre gronde, surtout s’il est proche.",
+        "Le vent s’entend mieux, en rafale comme sous l’orage.",
+        "La pluie arrive et repart en douceur, un peu moins forte.",
+        "Les cris d’animaux qui surprenaient et les bruits de sorts les plus forts sont adoucis. Tes réglages de volume ne changent pas."
+      ]
+    },
+    {
+      "title": "Des flaques à leur place, des vaguelettes au rythme du vent",
+      "date": "23/12/2026",
+      "lines": [
+        "Sur les deux mondes, le sable boit la pluie. Il devient plus foncé, mais les flaques n’y restent plus.",
+        "L’eau de pluie ne tient plus sur les parois : piliers d’Incarnam, falaises de terre au bord de l’eau, pics de Feudala. Les flaques restent sur le sol plat, et plus aucune ne flotte sur l’eau dans la cale du bateau pirate.",
+        "Sur les lacs, les rivières et la mer, les petites vagues avancent plus vite et montent plus haut quand le vent forcit. Elles mettent quelques secondes à se calmer après une bourrasque.",
+        "Les nénuphars, les bateaux et les reflets des roseaux suivent ces vagues : ils bougent plus vite et plus fort quand le vent se lève.",
+        "L’eau suit maintenant le pied des berges, des falaises et des quais d’un trait naturel : plus de bourrelet pâle, plus de cassures et plus d’eau posée sur l’herbe. Elle monte et descend toujours, mais en douceur.",
+        "Les vagues frappent seulement la côte vers laquelle elles courent. De l’autre côté, l’eau reste calme. Sur une plage, l’écume continue d’arriver sur le sable, même quand le vent souffle vers le large.",
+        "Les embruns de l’orage sont plus fins et retombent comme de vraies gouttes.",
+        "À Madrestam, l’eau au pied des quais bouge comme le reste de la mer.",
+        "Aux calanques d’Astrub et sur les autres plages, la mer garde le même sens quand tu passes d’une carte à l’autre.",
+        "Le vent n’a plus qu’un seul sens : la surface de l’eau, les vagues, la pluie, les feuilles, la neige et les lucioles partent toutes du même côté. Les feuilles descendent l’écran avec les vagues, au lieu de filer sur le côté.",
+        "L’eau bouge jusqu’au bout des berges et contourne leur pointe, sans coupure. Les îlots de la carte voisine, visibles sur le côté de l’écran, gardent leurs flancs au sec.",
+        "Un bambou penché par le vent au bord de l’écran ne laisse plus de trace pâle derrière lui, et la neige ne le cache plus.",
+        "Sur les plages, l’eau est plus simple à lire : une seule vague arrive du large, glisse sur le sable et repart. Plus d’écumes empilées ni de bord coupé net, par beau temps comme sous l’orage. En mer, les vagues se brisent au pied des rochers et des épaves, plus autour de leur sommet.",
+        "Autour des petites îles, comme celles de Moon, les vagues frappent le côté d’où vient le vent. Elles font le tour de l’île en perdant de la force, et de petites vagues se croisent derrière, où l’eau reste calme.",
+        "Le bord blanc des vagues arrive sur la plage d’un seul trait arrondi. Il ne se dessine plus depuis les deux côtés pour se rejoindre en pointe.",
+        "Sur les lacs et les étangs, les vagues naissent toutes petites au bord d’où vient le vent, puis grandissent en avançant. Elles vont ensemble dans le sens du vent, par petits groupes, et ne sortent plus déjà formées du mur.",
+        "Sous l’orage, la pluie penche partout du même côté, même quand tu reviens dans le jeu après une pause.",
+        "Les vagues sentent les bords : elles ralentissent en approchant, se courbent autour des berges, des îlots, des rochers et des piles de pont, puis se brisent dessus et repartent. L’écume et les gouttes jaillissent quand la vague arrive, pas à côté.",
+        "Sur les plages, le bord de l’eau suit maintenant le vent : quand il souffle, les vagues arrivent plus vite, plus souvent et un peu plus haut. Quand il retombe, elles reprennent leur calme.",
+        "La première carte avec de l’eau ne fige plus le jeu juste après son ouverture."
+      ]
+    },
+    {
+      "title": "Un décor qui répond au vent, à l’eau et à la lumière",
+      "date": "23/12/2026",
+      "lines": [
+        "Sur les deux mondes, sous la pluie, l’eau garde son mouvement quand tu changes de carte. Elle ne repart plus de zéro.",
+        "À Incarnam, les bords d’une carte montrent la vraie suite du décor au lieu d’une copie en miroir.",
+        "Le pont de corde se balance d’un côté à l’autre selon la force du vent, et ses flaques bougent avec lui.",
+        "Les toiles de tente, les tissus et les objets légers bougent dans le vent selon leur taille et leur poids.",
+        "Les roseaux ont maintenant le pied dans l’eau. Les nénuphars flottent et se plient avec les vagues.",
+        "Les vagues viennent toujours vers la plage, par beau temps comme en plein orage, d’où que souffle le vent. S’il vient de la terre, la mer est plus basse.",
+        "Par beau temps, de petites vagues montent sur le sable, y laissent leur écume et redescendent doucement.",
+        "Les éclairs se reflètent dans les flaques et sur les vitres des maisons.",
+        "Les feuilles emportées par une bourrasque sont moins nombreuses. Elles retombent au sol, y restent un moment et peuvent repartir avec la bourrasque suivante.",
+        "L’ombre de ton perso suit la forme des rochers, des souches, des bancs et des plantes qu’elle touche.",
+        "La nuit et sous l’orage, les fenêtres, les lanternes et les zaaps gardent tout leur éclat. Seul le décor autour s’assombrit.",
+        "Un rayon de soleil qui perce les nuages éclaire vraiment l’endroit où il tombe. Un ciel couvert donne un gris net, sans voile de fumée.",
+        "Plus de coupure nette au bord de plusieurs cartes : Incarnam [0, 2], la falaise d’Astrub [1, -9], les arènes de Bonta et de Brâkmar."
+      ]
+    },
+    {
+      "title": "Les anciennes vagues peintes s’en vont",
+      "date": "23/12/2026",
+      "lines": [
+        "Sur les deux mondes, les traits blancs dessinés sur la mer, qui ne bougeaient jamais, ont disparu. Il ne reste que la vraie eau, celle qui suit le vent.",
+        "Les plages ont enfin des vagues, dans les calanques d’Astrub par exemple. La couleur passe en douceur du sable au large.",
+        "L’eau verte de Pandala s’anime aussi. Elle monte sur les falaises et fait des ronds au pied des bambous.",
+        "À Sufokia et au port de Madrestam, l’eau vient lécher les blocs de pierre, les tours et les pontons.",
+        "Sur les parois de terre, l’eau qui monte a la couleur de la mer et ne s’arrête plus d’un coup au bord.",
+        "Le Donjon Ensablé, le bateau d’Otomaï, la plage de Moon et l’île des naufragés ont aussi la vraie eau. Le vent y souffle, les plantes y bougent et le soleil y fait des ombres.",
+        "Dans la cale du bateau pirate, aux lacs enchantés et sur l’îlot Estitch, l’eau ondule doucement, à l’abri du vent."
+      ]
+    },
+    {
+      "title": "Des arrivées sans zoom ni damier",
+      "date": "23/12/2026",
+      "lines": [
+        "Sur les deux mondes, l’image ne grossit plus un court instant quand tu changes de carte. La lumière baisse, puis la nouvelle carte apparaît.",
+        "Dans la liste des zaaps, le lieu que tu survoles se prépare pendant que tu choisis. Le voyage est presque immédiat si tu l’as regardé une seconde.",
+        "En mode Caméra, l’eau et les décors des cartes voisines arrivent finis, d’un seul coup, et la caméra reste active après une téléportation. Les vagues n’y courent plus trop vite.",
+        "Le jeu reste plus fluide la nuit, pendant un orage ou un coup de vent, même en zoomant et quand tu enchaînes les cartes.",
+        "Moins de petites coupures quand tu marches d’une carte à l’autre, surtout sous la pluie et quand le vent souffle : la carte suivante se prépare par petits morceaux.",
+        "Un damier vert et sombre pouvait remplacer le décor à ton arrivée sur une carte. C’est corrigé.",
+        "L’entrée dans une grotte, un donjon ou une maison ne bloque presque plus l’image : la salle se prépare pendant que tu marches vers la porte.",
+        "Reviens tout de suite sur la carte que tu viens de quitter : elle t’attend telle quelle, sans chute d’images par seconde, même en plein orage."
+      ]
+    },
+    {
+      "title": "Tes déplacements en combat et ta mini-carte",
+      "date": "23/12/2026",
+      "lines": [
+        "Sur les deux mondes, le trajet orange tient compte de tes PM restants dès que ton déplacement est accepté.",
+        "Si le serveur refuse ton trajet, ta position et tes PM se remettent à jour dans le même tour.",
+        "Ton choix entre Carte et Barre de raccourcis et tes six filtres de mini-carte te suivent sur tous les personnages de ton compte, même quand tu changes d’appareil.",
+        "Un badge « Nouvelles mises à jour ! » clignote à côté de News quand un article arrive. Clique dessus ou fais défiler les actualités pour le masquer."
+      ]
+    },
+    {
+      "title": "Une plume écrit tes quêtes",
+      "date": "23/12/2026",
+      "monde": "hakef",
+      "lines": [
+        "Sur Hakef, le parchemin d’une nouvelle quête s’ouvre dans un bruit de papier, et claque de nouveau quand il se referme.",
+        "Une plume de Tofu y écrit le nom de la quête sous tes yeux, avec le bruit de l’encre qui gratte.",
+        "Le parchemin s’envole ensuite dans un souffle, et ton livre de quêtes se referme sur lui.",
+        "Quand tu termines une quête, son parchemin s’abat avec deux grands coups de tambour, s’ouvre déjà écrit et reçoit un grand coup de tampon.",
+        "Quand tu enchaînes plusieurs quêtes, le nouveau parchemin pousse le précédent dès que celui-ci est ouvert. Tu n’attends plus qu’il soit rangé.",
+        "Clique sur un parchemin de quête, nouvelle ou terminée : il se referme et file aussitôt dans ton livre de quêtes. Pour lire ton journal, clique sur le livre.",
+        "Une quête finie pendant un combat s’affiche avec l’écran de résultat, et plus pendant l’animation de mort.",
+        "Sur Hakef, plusieurs quêtes montrent leurs zones en même temps sur la mini-carte et la carte du monde. Chacune a sa couleur, même quand elles se chevauchent.",
+        "Passe la souris sur une zone, ou touche-la du doigt, pour voir le nom de la quête et ton avancée, par exemple « Petit Bouftou 2 / 8 ». Si plusieurs quêtes se croisent là, elles s’affichent toutes.",
+        "Dans ton journal, clique sur le rond de couleur d’une quête pour enlever ou remettre ses zones, sans toucher aux autres."
+      ]
+    },
+    {
+      "title": "Range tes icônes comme tu veux",
+      "date": "23/12/2026",
+      "lines": [
+        "Sur les deux mondes, glisse les icônes de la barre pour les ranger comme tu veux, à la souris ou au doigt.",
+        "Lâche une icône sur une autre pour échanger leurs places. Ton ordre est gardé sur ton appareil.",
+        "Sur Hakef, tu peux aussi glisser une icône dans le « + » ou l’en sortir."
+      ]
+    },
+    {
+      "title": "Ton alignement à portée de clic",
+      "date": "23/12/2026",
+      "monde": "hakef",
+      "lines": [
+        "Sur Hakef, un bouton « + » arrive tout à droite de la barre d’icônes. Il range les catégories qui n’ont plus de place dans la barre.",
+        "Tu y trouves ton alignement. La fenêtre reprend celle de Rétro : Neutre, Bontarien ou Brâkmarien, avec ton grade, ton honneur et ses onglets Statistiques, Régions et Défendre.",
+        "Si tu es neutre, elle te montre qui voir pour rejoindre Bonta ou Brâkmar. Clique sur son nom pour ouvrir la carte au bon endroit.",
+        "Dans tes caractéristiques, passe la souris sur l’emblème en haut à gauche pour lire ton alignement, et clique dessus pour ouvrir la fenêtre.",
+        "La recherche de traque se lance depuis cette fenêtre, à partir du niveau 50. Plus besoin d’aller voir ton commanditaire."
+      ]
+    },
+    {
+      "title": "Les PNJ prennent vie",
+      "date": "23/12/2026",
+      "lines": [
+        "Sur les deux mondes, une vingtaine de PNJ s’animent comme sur Rétro. Les plumes de Ganymède frémissent, le mineur fume sa pipe et une fée fait s’envoler son ballon.",
+        "Le point d’exclamation au-dessus des PNJ est celui de Rétro. Il tressaille et un reflet le traverse, en vert, ou en orange pour la quête principale.",
+        "Ganymède te fait signe de venir quand tu arrives près de lui, puis de temps en temps. Il tend un bras, puis l’autre. La nuit, il garde sa torche en main et t’appelle du bras libre.",
+        "La nuit, Ganymède garde ses vraies couleurs quand sa torche est levée."
+      ]
+    },
+    {
+      "title": "La cueillette a son bruit",
+      "date": "23/12/2026",
+      "lines": [
+        "Sur Hakef : quand tu cueilles une plante en alchimiste, elle se froisse tout doucement à chaque geste, avec un son qui change d’une fois sur l’autre."
+      ]
+    },
+    {
+      "title": "Tes signalements corrigés",
+      "date": "23/12/2026",
+      "lines": [
+        "Sur les deux mondes, le compteur de PA suit chaque sort dès que tu l’enchaînes, même quand l’animation du précédent n’est pas finie.",
+        "Les raccourcis des sorts répondent toujours quand un avis s’affiche par-dessus le jeu.",
+        "Dans la liste des membres de ta guilde, un clic sur « Membre », « Rang » ou « Niv. » trie la liste. Un bouton cache les membres hors ligne.",
+        "Sur Hakef, clique sur le nom d’une quête dans le chat pour l’ouvrir dans ton journal.",
+        "La fiche d’un objet de panoplie indique combien de pièces tu portes déjà.",
+        "Le Mimibiote propose d’abord les objets du plus haut niveau.",
+        "Quand un joueur est occupé, un seul bouton ferme ta demande d’échange.",
+        "Survole un combattant invisible dans la timeline pour voir ses PA, ses PM et ses résistances. Sa place sur la carte reste secrète.",
+        "Sur Hakef, les résistances PvP d’un bouclier ne comptent que face aux joueurs, dans les dégâts comme sur la fiche d’un combattant."
+      ]
+    },
+    {
+      "title": "Un retour en jeu tout en douceur",
+      "date": "23/12/2026",
+      "lines": [
+        "Sur les deux mondes, quand tu reprends avec ton dernier personnage, la barre de chargement avance d’un seul mouvement au lieu de sauter et de se figer.",
+        "Elle finit de se remplir, puis la carte apparaît en fondu."
+      ]
+    },
+    {
+      "title": "Un nouveau chat",
+      "date": "23/12/2026",
+      "lines": [
+        "Sur les deux mondes, le chat change d’allure, avec des bandeaux sombres à filets dorés et un repère au début de chaque ligne. Les thèmes clair et sombre sont refaits.",
+        "Quand ton chat est replié en bas, les sorts, les dégâts et le résultat du combat s’affichent parmi tes messages.",
+        "Les ronds de couleur y sont aussi. Un clic cache ou réaffiche un type de message, combat compris, avec le même bruit que tes menus. Sur Hakef, le bouton Héros fait ce bruit aussi.",
+        "Le canal Incarnam disparaît du chat, avec son rond de couleur.",
+        "L’équipe et le groupe partagent un seul rond bleu clair, et leurs messages prennent cette couleur. Pour écrire, tu gardes /t et /p.",
+        "Les informations du jeu s’affichent toujours. Leur rond disparaît.",
+        "Un bouton dans le champ de texte ouvre les smileys et les émotes.",
+        "La barre où tu écris est épurée, sans cadre ni traits. Le bouton d’envoi devient orange dès que tu écris.",
+        "La poignée qui règle la largeur du chat replié est redessinée. Elle tient dans le cadre du chat et s’allonge quand tu passes la souris dessus.",
+        "Tu peux sélectionner le texte du chat à la souris, noms compris, et le copier avec Ctrl + C ou le clic droit.",
+        "Le message de bienvenue tient en quelques mots."
+      ]
+    },
+    {
+      "title": "Choisis le métier affiché autour de ton portrait",
+      "date": "23/12/2026",
+      "lines": [
+        "Sur Hakef, quand l’anneau de ton portrait montre l’XP d’un métier, la bulle te dit lequel, avec son icône.",
+        "Sur Hakef, clique sur ton portrait, puis Afficher et XP Métier, pour choisir le métier à suivre. « Dernier utilisé » suit celui que tu viens de pratiquer."
+      ]
+    },
+    {
       "title": "Une flèche sur les sorts à monter",
       "date": "23/12/2026",
       "lines": [

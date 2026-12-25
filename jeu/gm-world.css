@@ -1,4 +1,3 @@
-/* Monde • la zone de défilement du catalogue reste indépendante de la fiche. */
 #vekah-gm .gw {
   container:world / inline-size;
   display:flex;

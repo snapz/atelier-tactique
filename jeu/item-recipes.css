@@ -1,0 +1,80 @@
+#item-recipes {
+    --u:1px;position:fixed;inset:auto;z-index:64!important;box-sizing:border-box;margin:0;padding:0;border:0;max-width:none;max-height:none;overflow:visible;background:#0000001a;
+  font:calc(10 * var(--u))/1.2 Verdana,Geneva,sans-serif;color-scheme:only light;
+}
+#item-recipes:focus {outline:none}
+#item-recipes::backdrop {background:transparent}
+#item-recipes [hidden] {display:none!important}
+.recipes-panel {position:absolute;left:calc(20.3em + var(--shift,0px));top:3.6em;box-sizing:border-box;width:33.6em;height:37em;border:.3em solid #fff;border-radius:1.3em;background:var(--sand)}
+.recipes-panel>header {flex:none;position:relative;box-sizing:border-box;display:flex;align-items:center;height:2.2em;padding:.2em 2em 0 .4em;border-radius:1em 1em 0 0;background:var(--brown);color:#fff}
+.recipes-panel>header b {font-size:1.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#item-recipes header button {position:absolute;right:.5em;top:.6em;width:1.2em;height:1.2em;background:url('/converted/hud/window-close.png') center/100% 100% no-repeat}
+.recipes-body {position:relative;flex:1;min-height:0;display:flex;flex-direction:column;padding:0 .7em .7em}
+.recipes-body>p {flex:none;box-sizing:border-box;height:2.727em;line-height:2.727em;padding-left:.18em;font-size:1.1em}
+.recipes-body>p~p {height:3.636em;padding-top:.909em}
+.recipes-find {flex:none;display:flex;align-items:center;gap:.4em;height:2em;margin-bottom:.5em}
+#recipes-label {flex:1;padding-left:.18em;font-size:1.1em}
+#item-recipes .recipes-type {position:relative;width:14.8em;height:2em;padding:0 1.8em .2em .5em;border:.1em solid #bd9f78;border-radius:.5em;background:#fff;text-align:left}
+#item-recipes .recipes-type::after {content:"";position:absolute;right:.55em;top:.85em;border:.42em solid transparent;border-top:.45em solid #333;border-bottom:0}
+#item-recipes .recipes-type:disabled {border-color:#846f53;background:#b2b2b2;cursor:default}
+.recipes-type span {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#item-recipes .recipes-find input[type=search] {width:14.8em;height:2em;padding:0 .2em .1em;border:.1em solid #fff;border-radius:.5em;background:#fff;font-size:1em}
+.recipes-find input::-webkit-search-cancel-button {display:none}
+#item-recipes .recipes-loupe {flex:none;width:2em;height:2em;padding:.1em;border:.1em solid #4e4028;border-radius:.4em;background:#ff6100;box-shadow:inset 0 .1em #eca272}
+#item-recipes .recipes-loupe:is(:active,[aria-pressed=true]) {border-color:#ccc;background:var(--brown);box-shadow:inset 0 -.1em #afa085}
+.recipes-loupe img {width:100%;height:100%}
+.recipes-loupe:is(:active,[aria-pressed=true]) img {translate:.08em .07em}
+
+.recipes-panel .jobs-recipes {flex:none;background:repeating-linear-gradient(var(--dark) 0 2.5em,var(--light) 0 6em)}
+.recipes-panel .recipes-made {height:6em}
+.recipes-panel .recipes-uses {flex:1;height:0}
+.recipes-panel .jobs-recipes strong {color:inherit}
+#item-recipes .jobs-recipes button {cursor:default}
+.recipes-panel .recipes-none {display:grid;place-items:center;box-sizing:border-box;height:100%;padding:0 1em .7em;text-align:center;background:#aaa688;content-visibility:visible}
+.recipes-made .recipes-none {padding-block:.3em 0}
+
+#recipes-types {
+  position:fixed;inset:auto;left:calc(var(--left) + .43em);top:calc(var(--bottom) + .05em);width:calc(var(--width) - 1.05em);max-height:min(20.1em,calc(100dvh - var(--bottom) - .3em));
+  box-sizing:border-box;margin:0;border:solid #bd9f78;border-width:0 .1em .1em;background:#fff;color:var(--brown);overflow:hidden auto;overscroll-behavior:contain;
+}
+#recipes-types li {box-sizing:border-box;height:2em;line-height:1.7em;padding:0 .17em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+#recipes-types li:hover {background:#b38e64}
+:is(#recipes-types,.forge-menu)::-webkit-scrollbar {background:#e0d1c2}
+:is(#recipes-types,.forge-menu)::-webkit-scrollbar-thumb {background-color:#bc9e78}
+#recipes-types::-webkit-scrollbar-button:single-button,.forge-menu::-webkit-scrollbar-button:single-button {background:#e0d1c2 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3.500 7h5L6 3z' fill='%23bc9e78'/%3E%3C/svg%3E") center/100% 100% no-repeat}
+#recipes-types::-webkit-scrollbar-button:single-button:vertical:increment,.forge-menu::-webkit-scrollbar-button:single-button:vertical:increment {background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M3.500 4h5L6 8z' fill='%23bc9e78'/%3E%3C/svg%3E")}
+
+#item-menu {position:fixed;inset:auto;margin:0;max-height:calc(100dvh - 8px);overflow:auto;pointer-events:auto}
+:is(#item-menu,.forge-actions) {
+  box-sizing:border-box;width:max-content;max-width:min(max(16.6em,249px),calc(100vw - 8px));overflow-wrap:anywhere;padding:.1em;border:.1em solid #fff;background:#514a3c;color:#514a3c;
+}
+dialog :is(#item-menu,.forge-actions) :is(strong,button) {
+  display:flex;align-items:center;box-sizing:border-box;width:100%;min-height:2.375em;margin:0;padding:.375em 1.25em .375em .25em;border:0;border-radius:0;box-shadow:none;background:#d5cfaa;font:normal max(.8em,12px)/1.625 RetroDigits,Verdana,sans-serif;color:inherit;text-align:left;text-shadow:none;
+}
+dialog :is(#item-menu,.forge-actions) strong {background:#514a3c;color:#aca47e}
+dialog :is(#item-menu,.forge-actions) button:is(:hover,:focus-visible) {outline:none;background:#ff6600}
+
+#item-recipes[data-layout=fit] {background:#1d1a15e8}
+[data-layout=fit]>.recipes-panel {inset:0;width:min(100%,56em);height:100%;margin:auto}
+[data-layout=fit] .recipes-body {display:block;overflow:hidden auto;overscroll-behavior:contain}
+[data-layout=fit] .recipes-find {position:sticky;top:0;z-index:1;margin:0;height:auto;padding-block:.5em;background:var(--sand)}
+[data-layout=fit] .recipes-uses {height:auto;min-height:12em;overflow:visible}
+
+@media (pointer:coarse) {
+  dialog :is(#item-menu,.forge-actions) :is(strong,button) {min-height:max(2em,42px)}
+    dialog :is(#item-menu,.forge-actions) button:is(:nth-last-child(n+7),:nth-last-child(n+7)~*) {min-height:max(2em,min(42px,(100dvh - 1em)/9))}
+  #item-recipes header button::after {content:"";position:absolute;inset:-12px -8px -12px -24px}
+  #item-recipes :is(.recipes-type,.recipes-find input[type=search]) {height:max(2em,34px)}
+  #item-recipes .recipes-type::after {top:calc(50% - .15em)}
+  #item-recipes .recipes-loupe {width:max(2em,34px);height:max(2em,34px)}
+  #recipes-types li {height:max(2em,36px);line-height:max(1.7em,34px)}
+  .recipes-panel .jobs-needs>span::after {content:"";position:absolute;inset:-.5em}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .recipes-panel {animation:trade-pop .14s ease-out}
+  #item-recipes:not([open]) {
+    opacity:0;transition:all 0s .1s allow-discrete,opacity .07s ease-in .03s,pointer-events 0s;
+    & .recipes-panel {animation:none;scale:.965;transition:scale .1s ease-in}
+  }
+}
+#item-recipes:not([open]),#item-recipes:not([open]) * {pointer-events:none!important}

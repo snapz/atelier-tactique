@@ -1,0 +1,192 @@
+#workshop-dialog .forge-skill {
+  left:37em;top:4.455em;width:29.091em;height:3.636em;padding:0 2.45em 0 .85em;line-height:3.18em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+#workshop-dialog .work-close {left:70.7em;top:3.73em;width:1.2em;height:1.2em;background:url('/converted/hud/window-close.png') center/100% 100% no-repeat}
+#workshop-dialog[data-mode=craft]:not([data-layout=tall]) .work-close,#workshop-dialog:is([data-layout=tall],:not([data-mode=craft])) .forge-bag>header button {display:none}
+#workshop-dialog .forge-card {left:1.6em;top:8.8em;height:21.8em}
+#workshop-dialog .forge-card>:not(header) {translate:0 .1em}
+#workshop-dialog .work-recipes {z-index:5;left:1.6em;top:4.2em;width:32.2em;height:36em}
+.work-recipes>div {height:32.6em}
+
+#workshop-dialog .forge-panel:not(.forge-card)>header {padding-left:.36em}
+#workshop-dialog .forge-panel:not(.forge-card)>header>* {position:relative;top:.17em}
+
+#workshop-dialog .forge-bag {left:40.7em;top:11.6em;width:32em;height:19em}
+#workshop-dialog .forge-bag {overflow:visible}
+#workshop-dialog .forge-bag>header {border-radius:1em 1em 0 0}
+#workshop-dialog .forge-bag>nav {top:2.89em}
+#workshop-dialog .forge-find {--field:16.8em;right:auto;top:5.35em;width:19.2em}
+#workshop-dialog .forge-menu {left:.3em;width:15.85em}
+#workshop-dialog .forge-bag .forge-grid {top:8.1em;width:30em;height:9.6em}
+#workshop-dialog .forge-bag .forge-grid ul {width:28.8em;grid-template-columns:repeat(9,3.2em)}
+#workshop-dialog .forge-bag>footer {inset:0 0 auto;height:0}
+#workshop-dialog .forge-pods {left:14.1em;top:3.39em}
+#workshop-dialog .forge-bag>footer b {right:2.95em;top:5.67em}
+#workshop-dialog .forge-kama {right:.62em;top:5.27em}
+#workshop-dialog .forge-kama::before {display:none}
+
+#workshop-dialog {--cell:3.8em;--wide:calc(max(30.4em,var(--cell)*var(--n)) + 1.6em);--edge:calc(72.7em - var(--wide))}
+#workshop-dialog .work-slots {left:var(--edge);top:33.1em;width:var(--wide);height:5.8em;border-bottom-right-radius:0}
+#workshop-dialog .work-slots .forge-grid {left:auto;right:.5em;top:.7em;width:auto;height:var(--cell);background:none}
+#workshop-dialog .work-slots ul {width:calc(var(--cell)*var(--n));grid-template-columns:repeat(var(--n),var(--cell));grid-auto-rows:var(--cell)}
+.work-slots .forge-bar {display:none}
+[data-mode=craft] .work-slots.forge-dim .forge-grid {filter:none}
+#workshop-dialog .forge-arrow {left:calc(var(--edge) - 5.565em);top:34.5em;width:4.35em;height:3.6em}
+#workshop-dialog .forge-result {left:calc(var(--edge) - 23.7em);top:33.1em}
+#workshop-dialog .forge-result strong {left:.77em;top:1.63em}
+#workshop-dialog .forge-result .forge-slot {left:11.8em;top:.8em;width:3.6em;height:3.6em;margin:0;border:.1em solid;border-color:#877b63 #ddd8c9 #ddd8c9 #877b63;background:#beb998}
+#workshop-dialog .forge-result .forge-slot img {padding:0}
+#workshop-dialog .forge-slot[data-ghost]::after {content:"";position:absolute;inset:-.2em;background:#ffffff80}
+
+.work-tabs {display:contents}
+#workshop-dialog .work-tabs button {position:absolute;top:38.9em}
+#workshop-dialog .work-tabs .work-dim {filter:brightness(.7)}
+#workshop-dialog .work-tabs [data-do=recipes] {left:41.7em;width:9.2em}
+#workshop-dialog .work-tabs [data-do=quantity] {left:51.1em;width:8em}
+#workshop-dialog .work-tabs [data-do=recall] {left:59.3em;width:3em}
+#workshop-dialog .work-tabs [data-do=combine] {left:62.5em;width:10.2em}
+#workshop-dialog .work-tabs [data-do=recall] img {width:1.37em;height:1.19em;margin:.15em auto 0}
+
+#workshop-dialog:not([data-mode=craft]) {
+  --cell:3.3em;
+  & .forge-skill {top:2.636em}
+  & .forge-card {top:3em;height:21.6em}
+  & .work-recipes {top:2.9em}
+  & .forge-bag {left:44.46em;top:8.3em;width:28.24em}
+  & .forge-bag>nav {left:.615em;top:2.99em}
+  & .forge-find {--field:13.2em;left:.45em;top:5.45em;width:15.61em}
+  & .forge-menu {width:12.1em}
+  & .forge-bag .forge-grid {left:.45em;top:8em;width:26.7em}
+  & .forge-bag .forge-grid ul {width:25.6em;grid-template-columns:repeat(8,3.2em)}
+  & .forge-pods {left:14.015em;top:3.49em}
+  & .forge-bag>footer b {right:2.75em;top:5.78em}
+  & .forge-kama {right:.43em;top:5.37em}
+
+  & .work-slots {left:44.57em;top:28.6em;width:28.13em;height:5.3em}
+  & .work-slots .forge-grid {right:.7em}
+  & .work-mark .forge-slot {position:absolute;box-sizing:border-box;left:2.025em;top:3.48em;width:3.1em;height:3.1em;border-color:#877b63 #ddd8c9 #ddd8c9 #877b63}
+  & .forge-arrow {left:23.79em;top:37.48em;rotate:180deg}
+    & .forge-result {left:29.1em;top:36.375em;border-color:transparent;background:none}
+  & .forge-result::before {content:"";position:absolute;inset:-.3em;border:.3em solid #fff;border-radius:1.3em;background:var(--brown);transform:skewY(.79deg)}
+  & .forge-result strong {top:1.93em}
+  & .forge-result .forge-slot {left:11.8em;top:.9em}
+  & .work-tabs button {top:33.91em}
+  & .work-tabs [data-do=whisper] {left:2.73em;width:12em}
+  & .work-tabs [data-do=quantity] {left:15.23em;width:9em}
+  & .work-tabs [data-do=recipes] {left:52.21em;width:10em}
+  & .work-tabs [data-do=combine] {left:62.71em;width:10em}
+}
+#workshop-dialog .work-order {left:.9em;top:25.9em;width:33.57em;height:8em}
+.work-wage {position:absolute;left:0;right:0;top:2.2em;height:2.5em;line-height:1.2}
+.work-wage+.work-wage {top:4.73em}
+.work-wage>* {position:absolute;top:.91em;pointer-events:none}
+.work-wage strong {left:.15em;font-size:1.1em;top:.83em}
+.work-wage b {right:calc(100% - 17.01em);font-weight:400}
+.work-wage b~b {right:calc(100% - 31.02em);top:.84em}
+.work-wage i {left:17.28em;top:.75em;width:1.475em;height:1.44em;background:url('/converted/hud/bag-kama.png') center/100% 100% no-repeat}
+.work-wage i~i {left:31.34em;top:.68em}
+.work-wage em {left:19.55em;top:.87em;font-style:normal;font-weight:700}
+.work-wage em~em {left:23.11em}
+.work-wage span {left:21.02em;top:.82em;width:1.85em;text-align:center;white-space:nowrap}
+#workshop-dialog .work-wage button {left:12em;top:.375em;width:7em;height:2.03em;pointer-events:auto}
+#workshop-dialog .work-wage button:enabled:is(:hover,:focus-visible) {background:#b4ac8d}
+.work-flash::after {content:"";position:absolute;left:11.745em;top:-.055em;width:20em;height:2.6em;background:#f60;opacity:0;pointer-events:none;animation:work-flash .4s step-end}
+@keyframes work-flash {0%,25%,50%,75%,to {opacity:0} 12.5%,37.5%,62.5% {opacity:1}}
+@media (prefers-reduced-motion:reduce) {
+  .work-flash::after {animation:work-glow .9s ease-out}
+  @keyframes work-glow {from {opacity:.45} to {opacity:0}}
+}
+
+#workshop-dialog .work-mark {left:35.58em;top:25.92em;width:7.87em;height:7.98em}
+#workshop-dialog[data-mode=artisan] {
+  & .work-mark {left:40.7em;top:16.765em;width:32em;height:8em}
+  & .work-mark .forge-slot {left:.8em;top:3.235em}
+  & .work-slots {left:40.7em;top:25.9em;width:32em;height:8em}
+  & .work-slots .forge-grid {left:.7em;right:auto;top:3.395em}
+}
+.work-mark label {position:absolute;inset:2.2em .5em .3em 4.8em}
+.work-mark label span {position:absolute;left:0;top:1.2em;width:23.4em}
+#workshop-dialog .work-mark input {
+  appearance:none;position:absolute;left:23.795em;top:1.96em;width:1.2em;height:1.2em;border:.1em solid #514a3c;background:#fff;cursor:pointer;
+  &:checked {background:#fff url('/converted/hud/forge-check.png') .15em .15em/.71em .695em no-repeat}
+}
+#workshop-dialog .work-mark.forge-dim :is(.forge-slot,input) {filter:brightness(.7)}
+
+@media (pointer:coarse) {
+  #workshop-dialog :is(.work-tabs,.work-wage,.forge-stage)>button::before {content:"";position:absolute}
+  #workshop-dialog .work-tabs>button::before {inset:-1em -.15em -.4em}
+    #workshop-dialog:not([data-mode=craft]) .work-tabs>button::before {inset:-.2em -.15em -.9em}
+  #workshop-dialog .work-close::before {inset:-1em}
+  #workshop-dialog .work-wage>button::before {inset:-1.4em -1em -.25em -6em}
+  #workshop-dialog .work-wage+.work-wage>button::before {inset:-.25em -1em -.7em -6em}
+    #workshop-dialog .forge-bag>nav>button::before {inset:-.84em -.65em -.46em}
+  #workshop-dialog[data-layout] .forge-pods {left:18.9em}
+  #workshop-dialog .forge-find>button::before {inset:-.4em -.1em -.73em}
+  #workshop-dialog .forge-find>.forge-loupe::before {inset:-.4em -.6em -.73em -.5em}
+  #workshop-dialog:not([data-layout=tall]) .forge-tool {top:15.9em}
+  #workshop-dialog:not([data-layout=tall]) .forge-story {top:16.05em}
+  #workshop-dialog[data-layout=tall] .forge-bag>:is(nav,.forge-find)>button::before {inset:-.3em}
+}
+#workshop-dialog[data-layout=fit] {
+  & .forge-stage {top:-7.25em}
+  & .forge-skill {top:6.73em}
+  & .work-recipes {top:7.4em;height:32.5em}
+  & .work-recipes>div {height:29.1em}
+  & :is(.work-slots,.forge-result) {top:31.1em}
+  & .forge-arrow {top:32.5em}
+  & .work-tabs button {top:36.9em;height:3em}
+  & .work-tabs [data-do=recall] img {margin-top:0}
+  &:not([data-mode=craft]) {
+    & .forge-stage {top:-4.1em}
+    & .forge-skill {top:3.82em}
+    & .work-close {top:5.03em}
+    & .forge-card {top:4.2em}
+    & .work-recipes {top:4.2em;height:35.2em}
+    & .work-recipes>div {height:31.8em}
+    & .work-tabs button {top:33.91em}
+    & .forge-arrow {left:24.6em;top:35em}
+    & .forge-result {top:34.15em;height:5.25em}
+    & .forge-result strong {top:1.57em}
+    & .forge-result .forge-slot {top:.5em}
+  }
+  &[data-mode=client] .work-slots {top:28.6em}
+  &[data-mode=artisan] .work-slots {top:25.9em}
+}
+#workshop-dialog[data-layout=tall] {
+  --cell:min(3.8em,30.4em/var(--n));
+  & .forge-stage {overflow:hidden auto;scrollbar-width:none}
+  & .forge-arrow {display:none}
+  & .forge-skill {white-space:normal;line-height:1.3;padding-block:.45em .5em}
+  & .forge-stage>.work-close {position:absolute;right:1.3em;top:1.1em}
+  & .work-order {order:1;width:32.2em}
+  & .work-wage {font-size:.96em}
+  & .work-mark {order:2;width:32.2em}
+  & .work-slots {order:3;width:32.2em;border-radius:1.3em}
+  & .work-slots::after {display:none}
+  & .work-tabs {order:4;display:flex;width:32.2em;gap:.4em}
+  & .work-tabs [data-do] {position:relative;inset:auto;flex:1 1 auto;width:auto;height:3.8em;padding:0 .5em;white-space:nowrap;border-top:.2em solid #fff;border-radius:1em}
+  & .work-tabs [data-do=recall] {flex:none;width:4.6em}
+  & .forge-result {order:5}
+  & .forge-card {order:6}
+  & .work-recipes {order:6;flex:1 1 20em!important;width:32.2em;min-height:14em;height:auto}
+  & .work-recipes>div {position:absolute;inset:2.2em 0 0;height:auto}
+  &[data-book] :is(.forge-card,.forge-bag,.work-order,.work-mark) {display:none}
+    &[data-mode=client]:not([data-book]) {
+    & .work-mark {order:5;align-self:start;width:14.8em;height:7.2em;margin-left:.2em}
+    & .work-mark .forge-slot {left:5.55em;top:2.75em}
+    & .forge-result {align-self:end;margin:-6.9em .2em .7em}
+  }
+
+  & .forge-bag {order:7;width:32.2em}
+  & .forge-bag>nav {left:.7em;top:2.6em;gap:.5em}
+  & .forge-bag>nav button {width:2.9em;height:2.9em}
+  & .forge-pods {left:22em;top:3.6em}
+  & .forge-find {--field:16.7em;--tall:2.9em;left:.7em;top:6em;width:20em;height:2.9em}
+  & .forge-types::after {top:1.35em}
+  & .forge-menu {top:2.85em;width:15.8em}
+  & .forge-loupe {width:2.9em;height:2.9em}
+  & .forge-bag>footer b {right:2.95em;top:6.85em}
+  & .forge-kama {right:.62em;top:6.45em}
+  & .forge-bag .forge-grid {left:.7em;top:9.3em;bottom:.6em;width:30em;height:auto}
+  & .forge-bag .forge-grid ul {width:28.8em;grid-template-columns:repeat(9,3.2em)}
+}

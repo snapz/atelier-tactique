@@ -1,4 +1,3 @@
-/* Statistiques du serveur (Kelav) : mêmes bandeaux, tableaux et boutons que le Kolizéum. */
 #server-stats {
   position:fixed;inset:0 calc(100vw - var(--map-left) - var(--retro-game-width)) max(0px,calc(100dvh - var(--retro-map-height))) var(--map-left);
   margin:auto;box-sizing:border-box;width:min(64em,96vw,var(--retro-game-width));height:min(42em,97dvh,var(--retro-map-height));
@@ -23,7 +22,7 @@
   & .stats-buttons {flex-wrap:wrap;gap:.35em}
   & .stats-buttons button[aria-pressed=true] {background:#393227;color:#eee6d0}
   & select {height:2em;min-width:13em;max-width:100%;padding:0 .4em;font:inherit;color:#514a3c;background:white;border:.1em solid #8f7d5a;border-radius:.32em}
-  & section {flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 .9em .6em;background:#beb998;scrollbar-color:#514a3c #b4ac8d}
+  & section {flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:0 .9em .6em;background:#beb998;}
   & section > p {margin:4em 1em;text-align:center}
   & footer {gap:.8em;min-height:2.9em;padding:.25em .9em;box-sizing:border-box;& p {flex:1;margin:0;font-size:.92em} & output {font-size:.92em;white-space:nowrap}}
   & h3 {margin:0;padding:0 .8em;font:bold 1em/2 Verdana,sans-serif;color:white;background:#514a3c}
@@ -71,8 +70,7 @@
     & td[data-games] {font-weight:bold;color:white;background:color-mix(in srgb,#8a641c calc(2 * var(--rate)),#a8301f)!important}
     & td[data-high=true] {background:color-mix(in srgb,#35712a calc(2 * var(--rate) - 100%),#8a641c)!important}
     & td[data-on] {outline:.18em solid #251c10;outline-offset:-.12em}}
-  /* Au doigt ou dans une fenêtre étroite, ces deux tableaux défilent : la classe reste visible à gauche. */
-  & :is(.stats-classes,.stats-clashes) :is(th,td):first-child {position:sticky;left:-.9em;z-index:1}
+    & :is(.stats-classes,.stats-clashes) :is(th,td):first-child {position:sticky;left:-.9em;z-index:1}
 
   & .stats-cards {display:grid;grid-template-columns:repeat(auto-fit,minmax(7.6em,1fr));gap:.45em;margin:.1em 0 .7em;
     & div {padding:.4em .5em;text-align:center;border:.1em solid #93866c;border-left:.35em solid var(--tone,#514a3c);border-radius:.35em;background:#d7d1b0}
@@ -94,7 +92,6 @@
     &[data-strong] small {font-weight:bold}}
 }
 #game-view #server-stats[open] {z-index:4;max-width:var(--retro-game-width);max-height:var(--retro-map-height)}
-/* Fenêtre étroite : le graphique passe sous les chiffres. */
 @media (max-width:480px) {#server-stats .stats-cards {grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px) {
   #server-stats {

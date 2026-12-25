@@ -1,16 +1,12 @@
-/* Fenêtre au style du client : liseré blanc arrondi, bandeau brun, corps beige, onglets bruns,
-   tableaux à lignes alternées et boutons orange, comme l'atelier d'équipement et les fenêtres natives. */
 .va-root { position: fixed; inset: 0; z-index: 2147483000; display: flex; align-items: center; justify-content: center;
   background: rgba(20, 14, 8, 0.3); -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
   font: 14px/1.4 Verdana, Tahoma, Geneva, sans-serif; color: #514a3c; }
 .va-root[hidden] { display: none; }
-/* Le chat du jeu reste utilisable : la borne se place à côté ou au-dessus. */
 .va-root .va-window { max-width: calc(100% - 12px); max-height: calc(100% - 12px); }
 .va-root.va-peek { opacity: .12; pointer-events: none; }
 html.va-chat-below #chat-panel { position: fixed; left: 0; right: 0; bottom: 0; z-index: 2147483000; width: 100%; height: clamp(170px, 26vh, 22rem); }
 html.va-open.touch-game.touch-chat #layout { z-index: 2147483001; }
 html.va-open.touch-game.touch-chat #game { visibility: hidden; }
-/* Un match trouvé, un tournoi ou une invitation passent devant la borne. */
 html.va-open :is(#koli-offer, #tour-alert, #party-alert, #guild-alert) { z-index: 2147483002 !important; }
 .va-root button { font: inherit; cursor: pointer; }
 .va-root button:disabled { cursor: default; }
@@ -98,10 +94,10 @@ html.va-open :is(#koli-offer, #tour-alert, #party-alert, #guild-alert) { z-index
 .va-bar { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: .5em .8em;
   background: #514a3c; color: #fff; }
 .va-bar-actions { display: flex; gap: .5em; }
-.va-root ::-webkit-scrollbar { width: 14px; height: 14px; }
-.va-root ::-webkit-scrollbar-track { background: #beb998; }
-.va-root ::-webkit-scrollbar-thumb { background: #514a3c; border: 4px solid #beb998; border-radius: 7px; }
-.va-root ::-webkit-scrollbar-thumb:hover { background: #3f392e; }
+.va-root ::-webkit-scrollbar { width: 13px; height: 13px; }
+.va-root ::-webkit-scrollbar-track { margin-block: 5px; background: var(--scroll-rail, #51381430) padding-box; border: solid transparent; border-width: 0 2px; border-radius: 7px; }
+.va-root ::-webkit-scrollbar-thumb { background: var(--scroll-thumb, #82683f) padding-box; border: solid transparent; border-width: 0 2px; border-radius: 7px; }
+.va-root ::-webkit-scrollbar-thumb:hover { background-color: var(--scroll-grip, #6b5230); }
 .va-toasts { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 2147483001; display: flex; flex-direction: column;
   gap: 8px; align-items: center; pointer-events: none; font: 14px/1.4 Verdana, Tahoma, Geneva, sans-serif; }
 .va-toast { pointer-events: auto; display: flex; align-items: center; gap: .7em; padding: .6em .8em; border: 4px solid #fff; border-radius: 12px;
@@ -115,7 +111,6 @@ html.va-open :is(#koli-offer, #tour-alert, #party-alert, #guild-alert) { z-index
 }
 @keyframes va-in { from { transform: translateY(-8px); opacity: 0; } }
 
-/* File, classement et tribunes */
 .va-root [hidden] {display:none!important}
 .va-root *, .va-root *::before, .va-root *::after {box-sizing:border-box}
 .va-root button, .va-root input {touch-action:manipulation}
@@ -173,7 +168,6 @@ html.va-open :is(#koli-offer, #tour-alert, #party-alert, #guild-alert) { z-index
 .va-watchers {gap:.35em}
 .va-elapsed {font-variant-numeric:tabular-nums}
 
-/* Avant le match, le chat et les deux joueurs occupent la même fenêtre. */
 .va-window.va-waiting {width:min(660px,96vw);height:min(526px,94dvh);font-size:clamp(14px,1.3vw,16px)}
 .va-waiting .va-game {background:#c9bf9d}
 .va-meeting {padding:.75em;flex:none}
@@ -259,7 +253,6 @@ html.va-open :is(#koli-offer, #tour-alert, #party-alert, #guild-alert) { z-index
   .va-home .va-table .va-btn {min-width:auto}
 }
 
-/* La liste défile indépendamment des règles quand le village est animé. */
 .va-roster {max-height:22em;overflow:auto}
 .va-roster th {position:sticky;top:0;background:#514a3c;z-index:1}
 .va-how {background:#d9d1b0;border:1px solid #988c71;border-radius:9px;overflow:hidden;margin-top:1.15em}
@@ -283,7 +276,6 @@ html.va-open :is(#koli-offer, #tour-alert, #party-alert, #guild-alert) { z-index
 }
 .va-result {color:#ffd47d}
 
-/* Air hockey : règles illustrées et prise du maillet. */
 .va-disc, .va-dofus {flex:none;display:block;width:30px;height:30px;margin:0 3px;border-radius:50%;border:2px solid #2b1d10}
 .va-disc-me {background:radial-gradient(circle at 50% 50%,#ffe2bd 0 28%,#ff7a1a 31% 62%,#ffc27a 64% 72%,#b34a06 75%)}
 .va-disc-puck {background:radial-gradient(circle at 38% 46%,#fff 0 9%,transparent 10%),radial-gradient(circle at 62% 46%,#fff 0 9%,transparent 10%),radial-gradient(circle at 50% 52%,#4b392c 0 42%,#fff8e6 46%)}
@@ -293,7 +285,6 @@ html.va-open :is(#koli-offer, #tour-alert, #party-alert, #guild-alert) { z-index
 .va-hockey {touch-action:none}
 .va-hockey.va-grab {cursor:grab}
 .va-hockey.va-held {cursor:none}
-/* Téléphone et petite tablette : la borne prend tout l'écran. */
 @media (pointer:coarse) and (max-width:1100px) and (max-height:1100px) {
   .va-root .va-window {width:100%;height:100%;max-width:100%;max-height:100%;border-width:2px;border-radius:.6em}
   .va-root .va-close {width:40px;height:40px}

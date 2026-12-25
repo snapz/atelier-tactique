@@ -1,4 +1,3 @@
-/* Tableau GM de Hakef, à deux volets sur ordinateur. */
 #vekah-gm .gb-bar, #vekah-gm .gb-heading, #vekah-gm .gb-filter, #vekah-gm .gb-pages,
 #vekah-gm .gb-profile, #vekah-gm .gb-row, #vekah-gm .gb-actions {
   display:flex; align-items:center; gap:7px;
@@ -71,7 +70,6 @@
 #vekah-gm .gb-amounts { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:4px; }
 #vekah-gm .gb-amounts button.gm-small { padding-inline:0; border-radius:6px; }
 #vekah-gm .gb-actions button { flex:1; padding-inline:6px; }
-/* Profils types et réglages facultatifs, repliés tant qu'on n'en a pas besoin. */
 #vekah-gm .gb-amounts.gb-types { grid-template-columns:repeat(3,minmax(0,1fr)); }
 #vekah-gm details.gb-advanced { background:#d6d0ae; border-radius:7px; }
 #vekah-gm details.gb-advanced[open] { padding-bottom:8px; }
@@ -139,7 +137,6 @@
 #vekah-gm .gb-lines li { padding:4px 7px; background:#ebe5c7; }
 #vekah-gm .gb-lines li:nth-child(even) { background:#c7c09d; }
 
-/* Pilotage d'une équipe et suivi des signalements. */
 #vekah-gm .gb-heading .gb-saving { flex:1; font-size:11px; }
 #vekah-gm .gb-filter input { min-width:0; }
 #vekah-gm .gb-activity .gb-tags { font-size:10px; }

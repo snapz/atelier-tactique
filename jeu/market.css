@@ -60,7 +60,7 @@
 .market-tools {gap:.4em}
 .market-list {
   height:17.65em;flex:auto;min-height:3em;overflow:auto;
-  scrollbar-color:#554e3e #d4cea9;scrollbar-gutter:stable;background:#c9c19e;
+ scrollbar-gutter:stable;background:#c9c19e;
 }
 .market-list button {
   display:grid;grid-template-columns:1.55em minmax(0,1fr) auto;align-items:center;
@@ -91,7 +91,7 @@
 #market-dialog[aria-busy=true] .market-card :is(nav,.market-list,footer,.market-launch,.market-withdraw) {pointer-events:none;opacity:.72}
 .market-detail {
   overflow:auto;display:flex;flex-direction:column;gap:.52em;font-size:.92em;
-  padding:.62em;background:var(--paper);scrollbar-color:#554e3e #d4cea9;
+  padding:.62em;background:var(--paper);
 }
 .market-detail>* {flex:none}
 .market-detail p,.market-detail small {margin:0}
@@ -110,7 +110,6 @@
   .market-portrait:not([hidden])+.market-card {max-height:82dvh}
   .market-list button {min-height:2em}
 }
-/* L'inventaire et le stock de la boutique restent visibles pendant la vente. */
 #market-dialog[open][data-mode=own] {
   font-size:clamp(11px,min(1.58vw,2.77dvh),26px);
   justify-content:space-between;align-items:start;width:min(61em,97vw);
@@ -124,7 +123,7 @@
 #market-dialog[data-mode=own] .market-bag ul {
   flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-content:start;
   gap:.14em;overflow:auto;list-style:none;padding:.3em;margin:0;
-  scrollbar-color:#554e3e #d4cea9;scrollbar-gutter:stable;background:#c9c19e;
+ scrollbar-gutter:stable;background:#c9c19e;
 }
 .market-bag li {position:relative;aspect-ratio:1;min-width:0;background:url('/converted/hud/slot-background.png') center/cover}
 .market-bag li::after {position:absolute;content:"";inset:0;background:url('/converted/hud/slot-border.png') center/cover;pointer-events:none}
@@ -151,85 +150,82 @@
   #market-dialog[data-mode=own] aside {top:0;bottom:0;height:max-content;width:min(23em,93vw)}
 }
 
-/* Les deux inventaires bordent la carte. La fiche centrale n'apparaît qu'à la sélection. */
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) {
+#bank-dialog {
   position:fixed;inset:auto;margin:0;padding:0;box-sizing:border-box;
   border:0;background:transparent;color:#514a3c;color-scheme:only light;
   max-width:none;max-height:none;box-shadow:none;overflow:hidden;font-family:Verdana,sans-serif;
 }
-:is(#bank-dialog,#crusher-dialog,#craft-dialog)[open] {display:flex;align-items:end;justify-content:space-between;padding:0 1.6% 1.9vh}
-#game-view:has(> :is(#bank-dialog,#crusher-dialog,#craft-dialog)[open]) :is(#map-location,#game-tools) {visibility:hidden}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog)::backdrop {background:transparent}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) [hidden],:is(#bank-dialog,#crusher-dialog,#craft-dialog) :is(output,.bank-empty):empty {display:none!important}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) section {
+#bank-dialog[open] {display:flex;align-items:end;justify-content:space-between;padding:0 1.6% 1.9vh}
+#game-view:has(> #bank-dialog[open]) :is(#map-location,#game-tools) {visibility:hidden}
+#bank-dialog::backdrop {background:transparent}
+#bank-dialog [hidden],#bank-dialog :is(output,.bank-empty):empty {display:none!important}
+#bank-dialog section {
   flex:none;width:18.55em;height:33.05em;max-height:97%;max-width:49.4%;box-shadow:none;
   display:grid;grid-template:2.1em 2.9em 2.42em minmax(0,1fr) 3.32em / minmax(0,1fr);
 }
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) section>header {padding:0 .4em;font-size:1.04em}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) header button {font:bold 1.14em/1 Arial;width:1em;height:1em;border-radius:0;border-color:#ffc57f}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) section>:is(nav,.market-tools,footer){background:none;padding:0 .68em}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) .market-icons {gap:.28em;padding-top:.12em}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) .market-icons button {width:1.76em;height:1.76em;border-width:.11em}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) .market-icons button[aria-pressed=true] {cursor:pointer}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) .bank-transfer svg {fill:#ffe847;stroke:#803209;stroke-width:1.1;width:100%;height:100%}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) .market-tools {align-items:start}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) .market-tools button {width:1.92em;height:1.92em;border-width:.11em}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) .market-tools :is(select,input) {height:1.93em;width:0;flex:1}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) .bank-grid {
+#bank-dialog section>header {padding:0 .4em;font-size:1.04em}
+#bank-dialog header button {font:bold 1.14em/1 Arial;width:1em;height:1em;border-radius:0;border-color:#ffc57f}
+#bank-dialog section>:is(nav,.market-tools,footer){background:none;padding:0 .68em}
+#bank-dialog .market-icons {gap:.28em;padding-top:.12em}
+#bank-dialog .market-icons button {width:1.76em;height:1.76em;border-width:.11em}
+#bank-dialog .market-icons button[aria-pressed=true] {cursor:pointer}
+#bank-dialog .bank-transfer svg {fill:#ffe847;stroke:#803209;stroke-width:1.1;width:100%;height:100%}
+#bank-dialog .market-tools {align-items:start}
+#bank-dialog .market-tools button {width:1.92em;height:1.92em;border-width:.11em}
+#bank-dialog .market-tools :is(select,input) {height:1.93em;width:0;flex:1}
+#bank-dialog .bank-grid {
   display:flex;margin:0 .68em;position:relative;min-width:0;min-height:0;
   background:#bdb898;
 }
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) .bank-grid ul {
+#bank-dialog .bank-grid ul {
   flex:1;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-auto-rows:calc(100% / 7);
   list-style:none;padding:0;margin:0;overflow-y:auto;overflow-x:hidden;scrollbar-width:none;overscroll-behavior:contain;
 }
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) .bank-grid li {
+#bank-dialog .bank-grid li {
   list-style:none;margin:.07em;padding:0;background:#bdb898;box-shadow:inset .09em .09em #8c836a,inset -.09em -.09em #eae6d2;
   min-height:0;min-width:0;position:relative;
 }
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) .bank-grid li button {
+#bank-dialog .bank-grid li button {
   position:absolute;inset:0;width:100%;height:100%;padding:.08em;min-height:0;border:0;border-radius:0;
   background:transparent;box-shadow:none;display:block;cursor:pointer;overflow:hidden;
 }
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) .bank-grid li:hover {box-shadow:inset 0 0 0 .11em #f60}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) .bank-grid li button:is(:hover,:focus-visible,[aria-pressed=true]) {
+#bank-dialog .bank-grid li:hover {box-shadow:inset 0 0 0 .11em #f60}
+#bank-dialog .bank-grid li button:is(:hover,:focus-visible,[aria-pressed=true]) {
   background:#ffb54d94;box-shadow:inset 0 0 0 .11em #f60;filter:none;
 }
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) .bank-grid li button img {display:block;width:100%;height:100%;object-fit:contain}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) .bank-grid b {
-  position:absolute;top:.24em;left:.12em;color:white;text-shadow:.05em .06em .08em #222,-.04em -.04em .04em #473c2c;
+#bank-dialog .bank-grid li button img {display:block;width:100%;height:100%;object-fit:contain}
+#bank-dialog .bank-grid b {
+  position:absolute;bottom:.14em;right:.12em;color:white;text-shadow:.05em .06em .08em #222,-.04em -.04em .04em #473c2c;
   font:700 .95em/1 Arial,sans-serif;pointer-events:none;
 }
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) .bank-grid [data-favorite]::after {
-  content:'★';position:absolute;bottom:.1em;right:.12em;color:#ffe356;font-size:.85em;text-shadow:0 0 .1em #231608;
+#bank-dialog .bank-grid [data-favorite]::after {
+  content:'★';position:absolute;top:.1em;left:.12em;color:#ffe356;font-size:.85em;text-shadow:0 0 .1em #231608;
 }
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) .bank-scroll {width:1.14em;display:flex;flex-direction:column;align-items:center}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) .bank-scroll button,:is(#bank-dialog,#crusher-dialog,#craft-dialog) .bank-money {
+#bank-dialog .bank-scroll {width:1.14em;display:flex;flex-direction:column;align-items:center}
+#bank-dialog .bank-money {
   background:none;box-shadow:none;border:0;border-radius:0;color:var(--brown);min-height:0;padding:0;
 }
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) .bank-scroll button {font:.8em/1.35 Arial,sans-serif;width:100%}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) .bank-scroll input {
-  writing-mode:vertical-lr;flex:1;min-height:0;width:.9em;appearance:none;
-  cursor:pointer;background:none;padding:0;margin:0;border:0;
+#bank-dialog .bank-scroll input {
+  writing-mode:vertical-lr;flex:1;min-height:0;width:.75em;appearance:none;
+  cursor:pointer;background:var(--scroll-rail);padding:0;margin:0;border:0;border-radius:.4em;
 }
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) .bank-scroll input::-webkit-slider-thumb {appearance:none;height:var(--thumb);width:.9em;background:#514a3c}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) .bank-scroll input::-moz-range-thumb {height:var(--thumb);width:100%;background:#514a3c;border:0;border-radius:0}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) .bank-scroll input:disabled {visibility:hidden}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) .bank-empty,:is(#bank-dialog,#crusher-dialog,#craft-dialog) output {
+#bank-dialog .bank-scroll input::-webkit-slider-thumb {appearance:none;height:var(--thumb);width:.75em;background:var(--scroll-thumb);border-radius:.4em}
+#bank-dialog .bank-scroll input::-webkit-slider-thumb:is(:hover,:active) {background:var(--scroll-grip)}
+#bank-dialog .bank-scroll input::-moz-range-thumb {height:var(--thumb);width:100%;background:var(--scroll-thumb);border:0;border-radius:.4em}
+#bank-dialog .bank-scroll input:disabled {visibility:hidden}
+#bank-dialog .bank-empty,#bank-dialog output {
   position:absolute;left:50%;transform:translateX(-50%);border-radius:.48em;
   color:#fff;background:#514a3cf5;padding:.35em .6em;max-width:90%;width:max-content;text-align:center;
 }
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) .bank-empty {top:43%;font-size:.87em;pointer-events:none}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) section>footer {gap:.6em}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) .bank-money {display:flex;flex:0 1 auto;align-items:center;margin-left:auto;gap:.35em;min-width:0}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) .bank-money[aria-pressed=true] {color:#b84b00;text-decoration:underline}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) .bank-money:disabled {opacity:1;filter:none}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) .bank-money img {width:1.84em;height:1.84em;object-fit:contain}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) .bank-money span {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
-/* Montant tapé à la place du total, comme dans l'échange. */
+#bank-dialog .bank-empty {top:43%;font-size:.87em;pointer-events:none}
+#bank-dialog section>footer {gap:.6em}
+#bank-dialog .bank-money {display:flex;flex:0 1 auto;align-items:center;margin-left:auto;gap:.35em;min-width:0}
+#bank-dialog .bank-money[aria-pressed=true] {color:#b84b00;text-decoration:underline}
+#bank-dialog .bank-money:disabled {opacity:1;filter:none}
+#bank-dialog .bank-money img {width:1.84em;height:1.84em;object-fit:contain}
+#bank-dialog .bank-money span {overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 #bank-dialog .bank-money,#bank-dialog .bank-amount input {font-variant-numeric:tabular-nums;word-spacing:.04em}
 #bank-dialog .bank-amount {display:flex;flex:0 1 auto;max-width:100%;align-items:center;margin-left:auto;gap:.35em;min-width:0}
-/* Les kamas ne pèsent rien : la barre de pods laisse sa place au montant. */
 #bank-dialog footer:has(.bank-amount:not([hidden])) .bank-load {display:none}
 #bank-dialog .bank-amount img {width:1.84em;height:1.84em;object-fit:contain;flex:none}
 #bank-dialog .bank-amount input {
@@ -243,65 +239,43 @@
 #bank-dialog .bank-amount button {flex:none;width:auto;height:1.7em;min-height:0;padding:0 .7em;border-width:.11em;border-radius:1em;font:bold .87em/1 Verdana,sans-serif}
 #bank-dialog .bank-money.bank-paid {border-radius:.35em;animation:trade-kamas .55s ease-in-out 3}
 @media (prefers-reduced-motion:reduce) {#bank-dialog .bank-money.bank-paid {animation-iteration-count:1}}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) footer small {
+#bank-dialog footer small {
   display:block;height:1em;font-size:1em;border:.09em solid var(--brown);background:var(--brown);
   border-radius:1em;flex:0 1 6.7em;min-width:2.25em;box-sizing:border-box;
 }
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) footer small::before {content:'';display:block;width:var(--load);height:100%;background:#f60;border-radius:inherit}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) footer small.overloaded::before {background:#d63218}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) aside {
+#bank-dialog footer small::before {content:'';display:block;width:var(--load);height:100%;background:#f60;border-radius:inherit}
+#bank-dialog footer small.overloaded::before {background:#d63218}
+#bank-dialog aside {
   position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:1;
   width:19.2em;max-width:93%;max-height:82%;font-size:.93em;
 }
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) aside header {flex:none}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) .bank-detail {
-  overflow:auto;overscroll-behavior:contain;padding:.6em;scrollbar-color:#514a3c #bdb898;font-size:.94em;
+#bank-dialog aside header {flex:none}
+#bank-dialog .bank-detail {
+  overflow:auto;overscroll-behavior:contain;padding:.6em;font-size:.94em;
 }
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) .bank-detail img {float:left;width:4em;height:4em;object-fit:contain;margin:0 .6em .4em 0}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) .bank-detail p {margin:.3em 0;overflow-wrap:anywhere}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) .bank-detail ul {clear:both;list-style:none;padding:0;margin:.45em 0;background:#b4ab8d}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) .bank-detail li {padding:.18em .35em}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) .bank-detail li:nth-child(odd) {background:#c8bf9e}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) form {
+#bank-dialog .bank-detail img {float:left;width:4em;height:4em;object-fit:contain;margin:0 .6em .4em 0}
+#bank-dialog .bank-detail p {margin:.3em 0;overflow-wrap:anywhere}
+#bank-dialog .bank-detail ul {clear:both;list-style:none;padding:0;margin:.45em 0;background:#b4ab8d}
+#bank-dialog .bank-detail li {padding:.18em .35em}
+#bank-dialog .bank-detail li:nth-child(odd) {background:#c8bf9e}
+#bank-dialog form {
   flex:none;background:#94866b;color:#fff;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
   padding:.55em;gap:.4em;font-size:.92em;
 }
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) form label {display:flex;align-items:center;gap:.35em;min-width:0;flex:1}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) form label input {min-width:0;width:6em;padding:.1em}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) form button[type=submit] {width:100%;font-weight:700}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog) output {bottom:1.5%;font-size:max(.82em,12px);z-index:2;pointer-events:none}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog).bank-compact[open] {padding:.25em .4em;align-items:center}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog).bank-compact section {grid-template-rows:2em 2.7em 2.2em minmax(0,1fr) 2.35em}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog).bank-compact .bank-grid ul {grid-auto-rows:25%}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog).bank-compact .bank-grid li:nth-child(n+21)[aria-hidden=true]:nth-child(5n+1),
-:is(#bank-dialog,#crusher-dialog,#craft-dialog).bank-compact .bank-grid li:nth-child(n+21)[aria-hidden=true]:nth-child(5n+1)~li {display:none}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog).bank-compact aside {font-size:clamp(12px,1.3em,17px);max-height:95%}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog).bank-compact .bank-grid {margin:0 .38em}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog).bank-compact .bank-scroll {display:none}
-:is(#bank-dialog,#crusher-dialog,#craft-dialog).bank-compact section>:is(nav,.market-tools,footer) {padding-inline:.38em}
+#bank-dialog form label {display:flex;align-items:center;gap:.35em;min-width:0;flex:1}
+#bank-dialog form label input {min-width:0;width:6em;padding:.1em}
+#bank-dialog form button[type=submit] {width:100%;font-weight:700}
+#bank-dialog output {bottom:1.5%;font-size:max(.82em,12px);z-index:2;pointer-events:none}
+#bank-dialog.bank-compact[open] {padding:.25em .4em;align-items:center}
+#bank-dialog.bank-compact section {grid-template-rows:2em 2.7em 2.2em minmax(0,1fr) 2.35em}
+#bank-dialog.bank-compact .bank-grid ul {grid-auto-rows:25%}
+#bank-dialog.bank-compact .bank-grid li:nth-child(n+21)[aria-hidden=true]:nth-child(5n+1),
+#bank-dialog.bank-compact .bank-grid li:nth-child(n+21)[aria-hidden=true]:nth-child(5n+1)~li {display:none}
+#bank-dialog.bank-compact aside {font-size:clamp(12px,1.3em,17px);max-height:95%}
+#bank-dialog.bank-compact .bank-grid {margin:0 .38em}
+#bank-dialog.bank-compact .bank-scroll {display:none}
+#bank-dialog.bank-compact section>:is(nav,.market-tools,footer) {padding-inline:.38em}
 
-/* Concasseur : huit cases et le butin à gauche, le sac à droite. */
-#crusher-dialog section {grid-template-rows:2.1em 2.7em minmax(0,1fr) .68em}
-#crusher-dialog .market-tools {align-items:center}
-#crusher-dialog .crusher-box {grid-template-rows:2.1em 2.1em 8.6em 3em minmax(0,1fr)}
-.crusher-box>p {margin:0;padding:0 .68em;align-self:center;font-weight:700}
-#crusher-dialog .crusher-box .bank-grid ul {grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:50%;overflow:hidden}
-.crusher-go {display:flex;align-items:center;justify-content:space-between;padding:0 .68em}
-.crusher-go button {min-width:8em;font-weight:700}
-.crusher-loot {overflow:auto;margin:0 .68em .68em;padding:.5em;background:#c8bf9e;scrollbar-color:#514a3c #bdb898}
-.crusher-loot p {margin:0 0 .4em}
-.crusher-loot ul {list-style:none;margin:0;padding:0}
-.crusher-loot li {display:flex;align-items:center;gap:.5em;padding:.15em .35em}
-.crusher-loot li:nth-child(odd) {background:#b4ab8d}
-.crusher-loot img {width:2.1em;height:2.1em;object-fit:contain}
-.crusher-loot button {margin-left:auto}
-#crusher-dialog.bank-compact section {grid-template-rows:2em 2.6em minmax(0,1fr) .5em}
-#crusher-dialog.bank-compact .crusher-box {grid-template-rows:2em 1.8em minmax(0,1.3fr) 2.5em minmax(0,1fr)}
-#crusher-dialog.bank-compact .crusher-box .bank-grid ul {grid-auto-rows:50%}
-#crusher-dialog.bank-compact :is(.crusher-box>p,.crusher-go) {padding-inline:.38em}
-#crusher-dialog.bank-compact .crusher-loot {margin:0 .38em .5em;padding:.3em}
-
-/* Hôtel de vente. La largeur et la hauteur suivent la même échelle que le texte. */
 #market-dialog[open][data-mode=auction] {
   --hdv-dark:#514a3c;--hdv-mid:#94866b;--hdv-light:#d4cea9;--hdv-a:#b4ab8d;--hdv-b:#c8bf9e;
   --hdv-stripes:repeating-linear-gradient(var(--hdv-a) 0 2em,var(--hdv-b) 2em 4em);
@@ -354,7 +328,6 @@
 .hdv-left nav {font-size:.87em}
 .hdv-items,.hdv-prices,.hdv-props ul {
   flex:1;overflow:auto;overscroll-behavior:contain;background:var(--hdv-stripes);
-  scrollbar-color:var(--hdv-dark) var(--hdv-b);
 }
 .hdv-items p {margin:.8em;font-size:.88em}
 .hdv-items button {

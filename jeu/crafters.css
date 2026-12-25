@@ -1,69 +1,177 @@
-/* Atelier à deux, livre des artisans et options de référencement. Le cadre et les cases sont ceux de la banque (market.css) et des métiers (jobs.css). */
-.crafter-options {display:flex;flex-direction:column;gap:.55em}
-.crafter-options .job-group+.job-group {margin-top:0}
-.crafter-options label {display:flex;align-items:center;gap:.5em;padding:.4em .7em}
-.crafter-options label:nth-of-type(odd) {background:#d6cbaa}
-.crafter-options input[type=checkbox] {width:1.25em;height:1.25em;accent-color:#e96a04}
-.crafter-options label:has(input:disabled) {color:#817960}
-.crafter-options input[type=range] {flex:1;max-width:14em;accent-color:#e96a04;padding:0}
-.crafter-options output {font-weight:bold;min-width:1.2em}
-.crafter-mode {display:flex;align-items:center;justify-content:space-between;padding:.45em .7em 0}
-.jobs-window .crafter-options button,.jobs-window .crafters-card button {border-radius:1.25em;border:.14em solid #514a3c;color:#fff;
-  background:linear-gradient(#ff9105,#ff6300 60%,#c84900);box-shadow:inset 0 .12em #ffbf78;padding:.24em 1.1em;font-size:.92em;text-shadow:0 1px #813a00}
-.jobs-window .crafter-options form>button {display:block;margin:.5em auto}
-
-@media (min-aspect-ratio:4/5) {
-  #crafters-book .jobs-content {grid-template-columns:15em minmax(0,1fr)}
+#crafters-book {
+  --u:1px;--row:2em;--brown:#514a3c;--sand:#d5cfaa;--orange:#ff6100;--dark:#b4ac8d;--light:#c9bf9d;
+  position:fixed;z-index:40;box-sizing:border-box;margin:0;padding:0;border:0;max-width:none;max-height:none;overflow:visible;background:transparent;
+  font:calc(10 * var(--u))/1.2 Verdana,Geneva,sans-serif;color:var(--brown);color-scheme:only light;
 }
-#crafters-book .crafters-table {flex:1;min-height:0;overflow:auto;scrollbar-color:#83775d #ded8b9;scrollbar-width:thin}
-#crafters-book thead th {position:sticky;top:0;z-index:1}
-#crafters-book tbody tr {cursor:pointer}
-#crafters-book tbody tr:hover {background:#f3e7ad}
-#crafters-book tbody tr[aria-selected=true] {background:#e8ae56}
-#crafters-book td button {border:0;background:none;padding:0;font-weight:bold;text-align:left}
-.crafters-card {flex:none;background:#e4dab9;border-top:.08em solid #8a7959;padding:.5em .7em;display:grid;grid-template-columns:1fr auto;gap:.2em .8em}
-.crafters-card ul {margin:0;padding:0;list-style:none;grid-column:1;display:flex;flex-wrap:wrap;gap:.1em 1.1em}
-.crafters-card .job-actions {grid-column:2;grid-row:1/3;flex-direction:column;padding:0}
-
-#craft-dialog {z-index:40}
-#craft-dialog>section {width:19em;grid-template-rows:2.1em 2.7em 1.8em minmax(0,1fr) .68em}
-#craft-dialog .craft-box {grid-template-rows:2.1em minmax(0,1fr) auto auto auto}
-#craft-dialog header span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#craft-dialog .craft-baskets {padding:.35em .68em 0;overflow:auto;scrollbar-width:none;display:flex;flex-direction:column;gap:.3em;min-height:0}
-#craft-dialog .craft-basket {flex:none}
-#craft-dialog .craft-basket h4 {margin:0;display:flex;justify-content:space-between;align-items:center;gap:.4em;min-height:1.65em;padding:0 .45em;
-  background:#514a3c;color:white;font-size:.92em;border-radius:.4em .4em 0 0}
-#craft-dialog .craft-basket h4 span {overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-#craft-dialog .craft-basket[data-ready] h4 {background:#4c7a1c}
-#craft-dialog .craft-basket .bank-grid {margin:0}
-#craft-dialog .craft-basket ul {grid-template-columns:repeat(6,minmax(0,1fr));grid-auto-rows:2.45em;max-height:4.9em}
-#craft-dialog .craft-kamas {flex:none;min-height:0;height:1.4em;padding:0 1.55em 0 .6em;border:0;border-radius:.4em;box-shadow:none;font:inherit;font-weight:bold;
-  color:#514a3c;background:#f8f3e7 url('/converted/hud/bag-kama.png') right .15em center / 1.25em auto no-repeat}
-#craft-dialog .craft-kamas:disabled {opacity:1;filter:none;color:white;background-color:transparent}
-#craft-dialog .craft-kamas:enabled:is(:hover,:focus-visible) {outline:.13em solid #f60;background-color:#fff6ce}
-#craft-dialog .craft-product {display:flex;align-items:center;justify-content:space-between;gap:.5em;padding:.3em .68em .1em;font-size:.88em;line-height:1.15;min-height:3em}
-#craft-dialog .craft-product span {display:flex;align-items:center;gap:.4em;min-width:0}
-#craft-dialog .craft-product img {width:2.4em;height:2.4em;object-fit:contain;flex:none}
-#craft-dialog .craft-box>small {padding:0 .68em;font-size:.76em;line-height:1.2}
-#craft-dialog .craft-go {display:flex;align-items:center;justify-content:space-between;gap:.4em;padding:.35em .68em .5em}
-#craft-dialog .craft-go button {min-width:0;width:auto;white-space:nowrap;padding-inline:.55em}
-#craft-dialog .craft-go button:last-child {font-weight:700;min-width:8.6em}
-#craft-dialog .craft-go button[data-ready] {filter:brightness(.75)}
-#craft-dialog .craft-useful {display:flex;align-items:center;gap:.4em;padding:0 .68em;font-size:.92em}
-#craft-dialog .craft-useful input {accent-color:#e96a04;width:1.15em;height:1.15em;margin:0}
-#craft-dialog form div {display:flex;flex-wrap:wrap;gap:.4em;width:100%}
-#craft-dialog form div button {flex:1 1 30%;width:auto;font-weight:700}
-#craft-dialog.bank-compact .craft-box {grid-template-rows:2em minmax(0,1fr) auto auto auto}
-#craft-dialog.bank-compact>section:last-of-type {grid-template-rows:2em 2.6em 1.7em minmax(0,1fr) .5em}
-#craft-dialog.bank-compact .craft-basket li:nth-child(n+7)[aria-hidden=true] {display:none}
-#craft-dialog.bank-compact .craft-product {min-height:0}
-#craft-dialog.bank-compact .craft-box>small {display:none}
-#craft-dialog .craft-product button {flex:none;width:auto;min-width:6.4em}
-#craft-dialog .craft-useful {justify-content:flex-start}
-#craft-dialog .craft-useful input {flex:none}
-/* Écran debout : la fiche de l'artisan reprend ce que le tableau ne montre plus. */
-@media (max-aspect-ratio:4/5) {
-  #crafters-book :is(th,td):nth-child(5),#crafters-book :is(th,td):nth-child(6),#crafters-book :is(th,td):nth-child(7) {display:none}
-  .crafters-card {grid-template-columns:minmax(0,1fr)}
-  .crafters-card .job-actions {grid-column:1;grid-row:auto;flex-direction:row}
+#crafters-book [hidden] {display:none!important}
+#crafters-book:focus {outline:none}
+#crafters-book button {
+  box-sizing:border-box;margin:0;min-width:0;min-height:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font:inherit;color:inherit;text-shadow:none;cursor:pointer;touch-action:manipulation;
 }
+#crafters-book button:focus-visible {outline:.15em solid #fff;outline-offset:-.1em;box-shadow:0 0 0 .1em #2b2620}
+#crafters-book ul {list-style:none;margin:0;padding:0}
+#crafters-book img {display:block;object-fit:contain;pointer-events:none}
+.crafters-stage {position:absolute;inset:0;translate:var(--shift,0) 0}
+.crafters-stage>* {position:absolute}
+:is(.crafters-list,.crafters-card>div)>header {position:relative;display:flex;align-items:center;justify-content:space-between;height:2.2em;background:var(--brown);color:#fff;font-weight:700}
+:is(.crafters-list,.crafters-card>div)>header>span {font-size:1.1em}
+#crafters-book header button {position:absolute;top:.5em;width:1.25em;height:1.25em;background:url('/converted/hud/window-close.png') center/100% 100% no-repeat}
+
+.crafters-list {left:2.1em;top:2.2em;width:70em;height:38.45em;box-sizing:border-box;border:.3em solid #fff;border-radius:1.3em 1.3em 0 0;background:var(--sand);overflow:hidden}
+.crafters-list>header {padding:.17em 0 0 .42em}
+#crafters-book .crafters-list>header button {right:.45em}
+.crafters-job>span {position:absolute;left:.84em;top:2.81em;font-size:1.1em}
+#crafters-book .crafters-types {position:absolute;left:7.2em;top:2.7em;width:17em;height:2em;border:.1em solid #bd9f78;border-radius:.4em;background:#fff;text-align:left;padding:0 2em .12em .52em}
+#crafters-book .crafters-types::after {content:"";position:absolute;right:.55em;top:.88em;border:.4em solid transparent;border-top-color:#333;border-bottom:0}
+.crafters-types span {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crafters-menu {position:absolute;z-index:2;left:7.6em;top:4.7em;width:16em;height:20.1em;box-sizing:border-box;border:solid #bd9f78;border-width:0 .1em .1em;background:#fff;display:flex}
+.crafters-menu ul {flex:1;min-width:0;height:20em}
+.crafters-menu li {box-sizing:border-box;height:2em;line-height:1.88em;padding:0 .22em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer;scroll-snap-align:start}
+.crafters-menu li:hover {background:#b38e64}
+.crafters-menu .forge-bar {width:1.2em;background:#e0d1c2}
+.crafters-menu .forge-bar i {left:.1em;right:.1em;background:#bc9e78}
+.crafters-menu .forge-bar .forge-up::after {border-width:0 .24em .4em;border-bottom-color:#bc9e78}
+.crafters-menu .forge-bar .forge-down::after {border-width:.4em .24em 0;border-top-color:#bc9e78}
+:is(.crafters-menu,.crafters-rows) ul {overflow:hidden auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none}
+:is(.crafters-menu,.crafters-rows) ul::-webkit-scrollbar {display:none}
+#crafters-book .forge-bar button {position:absolute;left:0;width:100%;height:1.2em}
+#crafters-book .forge-bar .forge-up {top:0}
+#crafters-book .forge-bar .forge-down {bottom:0}
+.crafters-head {position:absolute;left:.7em;top:5.1em;width:68em;height:var(--row);background:var(--brown);color:#fff}
+#crafters-book .crafters-head button {position:absolute;inset:0 auto 0 0;text-align:center;overflow:hidden}
+#crafters-book .crafters-head button:focus-visible {outline-offset:-.2em}
+.crafters-head span {display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-bottom:.12em}
+#crafters-book .crafters-head button:nth-child(1) {left:2.6em;width:12.65em}
+#crafters-book .crafters-head button:nth-child(2) {left:15.25em;width:3.45em}
+#crafters-book .crafters-head button:nth-child(3) {left:18.75em;width:19.2em}
+#crafters-book .crafters-head button:nth-child(4) {left:38em;width:8.85em}
+#crafters-book .crafters-head button:nth-child(5) {left:46.85em;width:8.85em}
+#crafters-book .crafters-head button:nth-child(6) {left:55.7em;width:5.8em}
+#crafters-book .crafters-head button:nth-child(7) {left:61.5em;width:5.75em}
+.crafters-rows {position:absolute;left:.7em;top:calc(5.1em + var(--row));width:68em;height:30em;display:flex}
+.crafters-rows ul {flex:1;min-width:0}
+.crafters-rows li {height:var(--row);background:var(--dark);scroll-snap-align:start}
+.crafters-rows li:nth-child(even) {background:var(--light)}
+#crafters-book .crafters-rows button {position:relative;display:block;width:68em;height:var(--row);text-align:left}
+#crafters-book .crafters-rows button:is(:hover,:focus-visible) {background:#93866c}
+.crafters-rows button>* {position:absolute;top:calc(var(--row)/2 - .67em);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.crafters-rows button>img {left:.68em;top:calc(var(--row)/2 - .82em);width:1.7em;height:1.62em}
+.crafters-rows button>b {left:3.1em;width:12em;text-align:left}
+.crafters-rows span:nth-of-type(1) {left:15.4em;width:3.05em}
+.crafters-rows span:nth-of-type(2) {left:18.7em;width:18.8em}
+.crafters-rows span:nth-of-type(3) {left:38em;width:8.55em}
+.crafters-rows span:nth-of-type(4) {left:46.7em;width:8.6em}
+.crafters-rows span:nth-of-type(5) {left:55.6em;width:5.5em}
+.crafters-rows span:nth-of-type(6) {left:61.4em;width:5.5em}
+.crafters-rows::after {
+  content:"";position:absolute;inset:0;pointer-events:none;--line:#9b977b;
+  background:linear-gradient(var(--line),var(--line)) 15.2em 0/.1em 100% no-repeat,linear-gradient(var(--line),var(--line)) 18.5em 0/.1em 100% no-repeat,
+    linear-gradient(var(--line),var(--line)) 37.8em 0/.1em 100% no-repeat,linear-gradient(var(--line),var(--line)) 46.58em 0/.1em 100% no-repeat,
+    linear-gradient(var(--line),var(--line)) 55.4em 0/.1em 100% no-repeat,linear-gradient(var(--line),var(--line)) 61.2em 0/.1em 100% no-repeat;
+}
+.crafters-rows .forge-bar {position:absolute;right:0}
+.crafters-rows .forge-bar[data-idle] {display:none}
+#crafters-book :is(.crafters-tab,.crafters-card nav button) {
+  height:2em;padding-top:.18em;border:.2em solid #fff;border-top:0;border-radius:0 0 1em 1em;color:#fff;background:linear-gradient(var(--orange) 55%,#d15000);
+}
+#crafters-book :is(.crafters-tab,.crafters-card nav button)::first-line {font-size:1.1em}
+#crafters-book :is(.crafters-tab,.crafters-card nav button):active {background:var(--brown);padding:.28em 0 0 .1em}
+#crafters-book .crafters-tab {left:60.1em;top:40.65em;width:10em}
+
+.crafters-card {left:22.1em;top:3.7em;width:30em;height:32.9em;z-index:3}
+.crafters-card>div {
+  position:absolute;inset:0 0 auto;height:30.9em;box-sizing:border-box;border:.3em solid #fff;border-radius:1.3em;background:var(--sand);overflow:hidden;font-size:1em;
+}
+.crafters-card>div>header {padding:.17em 0 0 .42em}
+#crafters-book .crafters-card>div>header button {right:.45em}
+.crafters-card>div {background:linear-gradient(var(--light),var(--light)) 8.1em 3.8em/21.3em 2em no-repeat,linear-gradient(var(--light),var(--light)) 8.1em 7.8em/21.3em 2em no-repeat,
+  linear-gradient(var(--light),var(--light)) 0 27.4em/100% 2em no-repeat,var(--sand)}
+.crafters-card canvas {position:absolute;left:.6em;top:3em;width:7.6em;height:7.6em;box-sizing:border-box;border:.1em solid var(--light);background:#ede7d3}
+.crafters-card>div>:is(strong,span) {position:absolute;left:8.18em;right:.5em;font-size:1.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.crafters-card>div>strong {top:3.72em}
+.crafters-card>div>span:nth-of-type(1) {top:5.54em}
+.crafters-card>div>span:nth-of-type(2) {top:7.36em}
+.crafters-card h4 {position:relative;margin:8.38em 0 0;height:1.818em;line-height:1.79em;padding-left:.27em;background:var(--brown);color:#fff;font-size:1.1em;font-weight:700}
+.crafters-card h4~h4 {margin-top:0}
+.crafters-card p {display:flex;justify-content:space-between;gap:.6em;margin:0;height:1.818em;line-height:1.79em;padding:0 .64em 0 1.18em;font-size:1.1em;white-space:nowrap}
+.crafters-card p b {font-weight:400;overflow:hidden;text-overflow:ellipsis}
+.crafters-card h4+p+p {background:var(--light)}
+.crafters-card .crafters-mark {position:relative;justify-content:flex-start;padding-left:3em}
+.crafters-card .crafters-mark~.crafters-mark {padding-left:3.91em}
+.crafters-card .crafters-mark::before,.crafters-card .crafters-mark[aria-checked=true]::after {content:"";position:absolute;left:.88em;top:.35em;width:1.14em;height:1.09em;box-sizing:border-box}
+.crafters-card .crafters-mark::before {border:.1em solid #383329;background:#b2b2b2}
+.crafters-card .crafters-mark~.crafters-mark::before,.crafters-card .crafters-mark~.crafters-mark[aria-checked=true]::after {left:1.79em}
+.crafters-card .crafters-mark[aria-checked=true]::after {background:#000;clip-path:polygon(20% 37.5%,31% 37.5%,42% 50%,72% 20.8%,80% 20.8%,80% 41.7%,44% 79%,40% 79%,20% 60%)}
+.crafters-card h4~h4~.crafters-mark~p:not(.crafters-mark) {padding:0 .5em 0 .91em}
+.crafters-card nav button {position:absolute;top:30.9em}
+#crafters-book .crafters-card nav button:nth-child(1) {left:1em;width:8em}
+#crafters-book .crafters-card nav button:nth-child(2) {left:10em;width:11em}
+#crafters-book .crafters-card nav button:nth-child(3) {left:22em;width:7em}
+
+@media (pointer:coarse) {
+  #crafters-book {--row:2.9em}
+  .crafters-rows {height:29em}
+  #crafters-book :is(.crafters-types,.crafters-tab,.crafters-card nav button)::before {content:"";position:absolute;inset:-.6em -.4em -.5em}
+  #crafters-book header button::before {content:"";position:absolute;inset:-1em -.8em -1em -2em}
+  #crafters-book :is(.crafters-tab,.crafters-card nav button) {z-index:1}
+  #crafters-book .crafters-menu li {height:max(2em,34px);line-height:max(1.88em,33px)}
+  #crafters-book .forge-bar button {pointer-events:none}
+}
+#crafters-book:is([data-layout=fit],[data-layout=tall]) {--row:2.9em;background:#1d1a15e8}
+#crafters-book[data-layout=fit] {
+  & .crafters-stage {top:-2em}
+  & .crafters-list {height:32.1em}
+  & .crafters-rows {height:23.2em}
+  & .crafters-tab {top:34.25em;height:3em}
+}
+#crafters-book[data-layout=tall] .crafters-list {left:.4em;right:.4em;top:.4em;bottom:3em;width:auto;height:auto}
+#crafters-book[data-layout=tall] .crafters-types {width:21em}
+#crafters-book[data-layout=tall] .crafters-menu {width:20em}
+#crafters-book[data-layout=tall] :is(.crafters-head,.crafters-rows) {left:0;right:0;width:auto}
+#crafters-book[data-layout=tall] .crafters-rows {height:auto;bottom:0;background:repeating-linear-gradient(var(--dark) 0 2.9em,var(--light) 2.9em 5.8em)}
+#crafters-book[data-layout=tall] .crafters-rows button {width:100%}
+#crafters-book[data-layout=tall] .crafters-rows span:nth-of-type(2) {width:auto;right:.4em}
+#crafters-book[data-layout=tall] .crafters-head button:nth-child(3) {width:auto;right:0}
+#crafters-book[data-layout=tall] :is(.crafters-head button:nth-child(n+4),.crafters-rows span:nth-of-type(n+3)) {display:none}
+#crafters-book[data-layout=tall] .crafters-rows::after {background-size:.1em 100%,.1em 100%,0 0,0 0,0 0,0 0}
+#crafters-book[data-layout=tall] .crafters-tab {left:auto;right:3em;top:auto;bottom:1em}
+#crafters-book[data-layout=tall] .crafters-card {left:50%;top:6em;translate:-50% 0}
+@media (prefers-reduced-motion:no-preference) {
+  :is(.crafters-list,.crafters-tab,.crafters-card) {animation:trade-pop .14s ease-out}
+  #crafters-book:not([open]) {
+    opacity:0;transition:all 0s .1s allow-discrete,opacity .07s ease-in .03s,pointer-events 0s;
+    & .crafters-stage>* {animation:none;scale:.965;transition:scale .1s ease-in}
+  }
+}
+#crafters-book:not([open]),#crafters-book:not([open]) * {pointer-events:none!important}
+
+.crafter-options {--brown:#514a3c;--light:#c9bf9d;--band:#93866c;--foot:#beb998;color:var(--brown);line-height:1.2}
+.crafter-options h4 {position:relative;margin:0;height:2em;line-height:2.03em;padding:0 0 0 .64em;background:var(--band);color:#fff;font-size:1.1em;font-weight:700}
+.crafter-options form {margin:0}
+.crafter-options form>label {position:relative;box-sizing:border-box;display:flex;align-items:center;height:2em;background:var(--light)}
+.crafter-options .crafter-check {padding-left:2.98em;height:3em;padding-top:.84em;cursor:pointer}
+.crafter-options .crafter-check+.crafter-check {padding-left:3.98em;height:2em;padding:0 0 .16em 3.98em}
+.crafter-options .crafter-check input {
+  appearance:none;position:absolute;left:.7em;top:1.4em;width:1.25em;height:1.25em;min-width:0;min-height:0;margin:0;border:.1em solid var(--brown);border-radius:0;background:#fff;box-sizing:border-box;font:inherit;cursor:pointer;
+}
+.crafter-options .crafter-check+.crafter-check input {left:1.7em;top:.4em}
+.crafter-options .crafter-check input:disabled {border-color:#383329;background:#b2b2b2;cursor:default}
+.crafter-options .crafter-check:has(input:checked)::after {content:"";position:absolute;pointer-events:none;left:.7em;top:1.4em;width:1.25em;height:1.25em;background:#000;clip-path:polygon(20% 37.5%,31% 37.5%,42% 50%,72% 20.8%,80% 20.8%,80% 41.7%,44% 79%,40% 79%,20% 60%)}
+.crafter-options .crafter-check+.crafter-check:has(input:checked)::after {left:1.7em;top:.4em}
+.crafter-options .crafter-check+.crafter-check::before {content:"";position:absolute;left:1.27em;top:-.2em;width:.3em;height:1.2em;border:solid var(--brown);border-width:0 0 .1em .1em}
+.crafter-options .crafter-least {height:3em;padding:0 0 .38em .8em}
+.crafter-bars {position:absolute;left:19.2em;top:.55em;display:flex;align-items:flex-end;gap:.27em;width:6em;height:1.4em}
+.crafter-bars i {flex:1;background:#b4ac8d}
+.crafter-bars i[data-on] {background:#f60}
+.crafter-options .crafter-bars input {position:absolute;inset:-.4em 0;width:100%;height:auto;min-width:0;min-height:0;margin:0;padding:0;opacity:0;cursor:pointer}
+.crafter-bars:has(input:focus-visible) {outline:.15em solid #fff;outline-offset:.2em}
+.crafter-options output {position:absolute;left:25.8em;white-space:nowrap}
+.crafter-options .crafter-foot {display:grid;place-items:center;height:4em;padding:0;background:var(--foot);font-size:1em}
+.crafter-options .crafter-foot button {
+  translate:-.47em 0;box-sizing:border-box;width:10em;height:2em;min-width:0;min-height:0;margin:0;padding:0;border:.1em solid #4e4028;border-radius:1em;background:linear-gradient(#ff6100 55%,#cf4f00);box-shadow:inset 0 .1em #eca272;color:#fff;font:inherit;text-shadow:none;cursor:pointer;
+}
+.crafter-options .crafter-foot button:enabled:active {background:var(--brown);border-color:#ccc;box-shadow:inset 0 -.1em #afa085;padding:.1em 0 0 .1em}
+.crafter-options .crafter-foot button:disabled {filter:brightness(.7);opacity:1;cursor:default}
+.crafter-options h4:not(:first-child)::after {content:"";position:absolute;right:.4em;top:.4em;width:1.2em;height:1.2em;background:#900;clip-path:polygon(18% 0,50% 32%,82% 0,100% 18%,68% 50%,100% 82%,82% 100%,50% 68%,18% 100%,0 82%,32% 50%,0 18%)}
+.crafter-options h4[data-open]::after {background:#090;clip-path:polygon(0 26%,11.5% 26%,32.7% 48%,81% 0,92.3% 0,92.3% 33%,38% 89%,31% 89%,0 59%)}
+.crafter-options p {margin:0;box-sizing:border-box;min-height:11.8em;padding:.48em .5em .5em .31em;background:var(--light);line-height:1.2;white-space:pre-line}

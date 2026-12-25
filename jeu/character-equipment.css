@@ -70,15 +70,10 @@ html[data-mode="arena"].character-lobby ruffle-player {
   clip-path: inset(1px 0 0);
 }
 html[data-mode="arena"].character-lobby.character-selection ruffle-player {
-  /* Les bords du canvas peuvent garder un trait clair après le retour en sélection. */
-  clip-path: inset(2px 2px 0);
+    clip-path: inset(2px 2px 0);
 }
-/* Atelier d’équipement : une fenêtre du client. Couleurs relevées au pixel sur les fenêtres natives
-   (Caractéristiques, Ton inventaire, Tes sorts, Options) : cadre blanc arrondi, bandeau #514a3c,
-   corps #d5cfaa, onglets rectangulaires, listes #c9bf9d / #b4ac8d, boutons orange à liseré brun. */
 .equipment-dialog {
-  /* Texte un peu plus grand que la première version, proche des fenêtres du jeu en plein écran. */
-  --ui: clamp(13px, 1vw, 17px);
+    --ui: clamp(13px, 1vw, 17px);
   --g-title: #514a3c;
   --g-title-deep: #494236;
   --g-ink: #514a3c;
@@ -116,10 +111,8 @@ html[data-mode="arena"].character-lobby.character-selection ruffle-player {
   overflow: auto;
   font: var(--ui)/1.35 Verdana, Tahoma, 'DejaVu Sans', sans-serif;
 }
-/* Keep the scenery fixed while the workshop scrolls on smaller screens. */
 .equipment-dialog::before, .equipment-dialog::after { position: fixed; }
 .equipment-dialog::backdrop { background: #1c150eef; }
-/* En jeu, seule la fenêtre recouvre la carte. Le décor reste réservé à la création. */
 .equipment-dialog-game { background: transparent; }
 .equipment-dialog-game::backdrop {
   background: transparent;
@@ -137,7 +130,6 @@ html[data-mode="arena"].character-lobby.character-selection ruffle-player {
 .equipment-dialog h1, .equipment-dialog h2, .equipment-dialog h3, .equipment-dialog p { margin: 0; }
 .equipment-dialog [hidden] { display: none !important; }
 
-/* La fenêtre : bord clair arrondi, bandeau de titre brun, corps beige. */
 .equipment-panel {
   box-sizing: border-box;
   display: grid;
@@ -232,7 +224,6 @@ html[data-mode="arena"].character-lobby.character-selection ruffle-player {
   padding: .7em .7em .4em;
 }
 
-/* Sous-fenêtres : onglets bruns sur une bande, contenu beige bordé. */
 .equipment-details, .equipment-shop {
   display: flex;
   flex-direction: column;
@@ -290,7 +281,6 @@ html[data-mode="arena"].character-lobby.character-selection ruffle-player {
 .equipment-characteristics { font-size: clamp(.86em, 1.85dvh, 1em); }
 .equipment-characteristics > section + section { margin-top: 1em; }
 
-/* Titres de section : libellé Verdana gras brun, comme « Combat PvP » des Options. */
 .equipment-stat-section { min-width: 0; }
 .equipment-stat-section h2, .equipment-builds h2, .equipment-mine h2, .equipment-forge h3 {
   font: bold 1.05em/1.3 Verdana, Tahoma, sans-serif;
@@ -347,15 +337,13 @@ html[data-mode="arena"].character-lobby.character-selection ruffle-player {
 .equipment-stat-icon[data-stat="critiques"] { color: var(--g-bad); }
 .equipment-stat-icon[data-stat="po"] { color: #226d60; }
 
-/* Inventaire : zone sombre du jeu, cases grises bordées de clair. */
 .equipment-inventory {
   container-type: inline-size;
   --slot-size: clamp(34px, min(13.6cqi, 5.7dvh), 68px);
   --slot-gap: clamp(3px, 1cqi, 9px);
   --slot-top: calc(var(--slot-size) * .15);
   display: grid;
-  /* Le cadrage suit les cases d’équipement. Les panoplies occupent la hauteur restante. */
-  grid-template-rows: auto max-content auto auto minmax(0, 1fr);
+    grid-template-rows: auto max-content auto auto minmax(0, 1fr);
   gap: var(--slot-gap);
   overflow: hidden;
   min-width: 0;
@@ -456,7 +444,6 @@ html[data-mode="arena"].character-lobby.character-selection ruffle-player {
 }
 .equipment-slot .equipment-slot-icon img { width: 100%; height: 100%; min-height: 0; }
 .equipment-slot-icon.is-placeholder { filter: grayscale(1) brightness(1.15); opacity: .45; }
-/* Exos et bonus forgés empilés dans le coin de la case. */
 .equipment-exo {
   position: absolute;
   top: 2px;
@@ -562,7 +549,6 @@ html[data-mode="arena"].character-lobby.character-selection ruffle-player {
   transform: translateY(-90%);
   filter: drop-shadow(1px 3px 3px #17120880);
 }
-/* Use the stone illustration's cover box as the coordinate system for the feet. */
 .equipment-portrait-stage {
   position: absolute;
   top: 50%;
@@ -665,10 +651,8 @@ html[data-mode="arena"].character-lobby.character-selection ruffle-player {
 .equipment-stats dt { order: 1; font-size: .88em; color: #d9d0b8; }
 .equipment-stats dd { margin: 0; font-weight: bold; color: #fff; white-space: nowrap; }
 
-/* Catalogue : champs du client, liste à lignes alternées, bouton orange. */
 .equipment-catalogue { display: flex; flex-direction: column; }
 .equipment-filters { display: grid; grid-template-columns: minmax(0, 1fr) minmax(9em, 1fr) minmax(9em, .9fr) auto; gap: 5px; }
-/* Dans un panneau étroit, le niveau passe à la ligne : la recherche garde la place d'un nom d'objet. */
 .equipment-catalogue > .equipment-filters { display: flex; flex-wrap: wrap; }
 .equipment-catalogue > .equipment-filters > .equipment-search { flex: 1 1 11em; }
 .equipment-catalogue > .equipment-filters > select { flex: 1 1 9em; min-width: 0; }
@@ -713,7 +697,6 @@ html[data-mode="arena"].character-lobby.character-selection ruffle-player {
   background-color: var(--g-field);
   color: var(--g-ink);
 }
-/* Répété : la place de la flèche passe avant la marge des champs ci-dessus. */
 .equipment-dialog.equipment-dialog select {
   appearance: none;
   padding-right: 1.6em;
@@ -724,7 +707,6 @@ html[data-mode="arena"].character-lobby.character-selection ruffle-player {
 }
 .equipment-dialog input::placeholder { color: #93866c; }
 
-/* Recherche avancée : bouton à côté des filtres, puis un cadre de case de sac avec trois critères. */
 .equipment-dialog .equipment-advanced-toggle {
   display: grid;
   place-items: center;
@@ -755,7 +737,6 @@ html[data-mode="arena"].character-lobby.character-selection ruffle-player {
 .equipment-advanced-count { font-size: .88em; color: var(--g-muted); }
 .equipment-advanced-footer .equipment-secondary { font-size: .88em; padding-block: .15em; }
 
-/* Mes builds : enregistrement, outils de tri, liste des builds du compte et actions du build choisi. */
 .equipment-mine { display: flex; flex-direction: column; gap: .45em; }
 .equipment-mine-save { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px; }
 .equipment-saved {
@@ -817,7 +798,6 @@ html[data-mode="arena"].character-lobby.character-selection ruffle-player {
 .equipment-saved-question { flex: 1 1 12em; }
 .equipment-dialog .equipment-saved-move { padding-inline: .6em; }
 .equipment-saved-rename { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 5px; flex: 1; }
-/* Ordre des builds dans l’inventaire du jeu : quatre pages de huit cases, déplacées à la souris. */
 .equipment-order { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: .5em; padding: .4em .5em .5em; background: var(--g-row-alt); }
 .equipment-order-page { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 2px; align-content: start; }
 .equipment-order-label { grid-column: 1 / -1; font-size: .78em; color: var(--g-muted); }
@@ -842,7 +822,6 @@ html[data-mode="arena"].character-lobby.character-selection ruffle-player {
 .equipment-dialog .equipment-order-cell.is-drop { border: 2px solid var(--g-orange); background: #ffe2bd; }
 .equipment-order-cell .equipment-set-icon { width: 100%; height: 100%; }
 @media (max-width: 620px) { .equipment-order { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-/* Icône d’un build enregistré (icônes des builds du jeu), qui se glisse dans la barre de raccourcis. */
 .equipment-set-icon {
   position: relative;
   display: block;
@@ -950,7 +929,6 @@ html.equipment-build-dragging, html.equipment-build-dragging * { cursor: grabbin
   border-radius: 0;
   background: var(--g-cell);
 }
-/* L'image est sortie du flux : une arme haute ne peut plus étirer la case, qui reste carrée. */
 .equipment-result > .equipment-slot-icon img, .equipment-item-head .equipment-slot-icon img { position: absolute; inset: 4%; width: 92%; height: 92%; object-fit: contain; }
 .equipment-result-label { display: flex; flex-direction: column; gap: 0; min-width: 0; color: var(--g-ink); }
 .equipment-result-label strong { font-size: .95em; line-height: 1.2; overflow-wrap: anywhere; }
@@ -1019,8 +997,6 @@ html.equipment-build-dragging, html.equipment-build-dragging * { cursor: grabbin
 .equipment-empty { padding: 2em .5em; text-align: center; color: var(--g-muted); }
 .equipment-pagination { display: flex; justify-content: flex-end; gap: .6em; align-items: center; margin-top: .45em; font-size: 1em; }
 
-/* Boutons du client : pastille orange à liseré brun, moitié haute pleine, moitié basse en dégradé,
-   texte blanc. Relevé sur « Équipements » et « Builds » de la fiche et « Défaut » des Options. */
 .equipment-dialog :is(.equipment-primary, .equipment-secondary, .equipment-worn) {
   box-sizing: border-box;
   padding: .3em 1.1em;
@@ -1052,7 +1028,6 @@ html.equipment-build-dragging, html.equipment-build-dragging * { cursor: grabbin
 .equipment-dialog .equipment-base:hover:not(:disabled) { filter: brightness(1.04); }
 .equipment-dialog :is(.equipment-primary,.equipment-secondary,.equipment-worn):active:not(:disabled) { filter: brightness(.92); }
 
-/* Pied de fenêtre : Retour, message, Entrer en jeu. */
 .equipment-footer {
   display: grid;
   grid-template-columns: max-content 1fr max-content;
@@ -1067,7 +1042,6 @@ html.equipment-build-dragging, html.equipment-build-dragging * { cursor: grabbin
 .equipment-footer button { min-width: 9em; padding-block: .4em; }
 .equipment-message { text-align: center; color: var(--g-ink); font-size: .95em; }
 
-/* Onglet Build : lignes de liste alternées, pictogrammes du jeu dans une case grise. */
 .equipment-builds { container-type: inline-size; }
 .equipment-build-grid {
   display: grid;
@@ -1150,26 +1124,11 @@ html.equipment-build-dragging, html.equipment-build-dragging * { cursor: grabbin
   .equipment-metrics { flex-wrap: wrap; gap: .4em 1em; }
 }
 
-/* Barres de défilement des listes du client : piste beige, pouce brun étroit, petites flèches brunes. */
-.equipment-dialog ::-webkit-scrollbar { width: 14px; height: 14px; }
-.equipment-dialog ::-webkit-scrollbar-track { background: var(--g-cell); }
-.equipment-dialog ::-webkit-scrollbar-thumb { background: var(--g-title); border: 4px solid var(--g-cell); border-radius: 7px; }
-.equipment-dialog ::-webkit-scrollbar-thumb:hover { background: #3f392e; }
-.equipment-dialog ::-webkit-scrollbar-button:single-button {
-  display: block;
-  height: 14px;
-  width: 14px;
-  background: var(--g-cell) center / 7px 7px no-repeat;
-}
-.equipment-dialog ::-webkit-scrollbar-button:single-button:vertical:decrement {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1 8h8L5 2z' fill='%23514a3c'/%3E%3C/svg%3E");
-}
-.equipment-dialog ::-webkit-scrollbar-button:single-button:vertical:increment {
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1 2h8L5 8z' fill='%23514a3c'/%3E%3C/svg%3E");
-}
-.equipment-dialog ::-webkit-scrollbar-corner { background: var(--g-cell); }
+.equipment-dialog ::-webkit-scrollbar { width: 13px; height: 13px; }
+.equipment-dialog ::-webkit-scrollbar-track { margin-block: 5px; background: var(--scroll-rail, #51381430) padding-box; border: solid transparent; border-width: 0 2px; border-radius: 7px; }
+.equipment-dialog ::-webkit-scrollbar-thumb { background: var(--scroll-thumb, #82683f) padding-box; border: solid transparent; border-width: 0 2px; border-radius: 7px; }
+.equipment-dialog ::-webkit-scrollbar-thumb:hover { background-color: var(--scroll-grip, #6b5230); }
 
-/* Points de caractéristiques. */
 .equipment-target {
   width: 1.3em;
   aspect-ratio: 1;
@@ -1211,7 +1170,6 @@ html.equipment-build-dragging, html.equipment-build-dragging * { cursor: grabbin
 .equipment-dialog input[type=number] { appearance: textfield; text-align: center; }
 .equipment-dialog input::-webkit-inner-spin-button { appearance: none; }
 
-/* Dégâts. */
 .equipment-simulation select { margin: .6em 0; }
 .equipment-damage-result {
   padding: .45em .8em;
@@ -1230,7 +1188,6 @@ html.equipment-build-dragging, html.equipment-build-dragging * { cursor: grabbin
 .equipment-simulation .equipment-stat-table :is(th,td) { padding-block: .22em; }
 .equipment-simulation > button { margin: .7em 0 .5em; }
 
-/* Infobulle d’objet : cadre beige à bord brun, comme les bulles du client. */
 .equipment-slot-icon { cursor: help; }
 .equipment-slot .equipment-slot-icon { cursor: pointer; }
 .equipment-tip {
@@ -1260,7 +1217,6 @@ html.equipment-build-dragging, html.equipment-build-dragging * { cursor: grabbin
 .equipment-effects .hit { font-weight: bold; color: #8a4311; }
 .equipment-tip .equipment-effects { border-top: 1px solid var(--g-line-soft); padding-top: .4em; margin-top: .4em; }
 
-/* Fiche d’un objet équipé. */
 .equipment-sheet { container-type: inline-size; }
 .equipment-replacements { margin-top: .8em; padding-top: .55em; border-top: 1px solid var(--g-line); }
 .equipment-replacements h3 { font-size: 1em; margin-bottom: .4em; }
@@ -1414,14 +1370,12 @@ html.equipment-build-dragging, html.equipment-build-dragging * { cursor: grabbin
 .equipment-choices .equipment-secondary { font-size: .88em; }
 .equipment-choices .equipment-secondary:disabled { opacity: .45; }
 
-/* Jet unique du Tacheté, dont le second effet est un malus. */
 .equipment-spotted-effect { column-span: all; }
 .equipment-effects .equipment-spotted-effect b.malus { color: var(--g-bad); }
 .equipment-dialog .equipment-spotted-roll { width: 100%; padding: .4em .5em; font-weight: bold; }
 .equipment-sheet > .equipment-spotted-roll { margin-block: .6em; }
 .equipment-dialog .equipment-spotted-help { margin: .4em 0 .6em; }
 
-/* Répartition du jet d’un familier à plusieurs caractéristiques. */
 .equipment-pet-budget { display: flex; justify-content: space-between; align-items: baseline; margin: .4em 0 .25em; font-size: .9em; }
 .equipment-pet-gauge {
   height: .7em; margin-bottom: .5em; overflow: hidden;
@@ -1446,7 +1400,6 @@ html.equipment-build-dragging, html.equipment-build-dragging * { cursor: grabbin
 .equipment-pet-stats .equipment-secondary { padding: .15em .55em; font-size: .85em; }
 .equipment-pet-status { min-height: 1.4em; margin: .2em 0 .45em; }
 .equipment-pet-status.is-error { color: var(--g-bad); }
-/* Conditions d’un objet, avec ce qui manque au personnage. */
 .equipment-conditions { margin-top: .5em; padding-top: .4em; border-top: 1px solid var(--g-line-soft); }
 .equipment-dialog .equipment-conditions h4 { margin: 0 0 .3em; font-size: .92em; color: var(--g-good); }
 .equipment-dialog .equipment-conditions.is-unmet h4 { color: var(--g-bad); }
@@ -1538,10 +1491,17 @@ html.equipment-build-dragging, html.equipment-build-dragging * { cursor: grabbin
 }
 .equipment-shortfall-part .equipment-stat-icon { flex: 0 0 1.05em; width: 1.05em; height: 1.05em; }
 .equipment-effects .choice { display: block; column-span: all; margin-top: .3em; color: var(--g-muted); font-weight: normal; font-style: italic; }
-/* Dans la fiche, la répartition remplace cette indication. */
 .equipment-sheet .equipment-effects .choice { display: none; }
 
-/* Écrans étroits : deux colonnes puis une seule, la fenêtre défile en entier. */
+@media (min-width: 1081px) {
+  .equipment-dialog:not(.equipment-dialog-compact) .equipment-catalogue > .equipment-results {
+    flex: 0 1 auto;
+    min-height: 9em;
+    overflow-y: auto;
+  }
+  .equipment-dialog:not(.equipment-dialog-compact) .equipment-catalogue > :is(.equipment-filters, .equipment-advanced, .equipment-pagination) { flex-shrink: 0; }
+}
+
 @media (max-width: 1080px) {
   .equipment-panel { height: auto; min-height: calc(100dvh - 20px); margin: 10px auto; }
   .equipment-body { grid-template-columns: minmax(240px, .93fr) minmax(290px, 1.07fr); }
@@ -1618,7 +1578,6 @@ html.equipment-build-dragging, html.equipment-build-dragging * { cursor: grabbin
 .equipment-slot-cell:is(:hover, :has(:focus-visible)) > .equipment-slot-remove:not(:disabled) {
   opacity: 1; pointer-events: auto;
 }
-/* Au doigt, il n'y a pas de survol : la croix se voit avant de pouvoir agir. */
 @media (hover: none) {
   .equipment-slot-remove:not(:disabled) { opacity: 1; pointer-events: auto; }
 }

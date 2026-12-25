@@ -1,4 +1,3 @@
-/* Contrôle anti-robot de la Vigie (web/vigie-client.js), aux couleurs des fenêtres du jeu. */
 .vigie-check {
   position: fixed;
   z-index: 2147483000;

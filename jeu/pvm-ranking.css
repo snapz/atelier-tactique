@@ -1,19 +1,17 @@
 #ranking-open {order:2}
 .game-playing.hud-icons #hud-tools #ranking-open::before {content:none}
 .game-playing.hud-icons #hud-tools #ranking-open:active svg {transform:translateY(3%) scale(.96)}
-/* Répartir les neuf raccourcis de Hakef, sans réserver de place au Kolizéum masqué. */
 .game-playing.hud-icons[data-world="3"] #hud-tools:has(#ranking-open:not([hidden])) {
   justify-content:space-evenly;
   & > #matchmaking:not([hidden]) {display:contents}
   & > :is(button[data-menu-art],#inventory) {
-    flex-shrink:0;inline-size:min(9.5%,calc(25 * var(--u)));block-size:auto;aspect-ratio:1;
+    flex-shrink:0;inline-size:min(9.5%,calc(95% / var(--tools,10)),calc(25 * var(--u)));block-size:auto;aspect-ratio:1;
   }
   & #inventory-open {display:block;inline-size:100%;block-size:auto;aspect-ratio:1}
   & button[data-menu-art]::before {inset:-10%}
   & #inventory-open::before {inset:-8%}
   & #group-open::before {inset:-8%}
-  /* Les deux livres exportés conservent les marges asymétriques du bandeau. */
-  & #quest-open::before {inset:1% -1% -23% -21%}
+    & #quest-open::before {inset:1% -1% -23% -21%}
   & #encyclopedia-open::before {inset:-18% -7% -12% -23%}
   & #jobs-open {--jobs-scale:.9}
 }
@@ -41,7 +39,7 @@
 #pvm-ranking section {min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto auto;gap:.42em;background:#c1ba9b;padding:.5em .9em .35em}
 #pvm-ranking select {width:min(18em,48%);min-width:0;background:#fff;color:#514a3c;border:.1em solid #a68c65;border-radius:.42em;padding:.28em .55em}
 #pvm-ranking output {flex:1;text-align:right;font-size:.92em}
-#pvm-ranking .rank-scroll {overflow:auto;background:#b8b091;border-radius:.5em .5em 0 0;scrollbar-color:#514a3c #b9b294}
+#pvm-ranking .rank-scroll {overflow:auto;background:#b8b091;border-radius:.5em .5em 0 0;}
 #pvm-ranking table {width:100%;border-spacing:0;table-layout:fixed}
 #pvm-ranking th,#pvm-ranking td {text-align:left;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;height:2.63em;padding:0 .4em}
 #pvm-ranking th {background:#514a3c;color:white;position:sticky;top:0;height:2.1em;font-weight:normal}
@@ -76,7 +74,6 @@
 #pvm-ranking .rank-me {margin-right:auto;background:#514a3c;border-color:#514a3c;box-shadow:none;padding:.35em .9em;color:#fff4cd}
 #pvm-ranking .rank-count {color:#6d5f43;font-size:.85em;font-style:italic}
 #pvm-ranking footer {justify-content:space-between}
-/* Recherche à la loupe du jeu, retour et lien vers le livre des succès. */
 #pvm-ranking .rank-find {display:flex;align-items:center;gap:.3em;flex:0 1 17em;min-width:7em;position:relative}
 #pvm-ranking .rank-find[hidden] {display:none}
 #pvm-ranking .rank-find img {position:absolute;left:.3em;width:1.45em;height:1.45em;margin:0;pointer-events:none}
@@ -85,7 +82,6 @@
 #pvm-ranking .rank-book {white-space:nowrap;padding:.3em .85em}
 #pvm-ranking .rank-filters strong {display:flex;align-items:center;gap:.3em}
 #pvm-ranking .rank-filters strong img {width:1.9em;height:1.9em;margin:0}
-/* Les records ressortent dans la barre de statistiques et dans le répertoire des donjons. */
 #pvm-ranking .rank-stats [data-record] {color:#6b3a06;font-weight:bold}
 #pvm-ranking .rank-stats [data-record] b {font-size:1.16em;color:#8a3c00;text-shadow:0 .05em #fff6;letter-spacing:.01em}
 #pvm-ranking td.rank-record {line-height:1.05;text-align:right}
@@ -134,7 +130,6 @@
   #pvm-ranking nav button {padding:.1em}
 }
 
-/* Classements de groupe et bestiaire */
 #pvm-ranking nav button {padding-inline:.25em}
 #pvm-ranking .rank-filters time {font-size:.87em;white-space:nowrap;font-variant-numeric:tabular-nums;color:#4f432f;background:#d9d2b0;border-radius:.32em;padding:.35em .6em}
 #pvm-ranking .rank-filters :is(strong,output) {min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -161,7 +156,6 @@
 #pvm-ranking[data-directory] :is(th,td):nth-child(3){width:12%}
 #pvm-ranking[data-directory] :is(th,td):nth-child(4){width:25%;text-align:right}
 #pvm-ranking[data-directory] :is(th,td):last-child {width:14%}
-/* Donjons terminés : cinq colonnes sans parcours ni replay. */
 #pvm-ranking[data-scope=dungeons]:not([data-directory]) tbody tr:is(.rank-plain,.rank-empty) {cursor:default}
 #pvm-ranking[data-scope=dungeons]:not([data-directory]) tbody tr:is(.rank-plain,.rank-empty):not([data-mine]):hover {background:inherit}
 #pvm-ranking tbody .rank-empty td {width:auto;text-align:center;white-space:normal;height:5em;cursor:default}
@@ -170,7 +164,6 @@
 #pvm-ranking[data-scope=monsters] .rank-stats:has(div:not(:empty)) {min-height:1.55em}
 #pvm-ranking[data-species] :is(th,td):nth-child(2) {width:39%}
 #pvm-ranking[data-species] :is(th,td):last-child {width:16%}
-/* Le parcours remplace le tableau sans perdre son défilement, ses filtres ou sa page. */
 #pvm-ranking[data-run] {grid-template-rows:auto minmax(0,1fr)}
 #pvm-ranking[data-run] > :is(nav,section,footer) {display:none}
 #pvm-ranking .rank-run {display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;gap:.65em;min-height:0;padding:.85em;background:#c1ba9b}
@@ -183,7 +176,7 @@
 #pvm-ranking .run-content {display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:.65em;min-height:0}
 #pvm-ranking .run-content>div {display:grid;grid-template-rows:auto minmax(0,1fr);min-height:0;background:#b6ad8c;border-radius:.48em;overflow:hidden}
 #pvm-ranking .run-content>div>strong {background:#514a3c;color:#fff;padding:.42em .72em}
-#pvm-ranking .run-content ol {list-style:none;margin:0;padding:0;overflow:auto;scrollbar-color:#514a3c #b9b294}
+#pvm-ranking .run-content ol {list-style:none;margin:0;padding:0;overflow:auto;}
 #pvm-ranking .run-content li {display:grid;align-items:center;padding:.34em .72em;min-height:3em;box-sizing:border-box}
 #pvm-ranking .run-content li:nth-child(even) {background:#cbc3a1}
 #pvm-ranking .run-team li {grid-template-columns:auto minmax(0,1fr);position:relative}
@@ -208,8 +201,7 @@
   #pvm-ranking .rank-filters {gap:.22em}
   #pvm-ranking .rank-filters time {padding:.22em;font-size:.78em}
   #pvm-ranking[data-scope=dungeons] .rank-filters select {font-size:.9em;padding:.28em}
-  /* Une seule ligne de filtres : la place reste au tableau sur les cartes basses. */
-  #pvm-ranking .rank-filters .rank-filter {width:auto;flex:1 1 42%;min-width:0}
+    #pvm-ranking .rank-filters .rank-filter {width:auto;flex:1 1 42%;min-width:0}
   #pvm-ranking .rank-find {flex:1 1 50%;min-width:0}
   #pvm-ranking .rank-filters .rank-find input {padding-right:.2em}
   #pvm-ranking div.rank-filters:has(.rank-find:not([hidden])) :where(.rank-status) {display:none}

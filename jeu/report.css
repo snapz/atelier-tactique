@@ -1,0 +1,88 @@
+:is(#player-report,#report-confirm) {
+  --p:max(var(--panel-unit,calc(min(100vw,100dvh * 742 / 432) / 742)),min(1.1px,calc((100vw - 12px) / 504),calc((100dvh - 12px) / 240)));
+  position:fixed;inset:50% auto auto 50%;margin:0;padding:0;box-sizing:border-box;max-width:none;max-height:none;overflow:visible;
+  color:#514a3c;background:#d5cfaa;border:calc(3 * var(--p)) solid white;border-radius:calc(13 * var(--p));
+  font:calc(11 * var(--p))/1.22 Verdana,sans-serif;
+  &::backdrop {background:transparent}
+  & [hidden] {display:none!important}
+  & > header {
+    box-sizing:border-box;height:calc(22 * var(--p));padding:0 calc(6 * var(--p)) 0 calc(4 * var(--p));
+    display:flex;align-items:center;justify-content:space-between;color:white;background:#514a3c;
+    border-radius:calc(10 * var(--p)) calc(10 * var(--p)) 0 0;font-weight:bold;
+  }
+  & > header button {width:calc(12.5 * var(--p));height:calc(12.5 * var(--p));cursor:pointer}
+  & button:disabled {cursor:default}
+  & button:focus:not(:focus-visible) {outline:none}
+  & button:focus-visible {outline:calc(1.5 * var(--p)) solid #514a3c;outline-offset:var(--p)}
+}
+#player-report {
+  width:calc(504 * var(--p));height:calc(216 * var(--p));transform:translate(-50%,calc(-50% - 21 * var(--p)));
+  & form,& form > div {position:static;display:block;margin:0;padding:0}
+  & form > p,& label,& footer button {position:absolute;margin:0}
+  & form > p {left:calc(11 * var(--p));top:calc(33 * var(--p));right:calc(11 * var(--p));overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  & form > p b {font-weight:normal}
+  & .report-reason {left:calc(11.5 * var(--p));top:calc(57 * var(--p));width:calc(465.5 * var(--p));display:flex;align-items:center;justify-content:space-between}
+  & select {
+    appearance:none;box-sizing:border-box;width:calc(404 * var(--p));height:calc(20 * var(--p));cursor:pointer;
+    padding:0 calc(18 * var(--p)) 0 calc(5 * var(--p));color:inherit;font:calc(10 * var(--p)) Verdana,sans-serif;
+    border:var(--p) solid #bd9f78;border-radius:calc(4 * var(--p));
+    background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 4'%3E%3Cpath fill='%23333' d='M0 0h8L4 4Z'/%3E%3C/svg%3E") right calc(6 * var(--p)) top calc(9 * var(--p)) / calc(8 * var(--p)) calc(4 * var(--p)) no-repeat;
+  }
+  & :is(.report-chat,.report-ignore) {left:calc(9 * var(--p));width:calc(262 * var(--p));height:calc(28 * var(--p));display:flex;align-items:center;gap:calc(9 * var(--p));cursor:pointer}
+  & .report-chat {top:calc(121 * var(--p))}
+  & .report-ignore {top:calc(161 * var(--p))}
+  & input[type=checkbox] {
+    appearance:none;flex:none;box-sizing:border-box;margin:calc(3 * var(--p)) 0 0;width:calc(12.5 * var(--p));height:calc(12.5 * var(--p));cursor:pointer;
+    background:white;border:var(--p) solid #514a3c;border-radius:0;
+  }
+  & input[type=checkbox]:checked {background:white url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath fill='none' stroke='%23000' stroke-width='2.4' d='M1.6 4.6 4 7.4 8.4 2.2'/%3E%3C/svg%3E") center / 88% no-repeat}
+  & .report-note {left:calc(280 * var(--p));top:calc(91.5 * var(--p));width:calc(202 * var(--p));text-align:center}
+  & .report-note span {display:block;height:calc(17 * var(--p))}
+  & textarea {
+    display:block;box-sizing:border-box;width:100%;height:calc(91.5 * var(--p));margin:0;padding:calc(3 * var(--p));resize:none;outline:none;
+    color:inherit;font:calc(10 * var(--p))/1.25 Verdana,sans-serif;background:transparent;
+    border:var(--p) solid;border-color:#938c73 #d0cebb #d0cebb #938c73;border-radius:0;--scroll-thumb:#514a3c;--scroll-rail:transparent;
+  }
+  & textarea:focus-visible {background:#e3dec2}
+    & footer button {
+    top:calc(100% + 3 * var(--p));left:calc(252 * var(--p));box-sizing:border-box;width:calc(100 * var(--p));height:calc(20 * var(--p));
+    padding:0 0 calc(2 * var(--p));color:white;font:inherit;cursor:pointer;
+    background:linear-gradient(#ff6100 58%,#d15000);border:calc(2 * var(--p)) solid white;border-top:0;border-radius:0 0 calc(8 * var(--p)) calc(8 * var(--p));
+  }
+  & footer button:last-child {left:calc(381 * var(--p))}
+  & footer button:enabled:hover {filter:brightness(1.08)}
+  & footer button:disabled {filter:brightness(.7)}
+}
+#report-confirm {
+  width:calc(344 * var(--p));transform:translate(-50%,-50%);text-align:center;font-size:calc(12 * var(--p));
+  & p {margin:0;padding:calc(12 * var(--p)) calc(12 * var(--p)) calc(14 * var(--p));text-wrap:balance}
+  & footer {display:flex;justify-content:center;gap:calc(39 * var(--p));padding:0 0 calc(13 * var(--p))}
+  & footer button {
+    width:calc(100 * var(--p));height:calc(18 * var(--p));padding:0;color:white;font:calc(10 * var(--p)) Verdana,sans-serif;cursor:pointer;
+    background:linear-gradient(#ff7600,#ff6000 54%,#bd4600);border:var(--p) solid #514a3c;border-radius:calc(10 * var(--p));box-shadow:inset 0 var(--p) #ffaf61;
+  }
+  & footer button:hover {filter:brightness(1.08)}
+}
+@media (max-width:600px) {
+  :is(#player-report,#report-confirm) {--p:1.25px;width:calc(100vw - 12px);left:50%!important;top:50%!important;transform:translate(-50%,-50%)}
+  #player-report {
+    height:auto;padding-bottom:calc(12 * var(--p));
+    & form > p,& label {position:static}
+    & form {display:grid;gap:calc(12 * var(--p));padding:calc(12 * var(--p)) calc(11 * var(--p)) 0}
+    & form > div {display:grid;gap:calc(12 * var(--p))}
+    & :is(.report-reason,.report-chat,.report-ignore,.report-note) {width:auto;height:auto}
+    & select {flex:1;width:auto;min-width:0;height:calc(28 * var(--p));margin-left:calc(8 * var(--p));background-position:right calc(6 * var(--p)) center}
+    & footer button {left:auto;right:calc(126 * var(--p));height:calc(28 * var(--p))}
+    & footer button:last-child {left:auto;right:calc(12 * var(--p))}
+  }
+}
+@media (pointer:coarse) {
+  :is(#player-report,#report-confirm) > header button {position:relative}
+  :is(#player-report,#report-confirm) > header button::after {content:"";position:absolute;inset:50% auto auto 50%;width:44px;height:44px;transform:translate(-50%,-50%)}
+  #player-report {
+    & .report-reason {top:calc(67 * var(--p) - 18px)}
+    & select {height:36px;background-position:right calc(6 * var(--p)) center}
+    & footer button {height:40px}
+  }
+  #report-confirm footer button {height:40px;border-radius:20px}
+}

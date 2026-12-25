@@ -1,0 +1,328 @@
+:is(#forge-dialog,#workshop-dialog) {
+  --u:1px;--brown:#514a3c;--sand:#d5cfaa;--orange:#ff6100;
+  position:fixed;z-index:40;box-sizing:border-box;margin:0;padding:0;border:0;max-width:none;max-height:none;overflow:visible;background:transparent;
+  font:calc(10 * var(--u))/1.2 Verdana,Geneva,sans-serif;color:var(--brown);color-scheme:only light;
+}
+:is(#forge-dialog,#workshop-dialog) [hidden] {display:none!important}
+:is(#forge-dialog,#workshop-dialog) :is(button,input) {
+  box-sizing:border-box;margin:0;min-width:0;min-height:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;font:inherit;color:inherit;text-shadow:none;
+}
+:is(#forge-dialog,#workshop-dialog) button {cursor:pointer;touch-action:manipulation}
+:is(#forge-dialog,#workshop-dialog) button:disabled {cursor:default}
+:is(#forge-dialog,#workshop-dialog) :is(button,[type=checkbox]):focus-visible {outline:.15em solid #fff;outline-offset:-.1em;box-shadow:0 0 0 .1em #2b2620}
+:is(#forge-dialog,#workshop-dialog) input {outline:none;filter:none}
+:is(#forge-dialog,#workshop-dialog):focus {outline:none}
+:is(#forge-dialog,#workshop-dialog) .forge-stage ul {list-style:none;margin:0;padding:0}
+:is(#forge-dialog,#workshop-dialog) .forge-stage img {display:block;object-fit:contain;pointer-events:none}
+:root:has(:is(#forge-dialog,#workshop-dialog,#crafters-book)[open]) :is(dialog[open]:not(#forge-dialog,#workshop-dialog,#crafters-book),#duel-menu,#action-bar:has(#spells>dialog[open])) {z-index:41}
+.forge-stage {position:absolute;inset:0;translate:var(--shift,0) 0}
+.forge-stage>* {position:absolute}
+.forge-panel {box-sizing:border-box;border:.3em solid #fff;border-radius:1.3em;background:var(--sand);overflow:hidden}
+.forge-panel>header {
+  position:relative;height:2.2em;display:flex;align-items:center;justify-content:space-between;background:var(--brown);color:#fff;font-weight:700;padding:0 0 .1em .7em;
+}
+.forge-panel>header>* {font-size:1.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.forge-panel.forge-dim {border-color:#b3b3b3;background:#959177}
+.forge-panel.forge-dim>header {background:#39342a;color:#b3b3b3}
+.forge-panel.forge-dim .forge-grid,.forge-craft.forge-dim>.forge-slot,.forge-sign.forge-dim>.forge-slot {filter:brightness(.7)}
+
+.forge-card {left:10.6em;top:2em;width:32.2em;height:25.6em}
+.forge-card>header {padding:0 .72em .1em .8em;gap:.6em}
+.forge-card>header b {flex:none}
+:is(.forge-card>header,.rollover) [data-tint=ceremonial] {color:#f2a5da}
+:is(.forge-card>header,.rollover) [data-tint=set] {color:#feb336}
+:is(.forge-card>header,.rollover) [data-tint=ethereal] {color:#8ab7ee}
+.forge-portrait {position:absolute;left:0;top:2.2em;width:9em;height:22em;background:linear-gradient(#dad6b8 91%,#c4c2a6)}
+.forge-portrait>span {position:absolute;left:.25em;top:.15em}
+.forge-portrait>i {position:absolute;right:.05em;top:.05em;width:1.4em;height:1.55em;background:url('/converted/hud/item-two-hands.png') center/contain no-repeat}
+.forge-portrait figure {position:absolute;left:.95em;top:2.34em;width:7.1em;height:16.72em;margin:0}
+.forge-portrait figure img {width:100%;height:100%;object-fit:contain}
+.forge-wear {position:absolute;left:.35em;top:20.7em;width:6.2em;height:.8em;box-sizing:border-box;border:solid #b4ac8d;border-width:.09em .14em}
+.forge-wear i {display:block;width:var(--left,0%);height:100%;background:#b4ac8d}
+.forge-wear[data-worn] i {background:#f00}
+:is(#forge-dialog,#workshop-dialog) :is(.forge-story,.forge-tool) {position:absolute;right:.25em}
+:is(#forge-dialog,#workshop-dialog) .forge-story {top:18.38em;width:1.35em;height:1.42em;right:.52em;cursor:help}
+.forge-story svg {display:block;width:100%;height:100%}
+:is(#forge-dialog,#workshop-dialog) .forge-tool {top:20em;width:1.8em;height:1.8em}
+:is(#forge-dialog,#workshop-dialog) :is(.forge-tool,.forge-loupe,.forge-bag>nav button) {
+  border:.1em solid #4e4028;border-radius:.4em;background:var(--orange);box-shadow:inset 0 .1em #eca272;padding:.1em;
+}
+:is(#forge-dialog,#workshop-dialog) :is(.forge-tool,.forge-loupe,.forge-bag>nav button,.forge-amount button):is(:enabled:active,[aria-pressed=true]) {background:var(--brown);border-color:#ccc;box-shadow:inset 0 -.1em #afa085}
+:is(#forge-dialog,#workshop-dialog) :is(.forge-tool,.forge-loupe,.forge-bag>nav button,.forge-amount button):is(:enabled:active,[aria-pressed=true])>* {translate:.05em .05em}
+:is(.forge-tool,.forge-loupe,.forge-bag>nav button) img {width:100%;height:100%}
+.forge-tool img {scale:1.12;translate:-.03em -.02em}
+.forge-loupe img {scale:.97}
+.forge-card>nav {position:absolute;left:9em;right:0;top:2.2em;height:2em;background:#dad6b8}
+:is(#forge-dialog,#workshop-dialog) .forge-card>nav button {position:absolute;bottom:0;height:1.8em;padding:0 0 .3em;background:linear-gradient(var(--brown) 50%,#413b30);color:#fff;white-space:nowrap;text-align:center}
+:is(#forge-dialog,#workshop-dialog) .forge-card>nav [data-tab=effects] {left:.1em;width:4.4em}
+:is(#forge-dialog,#workshop-dialog) .forge-card>nav [data-tab=conditions] {left:4.6em;width:6.8em}
+:is(#forge-dialog,#workshop-dialog) .forge-card>nav [data-tab=traits] {left:11.6em;width:9.9em}
+:is(#forge-dialog,#workshop-dialog) .forge-card>nav button[aria-selected=true] {
+  height:1.88em;background:linear-gradient(#948d74,#b4ac8d .7em);color:var(--brown);font-weight:700;cursor:pointer;
+}
+.forge-lines {position:absolute;left:9em;right:0;top:4.2em;height:20em;display:flex}
+.forge-lines ul {flex:1;min-width:0;height:100%}
+:is(.forge-lines,.forge-grid) ul {overflow:hidden auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;scrollbar-width:none}
+:is(.forge-lines,.forge-grid) ul::-webkit-scrollbar {display:none}
+.forge-lines li {position:relative;height:2em;box-sizing:border-box;display:flex;align-items:center;padding:0 .2em .1em .25em;background:#b4ac8d;white-space:nowrap;overflow:hidden;scroll-snap-align:start}
+.forge-lines li:nth-child(even) {background:#c9bf9d}
+.forge-lines li>span {min-width:0;overflow:hidden;text-overflow:ellipsis}
+.forge-lines li:has(>img) {padding-right:1.9em}
+.forge-lines li img {position:absolute;right:.3em;top:.25em;width:1.5em;height:1.5em}
+.forge-plus-line {color:#006600}
+.forge-minus {color:#770000}
+.forge-exo {color:#0033cc}
+.forge-over {font-weight:700}
+.forge-minus.forge-over {color:#c10000}
+:is(#forge-dialog,#workshop-dialog) .forge-move {position:absolute;left:.4em;top:2.1em;width:8.2em;height:2.4em;margin-top:2em;border:.1em solid #4e4028;border-radius:1.2em;background:linear-gradient(var(--orange) 50%,#cf4f00);color:#fff}
+
+.forge-work {left:10.6em;top:28.1em;width:32.2em;height:13.9em}
+.forge-work::before {content:"";position:absolute;inset:6.9em 0 auto;height:2.5em;background:#fff}
+.forge-craft {position:absolute;inset:0 0 auto;height:8.2em;box-sizing:border-box;border:.3em solid #fff;border-radius:1.3em;background:linear-gradient(90deg,#d5cfaa 39%,#c9bf9d 61%)}
+:is(#forge-dialog,#workshop-dialog) .forge-slot {
+  position:absolute;border:.1em solid;border-color:#796f5a #ddd8c9 #ddd8c9 #796f5a;background:#beb998;
+}
+#forge-dialog .forge-slot[data-slot=item] {left:5.49em;top:.66em;width:4.8em;height:4.8em}
+#forge-dialog .forge-slot[data-slot=rune] {left:21.29em;top:.66em;width:4.8em;height:4.8em}
+.forge-slot img {width:100%;height:100%}
+.forge-craft .forge-plus {position:absolute;left:13.6em;top:.86em;width:4.45em;height:4.45em;overflow:visible}
+.forge-craft strong {position:absolute;top:5.2em;width:14.64em;text-align:center;font-size:1.1em;line-height:1.1}
+.forge-craft strong:nth-of-type(1) {left:-.27em}
+.forge-craft strong:nth-of-type(2) {left:14.36em}
+.forge-craft.forge-dim {z-index:1;border-color:#b3b3b3;background:linear-gradient(90deg,#959177 39%,#8d866e 61%)}
+.forge-sign {position:absolute;inset:7.9em 0 auto;height:4em;box-sizing:border-box;border:.3em solid #fff;border-radius:1.3em 1.3em 0 0;background:var(--brown);color:#fff}
+#forge-dialog .forge-slot[data-slot=signature] {left:1.05em;top:.45em;width:2.35em;height:2.35em}
+.forge-sign span {position:absolute;left:4em;top:.97em;font-size:1.1em;white-space:nowrap}
+.forge-go {position:absolute;inset:11.9em 0 auto;height:2em;display:flex;justify-content:space-between}
+:is(#forge-dialog .forge-go,#workshop-dialog .work-tabs) button {
+  width:15.8em;height:2em;border:.2em solid #fff;border-top:0;border-radius:0 0 1em 1em;color:#fff;
+  background:linear-gradient(var(--orange) 55%,#d15000);padding-top:.1em;
+}
+:is(#forge-dialog .forge-go,#workshop-dialog .work-tabs) button::first-line {font-size:1.1em}
+:is(#forge-dialog :is(.forge-go button,.forge-lock),#workshop-dialog .work-tabs button):is(:enabled:active,[aria-pressed=true]) {background:var(--brown);padding:.2em 0 0 .1em}
+:is(#forge-dialog :is(.forge-go button,.forge-lock),#workshop-dialog .work-tabs button):disabled {filter:brightness(.7)}
+.forge-skill {
+  box-sizing:border-box;left:45.83em;top:4.22em;width:20.27em;height:4.06em;margin:0;border:.273em solid #fff;border-radius:1.18em;
+  background:var(--brown);color:#fff;font-weight:700;font-size:1.1em;line-height:1.32;padding:.5em 0 0 .8em;
+}
+
+.forge-bag {left:50.4em;top:11.1em;width:22.3em;height:30.9em}
+.forge-bag>header {padding-left:.4em}
+:is(#forge-dialog,#workshop-dialog) .forge-bag>header button {
+  flex:none;width:1.2em;height:1.2em;margin-right:.55em;background:url('/converted/hud/window-close.png') center/100% 100% no-repeat;font-size:1em;align-self:start;margin-top:.4em;
+}
+.forge-bag>nav {position:absolute;left:.7em;top:2.6em;display:flex;gap:.4em}
+:is(#forge-dialog,#workshop-dialog) .forge-bag>nav button {width:1.8em;height:1.8em;padding:0}
+.forge-find {--field:17.9em;--tall:2em;position:absolute;left:.7em;right:.7em;top:4.9em;height:2em;z-index:2}
+:is(#forge-dialog,#workshop-dialog) :is(.forge-types,.forge-seek) {position:absolute;left:0;top:0;width:var(--field);height:var(--tall)}
+:is(#forge-dialog,#workshop-dialog) :is(.forge-types,.forge-seek input) {border:.1em solid #bd9f78;border-radius:.5em;background:#fff;text-align:left;padding:0 1.8em .1em .5em}
+:is(#forge-dialog,#workshop-dialog) .forge-types::after {content:"";position:absolute;right:.55em;top:.95em;border:.42em solid transparent;border-top:.45em solid #333;border-bottom:0}
+.forge-types span {display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.forge-seek {pointer-events:none}
+:is(#forge-dialog,#workshop-dialog) .forge-seek input {width:100%;height:100%;border-color:#fff;padding:0 .2em .1em;font-size:1.1em;cursor:text;pointer-events:auto}
+.forge-seek input::placeholder {color:var(--brown);opacity:1}
+.forge-seek input:focus::placeholder {color:transparent}
+:is(#forge-dialog,#workshop-dialog) .forge-seek input::-webkit-search-cancel-button {display:none}
+:is(#forge-dialog,#workshop-dialog) .forge-menu {position:absolute;left:.35em;top:1.95em;width:16.8em;max-height:20.1em;overflow:hidden auto;overscroll-behavior:contain;box-sizing:border-box;border:.1em solid #bd9f78;border-top:0;background:#fff}
+.forge-menu li {height:2em;line-height:1.95em;padding:0 .3em;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.forge-menu li:hover {background:#b38e64}
+:is(#forge-dialog,#workshop-dialog) .forge-loupe {position:absolute;right:0;top:0;width:2em;height:2em}
+.forge-grid {position:absolute;left:.7em;top:7.29em;width:20.3em;height:19.2em;display:flex;background:#beb998}
+.forge-grid ul {flex:none;width:19.2em;height:100%;display:grid;grid-template-columns:repeat(6,3.2em);grid-auto-rows:3.2em}
+.forge-grid li {position:relative;scroll-snap-align:start}
+:is(#forge-dialog,#workshop-dialog) .forge-grid li>button {
+  position:absolute;inset:.1em;border:.1em solid;border-color:#877b63 #ddd8c9 #ddd8c9 #877b63;background:#beb998;padding:0;
+}
+.forge-grid li img {width:100%;height:100%}
+:is(.forge-grid li>button,.forge-slot)>b {position:absolute;left:0;top:0;height:1.33em;padding:0 .1em 0 0;box-sizing:border-box;background:#00000080;color:#fff;font:700 1em/1.12 Arial,Helvetica,sans-serif;pointer-events:none}
+:is(#forge-dialog,#workshop-dialog) img.forge-state {position:absolute;right:8%;bottom:8%;width:33.3%;height:33.3%;padding:0}
+[data-hide-item-marks] :is(#forge-dialog,#workshop-dialog) img.forge-state {display:none}
+body[data-world="3"][data-hide-item-marks] :is(#inventory #inventory-items button[data-favorite],#trade-request #trade-bag button[data-favorite])::before,
+body[data-world="3"][data-hide-item-marks] #bank-dialog .bank-grid [data-favorite]::after {content:none}
+:is(.forge-grid li>button,.forge-work .forge-slot)::after {position:absolute;inset:-.2em;border:.2em solid #f60;pointer-events:none}
+.forge-work .forge-slot::after {inset:-.1em;background:#ffffff1a}
+:is(.forge-grid li>button:is(.forge-picked,[data-over]),.forge-work .forge-slot[data-over])::after {content:""}
+@media (hover:hover) {:is(.forge-grid li>button,.forge-work .forge-slot):hover::after {content:""}}
+:is(#forge-dialog,#workshop-dialog) .forge-grid li>button:not([data-id]) {cursor:default}
+#forge-dialog .forge-dim :is(.forge-grid li>button,.forge-slot)::after {content:none}
+.forge-bag>footer {position:absolute;left:0;right:0;bottom:.7em;height:2.4em}
+.forge-pods {position:absolute;left:1.7em;top:.62em;width:7em;height:1em;border-radius:.5em;background:var(--brown);overflow:hidden}
+.forge-pods i {position:absolute;inset:0 auto 0 0;width:var(--load,0%);background:#f60}
+.forge-bag>footer b {position:absolute;right:2.9em;top:.5em;font-weight:400}
+.forge-kama {position:absolute;right:.63em;top:.22em;width:1.92em;height:1.87em}
+.forge-kama::before {content:"";position:absolute;inset:0;background:#f60;mask:url('/converted/hud/bag-kama.png') center/100% 100% no-repeat}
+.forge-kama::after {content:"";position:absolute;left:.22em;top:.215em;width:1.475em;height:1.44em;background:url('/converted/hud/bag-kama.png') center/100% 100% no-repeat}
+
+.forge-bar {position:relative;flex:none;width:1.1em;height:100%;background:#beb998}
+:is(#forge-dialog,#workshop-dialog) .forge-bar button {position:absolute;left:0;width:100%;height:1.2em}
+:is(#forge-dialog,#workshop-dialog) .forge-bar .forge-up {top:0}
+:is(#forge-dialog,#workshop-dialog) .forge-bar .forge-down {bottom:0}
+.forge-bar button::after {content:"";position:absolute;left:50%;top:50%;translate:-50% -50%;border:.28em solid transparent}
+.forge-bar .forge-up::after {border-top:0;border-bottom:.45em solid #514a3c}
+.forge-bar .forge-down::after {border-bottom:0;border-top:.45em solid #514a3c}
+.forge-bar i {position:absolute;left:.08em;right:.08em;border-radius:.1em;background:#514a3c;cursor:grab;touch-action:none}
+.forge-bar[data-idle] i {display:none}
+.forge-lines .forge-bar[data-idle] {display:none}
+.forge-lines .forge-bar {background:#a59c7e;width:1.15em}
+.forge-lines ul[data-long] li img {right:.3em}
+
+:is([data-mode=crafter],[data-mode=customer]) .forge-card {left:17.48em}
+:is([data-mode=crafter],[data-mode=customer]) .forge-card>:not(header) {translate:.1em 0}
+:is([data-mode=crafter],[data-mode=customer]) .forge-work {left:17.48em}
+.forge-shared {left:.7em;top:19.67em;width:16em;height:20.33em}
+.forge-shared>header {padding-left:.5em}
+#forge-dialog:not([data-mode=crush],[data-layout=tall]) .forge-shared {border-bottom-right-radius:0}
+:is(.work-slots,#forge-dialog:not([data-mode=crush],[data-layout=tall]) .forge-shared)::after {content:"";position:absolute;right:0;bottom:0;width:1em;height:1em;background:radial-gradient(circle at 0 0,transparent .97em,#fff 1.03em)}
+:is(.work-slots,#forge-dialog:not([data-mode=crush],[data-layout=tall]) .forge-shared).forge-dim::after {background:radial-gradient(circle at 0 0,transparent .97em,#b3b3b3 1.03em)}
+.forge-shared .forge-grid {left:.71em;top:2.65em;width:14em;height:12.8em}
+.forge-shared .forge-grid ul {width:12.8em;grid-template-columns:repeat(4,3.2em)}
+.forge-wage strong {position:absolute;left:.75em;top:14.6em;font-size:1.1em}
+.forge-wage>span {position:absolute;z-index:1;pointer-events:none;left:.68em;top:17.75em;width:13.65em;display:flex;justify-content:flex-end;align-items:center;gap:.28em}
+.forge-wage b {font-weight:400}
+.forge-wage>span img {width:1.42em;height:1.42em;translate:0 -.08em}
+#forge-dialog .forge-wage button {position:absolute;left:1.15em;top:17.5em;width:13em;height:2.04em}
+#forge-dialog .forge-wage button:enabled:is(:hover,:focus-visible) {background:#b4ac8d}
+#forge-dialog .forge-lock {
+  left:5.7em;top:39.96em;width:11em;height:2em;border:.2em solid #fff;border-top:0;border-radius:0 0 1em 1em;color:#fff;background:linear-gradient(var(--orange) 55%,#d15000);padding-top:.1em;
+}
+#forge-dialog .forge-lock::first-line {font-size:1.1em}
+[data-mode=customer] .forge-slot {pointer-events:none}
+
+[data-mode=crush] .forge-card {left:1.5em;top:8.07em;height:21.8em}
+:is([data-mode=crush],#workshop-dialog) .forge-portrait {height:18.1em;background:#dad6b8}
+:is([data-mode=crush],#workshop-dialog) .forge-portrait figure {height:12.69em}
+#forge-dialog :is(.forge-bag,.forge-shared)>header>* {position:relative;top:.17em}
+:is([data-mode=crush],#workshop-dialog) .forge-wear {top:16.7em}
+:is([data-mode=crush],#workshop-dialog) .forge-lines {height:16em}
+:is(#forge-dialog[data-mode=crush],#workshop-dialog) .forge-story {top:14.38em}
+:is(#forge-dialog[data-mode=crush],#workshop-dialog) .forge-tool {top:16em}
+[data-mode=crush] .forge-shared {left:34.93em;top:8.07em;width:18em;height:31.4em}
+[data-mode=crush] .forge-shared>header {padding-left:.4em}
+[data-mode=crush] .forge-shared .forge-grid {left:.22em;top:2.92em;width:17em;height:25.6em}
+[data-mode=crush] .forge-grid ul {width:16em!important;grid-template-columns:repeat(5,3.2em)}
+[data-mode=crush] .forge-shared .forge-grid ul {width:15.9em!important;grid-template-columns:repeat(5,3.18em)}
+[data-mode=crush] .forge-wage {display:none}
+.forge-count {position:absolute;left:.55em;top:28.9em;margin:0;line-height:1.2;white-space:nowrap}
+#forge-dialog[data-mode=crush] .forge-lock {left:41.92em;top:39.44em;width:10.2em}
+.forge-result {left:12.58em;top:33.03em;width:16.8em;height:5.8em;box-sizing:border-box;border:.3em solid #fff;border-radius:1.3em;background:var(--brown);color:#fff}
+.forge-result strong {position:absolute;left:.85em;top:1.84em;font-size:1.1em;line-height:1.2}
+#forge-dialog .forge-result .forge-slot {left:11.7em;top:.73em;width:3.8em;height:3.8em;border:0;background:none}
+#forge-dialog .forge-result .forge-slot:not([data-id])::after {content:"";position:absolute;inset:0;background:#ffffff80}
+#forge-dialog .forge-result .forge-slot[data-id] {border:.1em solid;border-color:#877b63 #ddd8c9 #ddd8c9 #877b63;background:#beb998;background-clip:padding-box;margin:.1em;width:3.6em;height:3.6em}
+.forge-result .forge-slot img {padding:.2em;box-sizing:border-box}
+.forge-result .forge-slot[data-id] img {padding:.05em}
+:is(#forge-dialog .forge-result .forge-slot[data-id],#workshop-dialog .forge-result .forge-slot:not([data-ghost])):is(:hover,.forge-picked,[data-over])::after {content:"";position:absolute;inset:-.2em;border:.2em solid #f60}
+.forge-arrow {left:29.98em;top:34.18em;width:4.33em;height:3.65em}
+[data-mode=crush] .forge-skill {left:46.51em;top:2.8em;height:3.09em;padding:0 0 .2em .8em;display:flex;align-items:center}
+[data-mode=crush] .forge-bag {left:54.2em;top:8.07em;width:19.2em;height:34.13em}
+[data-mode=crush] .forge-bag>nav {top:2.88em}
+[data-mode=crush] .forge-find {--field:14.8em;top:5.18em;right:auto;width:17.2em}
+#forge-dialog[data-mode=crush] .forge-menu {width:13.7em}
+[data-mode=crush] .forge-bag .forge-grid {top:7.7em;width:17.1em;height:22.4em}
+[data-mode=crush] .forge-bag>footer {top:31.4em;bottom:auto}
+[data-mode=crush] .forge-pods {left:1.2em;top:0}
+[data-mode=crush] :is(.forge-bag>footer b,.forge-kama) {display:none}
+
+.forge-actions {z-index:7}
+.forge-amount {z-index:6;display:flex;gap:.5em;align-items:center;box-sizing:border-box;height:3.1em;padding:0 .42em .1em;border:.2em solid #fff;border-radius:.5em;background:var(--sand)}
+[data-layout=stage] .forge-amount {translate:.34em .19em}
+:is(#forge-dialog,#workshop-dialog) .forge-amount button {width:3em;height:1.8em;border:.1em solid #4e4028;border-radius:.4em;background:var(--orange);box-shadow:inset 0 .1em #eca272;color:#fff}
+:is(#forge-dialog,#workshop-dialog) .forge-amount button[type=button]:active {padding:.1em 0 0 .1em}
+:is(#forge-dialog,#workshop-dialog) .forge-amount button[type=submit] {width:1.8em}
+.forge-amount svg {display:block;width:1.8em;height:1.8em;margin:-.1em}
+:is(#forge-dialog,#workshop-dialog) .forge-amount input {width:7em;height:1.85em;margin:0 .1em 0 -.2em;border:.1em solid #000;background:#fff;text-align:right;padding:0 .3em}
+.forge-amount input::selection {background:#000;color:#fff}
+
+:is(#forge-dialog,#workshop-dialog):is([data-layout=fit],[data-layout=tall]) {background:#1d1a15e8}
+:is(#forge-dialog,#workshop-dialog)[data-layout=tall] .forge-stage {display:flex;flex-direction:column;gap:.4em;padding:.4em;box-sizing:border-box;align-items:center;overflow:hidden}
+:is(#forge-dialog,#workshop-dialog)[data-layout=tall] .forge-stage>:not(.forge-amount,.forge-actions) {position:relative;inset:auto;flex:none}
+:is(#forge-dialog,#workshop-dialog)[data-layout=tall] .forge-skill {order:0;width:29.27em;height:auto;min-height:2.3em;padding-bottom:.3em}
+#forge-dialog[data-layout=tall] .forge-work {order:1}
+#forge-dialog[data-layout=tall] .forge-shared {order:2;width:32.2em;height:9.6em}
+#forge-dialog[data-layout=tall] .forge-shared .forge-grid {width:20.3em;height:6.4em}
+#forge-dialog[data-layout=tall] .forge-shared .forge-grid ul {width:19.2em;grid-template-columns:repeat(6,3.2em)}
+#forge-dialog[data-layout=tall] .forge-wage {position:absolute;right:0;top:-13.5em;width:10em;height:0}
+#forge-dialog[data-layout=tall] .forge-wage>span {width:8.6em}
+#forge-dialog[data-layout=tall] .forge-wage button {left:.2em;width:9.2em}
+#forge-dialog[data-layout=tall] .forge-lock {order:3;border-top:.2em solid #fff;border-radius:1em}
+:is(#forge-dialog,#workshop-dialog)[data-layout=tall] .forge-card {order:4;flex:0 1 20.4em!important;min-height:11em}
+:is(#forge-dialog,#workshop-dialog)[data-layout=tall] .forge-lines {height:auto;bottom:.2em}
+:is(#forge-dialog:is([data-layout=fit],[data-layout=tall]),#workshop-dialog[data-layout=tall]) {
+  & .forge-portrait {height:auto;bottom:0}
+  & .forge-portrait figure {height:auto;bottom:2.4em}
+  & .forge-tool {top:auto;bottom:.3em}
+  & .forge-story {top:auto;bottom:.5em;right:2.7em}
+  & .forge-wear {top:auto;bottom:.7em;width:4.4em}
+}
+:is(#forge-dialog,#workshop-dialog)[data-layout=tall] .forge-bag {order:5;width:32.2em;flex:1 1 16em!important;min-height:14em;height:auto}
+:is(#forge-dialog,#workshop-dialog)[data-layout=tall] .forge-bag .forge-grid {width:30.2em;height:auto;bottom:2.7em}
+:is(#forge-dialog,#workshop-dialog)[data-layout=tall] .forge-bag .forge-grid ul {width:28.8em;grid-template-columns:repeat(9,3.2em)}
+:is(#forge-dialog,#workshop-dialog)[data-layout=tall] .forge-find {--field:27.6em}
+#forge-dialog[data-layout=tall][data-mode=crush] .forge-shared {order:1;height:13.4em}
+#forge-dialog[data-layout=tall][data-mode=crush] .forge-shared .forge-grid {left:.7em;top:2.7em;width:30.2em;height:6.4em}
+#forge-dialog[data-layout=tall][data-mode=crush] .forge-grid ul {width:28.8em!important;grid-template-columns:repeat(9,3.2em)}
+#forge-dialog[data-layout=tall][data-mode=crush] .forge-count {top:9.1em}
+#forge-dialog[data-layout=tall][data-mode=crush] .forge-lock {order:2;width:15em}
+#forge-dialog[data-layout=tall][data-mode=crush] .forge-arrow {display:none}
+#forge-dialog[data-layout=tall][data-mode=crush] .forge-result {order:3}
+#forge-dialog[data-layout=tall][data-mode=crush] .forge-find {right:.7em;width:auto}
+#forge-dialog[data-layout=tall][data-mode=crush] .forge-bag>footer {top:auto;bottom:0}
+#forge-dialog[data-layout=fit] {
+  & .forge-stage {top:-1.45em}
+  & .forge-skill {top:1.82em}
+  & .forge-card {height:19em}
+  & .forge-lines {height:14em}
+  & .forge-work {top:21.5em;height:14.9em}
+  & :is(.forge-go,.forge-go button,.forge-lock) {height:3em}
+  & .forge-shared {top:13.11em}
+  & .forge-lock {top:33.4em}
+  & .forge-bag {top:6.9em;height:29.5em}
+  & .forge-bag>footer {bottom:0}
+    &[data-mode=crush] {
+    & .forge-skill {left:1.36em;width:29.27em}
+    & .forge-card {top:5.85em;height:21.8em}
+    & .forge-lines {height:16em}
+    & .forge-result {top:29.2em}
+    & .forge-arrow {top:30.35em}
+    & .forge-shared {top:2em}
+    & .forge-lock {top:33.36em}
+    & .forge-bag {top:2em;height:34.13em}
+  }
+}
+@media (pointer:coarse) {
+  :is(#forge-dialog,#workshop-dialog) :is(.forge-bag>header button,.forge-bag>nav button,.forge-amount>button,.forge-go button) {position:relative}
+  :is(#forge-dialog,#workshop-dialog) :is(nav,.forge-bag>header,.forge-find,.forge-portrait,.forge-amount,.forge-go,.forge-wage)>button::before,
+  :is(#forge-dialog,#workshop-dialog) .forge-move::before,#forge-dialog :is(.forge-lock,[data-slot=signature])::before {content:"";position:absolute}
+  :is(#forge-dialog,#workshop-dialog) .forge-bag>header button {overflow:visible}
+  :is(#forge-dialog,#workshop-dialog) .forge-bag>header button::before {inset:-1em -1em -1em -2.4em}
+  :is(#forge-dialog,#workshop-dialog) .forge-bag>nav {gap:1.1em}
+  #forge-dialog .forge-bag>nav>button::before {inset:-1.15em -.65em -.15em}
+  #forge-dialog .forge-find>button::before {inset:-.55em 0}
+  #forge-dialog .forge-find>.forge-loupe::before {inset:-.55em -.6em -.55em -.5em}
+  :is(#forge-dialog,#workshop-dialog) .forge-card>nav>button::before {inset:-1.4em -.1em 0}
+  :is(#forge-dialog,#workshop-dialog) .forge-move::before {inset:-.8em 0}
+    #forge-dialog[data-layout] .forge-tool {top:auto;bottom:.3em}
+  #forge-dialog[data-layout] .forge-story {top:auto;bottom:.5em}
+  #forge-dialog[data-layout] .forge-wear {top:auto;bottom:.7em}
+  :is(#forge-dialog,#workshop-dialog)[data-layout] .forge-story {right:3.4em}
+  :is(#forge-dialog,#workshop-dialog)[data-layout] .forge-wear {width:3.7em}
+  :is(#forge-dialog,#workshop-dialog) .forge-tool::before {inset:-.8em -.3em -.5em -1em}
+  :is(#forge-dialog,#workshop-dialog) .forge-story::before {inset:-.85em -.5em -.6em -1.1em}
+  #forge-dialog [data-slot=signature]::before {inset:-.35em}
+  #forge-dialog :is(.forge-go>button,.forge-lock)::before {inset:-.4em 0 -.7em}
+  #forge-dialog[data-layout=fit] .forge-lock::before {inset:0}
+  #forge-dialog .forge-wage>button::before {inset:-.7em 0 -.19em}
+    :is(#forge-dialog,#workshop-dialog) .forge-bar button {pointer-events:none}
+  :is(#forge-dialog,#workshop-dialog) .forge-menu li {height:max(2em,34px);line-height:max(1.95em,33px)}
+  :is(#forge-dialog,#workshop-dialog) .forge-actions button {min-height:max(2em,40px)}
+  :is(#forge-dialog,#workshop-dialog) .forge-amount {font-size:max(1em,19.5px)}
+  :is(#forge-dialog,#workshop-dialog) .forge-amount>button::before {inset:-.45em -.25em}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .forge-stage>:is(.forge-panel:not(.forge-card),.forge-skill,.forge-work,.forge-lock,.forge-result,.forge-arrow) {animation:trade-pop .14s ease-out}
+  :is(#forge-dialog,#workshop-dialog):not([open]) {
+    opacity:0;transition:all 0s .1s allow-discrete,opacity .07s ease-in .03s,pointer-events 0s;
+    & .forge-stage>* {animation:none;scale:.965;transition:scale .1s ease-in}
+  }
+}
+:is(#forge-dialog,#workshop-dialog):not([open]),:is(#forge-dialog,#workshop-dialog):not([open]) * {pointer-events:none!important}

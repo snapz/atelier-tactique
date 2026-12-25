@@ -1,4 +1,3 @@
-/* On narrow screens the map can be shorter than the controls alone. */
 #spectate-directory[data-gamepad-spectating] {
   --directory-height: min(100dvh, max(31em, var(--retro-map-height)));
   bottom: calc(100dvh - var(--directory-height));

@@ -1,11 +1,10 @@
-/* Boutique du Gladiatrool : une seule fenêtre au style des fenêtres de commerce, centrée sur la carte. */
 #gladiatrool-shop {
   position:fixed;inset:auto;margin:0;padding:0;box-sizing:border-box;border:0;background:transparent;
   color:#514a3c;color-scheme:only light;max-width:none;max-height:none;overflow:hidden;font-family:Verdana,sans-serif;
 }
 #gladiatrool-shop[open] {display:grid;place-items:center}
 #gladiatrool-shop::backdrop {background:transparent}
-#gladiatrool-shop .shop-card {font-size:.88em;width:42em;max-width:98%;max-height:98%;overflow:hidden auto;scrollbar-color:#514a3c #bdb898}
+#gladiatrool-shop .shop-card {font-size:.88em;width:42em;max-width:98%;max-height:98%;overflow:hidden auto;}
 #gladiatrool-shop .shop-card header {flex:none;position:sticky;top:0;z-index:1}
 #gladiatrool-shop .shop-card ul {list-style:none;margin:0;padding:0}
 #gladiatrool-shop .shop-card :is(p,h3) {margin:0}

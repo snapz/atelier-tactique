@@ -1,4 +1,3 @@
-/* The strip uses the margin above the bag, leaving the item grid intact. */
 #inventory #gamepad-inventory-help {
   position:absolute;bottom:100%;left:6em;right:6em;height:1.75em;
   display:flex;align-items:center;gap:1em;padding:0 .8em;

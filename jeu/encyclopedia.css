@@ -40,7 +40,7 @@
 .ency-body :is(aside,section.ency-results,section.ency-detail) {min-height:0;display:grid;grid-template-rows:auto minmax(0,1fr)}
 .ency-body aside {background:var(--dark)}
 .ency-body section.ency-results {grid-template-rows:auto minmax(0,1fr) auto}
-.ency-filters,.ency-scroll,.ency-detail article {overflow:auto;scrollbar-color:#514a3c #c9c19e;scrollbar-width:thin}
+.ency-filters,.ency-scroll,.ency-detail article {overflow:auto;}
 .ency-scroll {scrollbar-gutter:stable;overflow-anchor:none}
 .ency-filters {padding:0 1.48em .48em .64em}
 .ency-filters h3 {margin:.94em 0 .5em;font-size:1.07em}
@@ -98,7 +98,7 @@
 .ency-detail header span:has(select) {max-width:45%;margin-right:.48em}
 #encyclopedia-dialog .ency-detail header select {width:100%;font-size:.84em;color:#514a3c;background:#f2eed5}
 .ency-mob>div {min-width:0}
-.ency-drop-preview {max-height:9.23em;overflow:auto;scrollbar-width:thin;background:#c9c19f;border:1px solid #aa9f7f}
+.ency-drop-preview {max-height:9.23em;overflow:auto;background:#c9c19f;border:1px solid #aa9f7f}
 .ency-drop-preview>div {display:flex;align-items:center;box-sizing:border-box;height:1.9em;justify-content:space-between;font-size:.88em;color:white;background:#74694f;padding:.24em .44em;position:sticky;top:0}
 #encyclopedia-dialog .ency-drop-preview button {display:grid;height:2.16em;align-items:center;grid-template-columns:2em minmax(0,1fr) auto;gap:.32em;text-align:left;width:100%;padding:.08em .44em;font-size:.87em}
 #encyclopedia-dialog .ency-drop-preview button:nth-child(odd) {background:#0000000c}
@@ -120,7 +120,7 @@
 .ency-family {display:flex;gap:.5em;align-items:center;padding:.5em 0 .85em}
 .ency-family b {flex:1}
 .ency-family img {width:90%;height:90%;object-fit:contain}
-.ency-pocket {display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.12em;max-height:6.25em;overflow:auto;scrollbar-width:thin;align-content:start;scrollbar-gutter:stable}
+.ency-pocket {display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:.12em;max-height:6.25em;overflow:auto;align-content:start;scrollbar-gutter:stable}
 #encyclopedia-dialog .ency-pocket>* {position:relative;box-sizing:border-box;width:100%;height:auto;aspect-ratio:1;min-height:0;min-width:0;overflow:hidden;background:#d3ccac;border:.08em solid #b2a987;border-radius:.23em;display:grid;place-items:center}
 #encyclopedia-dialog .ency-pocket button:hover,#encyclopedia-dialog .ency-pocket [data-conditional] {border-color:#ff9e00;background:#e4ddb9}
 .ency-pocket :is(img,.item-initials) {position:absolute;inset:4%;display:grid;place-items:center;object-fit:contain;width:92%;height:92%;min-width:0;min-height:0}
@@ -132,7 +132,7 @@
 .ency-mob .ency-sprite canvas {height:94%;object-fit:contain}
 .ency-drop-preview button {grid-template-rows:minmax(0,1fr)}
 .ency-drop-preview img {min-height:0;max-height:100%}
-.ency-grades {display:flex;overflow:auto;gap:.1em;scrollbar-width:thin}
+.ency-grades {display:flex;overflow:auto;gap:.1em;}
 #encyclopedia-dialog .ency-grades button {min-width:4.7em;height:2.23em;flex:1;background:linear-gradient(#5c5545,#413b2f);color:#fff}
 #encyclopedia-dialog .ency-grades button[aria-pressed=true] {color:#514a3c;background:#c8bf9f;font-weight:bold;box-shadow:inset 0 .26em .32em #53472e66;border-top:.1em solid #f7f0d7}
 .ency-mob-info {display:grid;grid-template-columns:54% 1fr;gap:.42em;padding-top:.45em}
@@ -141,7 +141,7 @@
 .ency-mob-info img {width:1.55em;height:1.55em;object-fit:contain}
 .ency-mob-info>div:first-child>div,.ency-resists span {display:flex;align-items:center;gap:.28em;height:2em}
 .ency-mob-info>div:first-child>div>b {margin-left:auto}
-.ency-mob-info>div:nth-child(2) {max-height:10.4em;overflow:auto;scrollbar-width:thin}
+.ency-mob-info>div:nth-child(2) {max-height:10.4em;overflow:auto;}
 .ency-mob-info>div:nth-child(2)>div {padding-bottom:.23em;border-bottom:.06em solid #b3aa8b}
 .ency-mob-info>div:nth-child(2) span {display:block;margin-top:.34em;white-space:pre-wrap;font-size:.88em}
 .ency-mob-info .ency-resists {grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:space-between;font-size:.88em}
@@ -178,7 +178,6 @@
   .ency-row>span,.ency-name b {-webkit-line-clamp:1}
 }
 
-/* La même grille d’effets que dans le sac, avec les icônes à droite. */
 .ency-detail article:has(.ency-item-sheet) {background:#b6ad90;padding:.94em .49em .52em}
 .ency-item-sheet {display:grid;grid-template-columns:36% minmax(0,1fr);align-items:start;gap:.38em}
 .ency-item-picture,.ency-item-description,.ency-item-effects {
@@ -209,7 +208,6 @@
 #encyclopedia-dialog .ency-item-tabs button:hover {filter:brightness(1.1)}
 .ency-item-effects {
   --line:1.93em;list-style:none;padding:0;margin:0;height:min(17.37em,39dvh);overflow:auto;
-  scrollbar-width:thin;scrollbar-color:#514a3c #c9c19e;
   background:repeating-linear-gradient(#cec9aa 0 calc(var(--line) - .07em),#b9b394 calc(var(--line) - .07em) var(--line));
 }
 .ency-item-effects li {

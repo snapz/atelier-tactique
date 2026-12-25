@@ -1,13 +1,10 @@
-/* Téléphones et petites tablettes. Les fenêtres du jeu sont dessinées en proportion du terrain, qui n'a plus que
-   390 px de large sur un téléphone debout. Ici, une seule règle pour toutes : la fenêtre dispose de l'écran entier,
-   son texte et ses boutons ont une taille minimale, et la discussion s'efface tant qu'elle est ouverte. Les blocs
-   suivants ne font que replier les colonnes. L'ordinateur et les grandes tablettes ne lisent pas cette feuille. */
 @media (pointer:coarse) and (max-width:1100px) and (max-height:1100px) {
-/* Le second sélecteur ne vise rien : il donne à ces règles la priorité sur celles de chaque fenêtre. */
+::-webkit-scrollbar {width:4px;height:4px}
+::-webkit-scrollbar-track,::-webkit-scrollbar-thumb {border-width:0}
 :is(:root,#tactile#tactile#tactile#tactile#tactile) {
   & .game-playing :is(
     #inventory>dialog,#spells>dialog,#hero-sheet,#social-panel,#koli-party,#koli-panel,#hud-directory,#world-atlas,
-    #quest-journal,#jobs-dialog,#crafters-book,#encyclopedia-dialog,#pvm-ranking,#pvm-achievements,#pvp-achievements,#server-stats,#pvm-profile,#market-dialog,#bank-dialog,#crusher-dialog,#craft-dialog,#gladiatrool-shop,
+    #quest-journal,#encyclopedia-dialog,#pvm-ranking,#pvm-achievements,#pvp-achievements,#server-stats,#pvm-profile,#market-dialog,#bank-dialog,#gladiatrool-shop,
     #zaap-menu,#fight-results,#heroes-panel,#spectate-directory,#trade-request,#arena-picker,#map-settings-panel,#poutch-training
   ) {
     --map-left:0px; --retro-game-width:100vw; --retro-map-height:100dvh;
@@ -16,35 +13,31 @@
     & :is(button,select,input:not([type=checkbox],[type=radio],[type=range],[type=color])) {min-width:36px;min-height:36px}
     & label:has([type=checkbox],[type=radio]) {min-height:36px}
     & small {font-size:max(11px,.8em)}
-    /* Rien ne transparaît autour d'une fenêtre qui ne couvre pas tout l'écran. */
-    box-shadow:0 0 0 100vmax #2f291f;
+        box-shadow:0 0 0 100vmax #2f291f;
   }
   & .game-playing:has(:is(
     #inventory>dialog,#spells>dialog,#hero-sheet,#social-panel,#koli-party,#koli-panel,#hud-directory,#world-atlas,
-    #quest-journal,#jobs-dialog,#crafters-book,#encyclopedia-dialog,#pvm-ranking,#pvm-achievements,#pvp-achievements,#server-stats,#pvm-profile,#market-dialog,#bank-dialog,#crusher-dialog,#craft-dialog,#gladiatrool-shop,
+    #quest-journal,#jobs-dialog,#item-recipes,#crafters-book,#encyclopedia-dialog,#pvm-ranking,#pvm-achievements,#pvp-achievements,#server-stats,#pvm-profile,#market-dialog,#bank-dialog,#forge-dialog,#workshop-dialog,#gladiatrool-shop,
     #zaap-menu,#fight-results,#heroes-panel,#spectate-directory,#arena-picker,#poutch-training
   )[open],.equipment-dialog-compact[open],#trade-request[open]>section:not([hidden])) #game-view :is(#chat,#chat-dock,#game-tools,#map-location,#hud-info,#hud-map,#hud-character,#hud-menu,#hud-secondary,
     #smileys-toggle,#weather-tabs,#heroes-team,#timeline-strip,#spectators-eye,#reactions) {visibility:hidden}
   & .game-playing dialog>#chat-layer {display:none}
+    & .game-playing #chat-dock {position:relative;z-index:2;background:#d5cfaa}
 
-  /* Inventaire : les cases dessinées sur la silhouette gardent leur place, seule leur zone tactile grandit. */
-  & #inventory .gear-view button {min-width:0;min-height:0}
+    & #inventory .gear-view button {min-width:0;min-height:0}
   & #inventory .gear-view button::after {content:"";position:absolute;inset:-4px}
   & #inventory .bag-window>header,& #inventory .bag-left>header {height:3em}
   & #inventory #inventory-items {grid-auto-rows:46px !important}
 
-  /* Sur tablette, la fenêtre ne repose plus sur la barre : elle a son bord du bas, et rien ne transparaît sous l'aperçu. */
-  @media (min-width:1001px) {& #inventory>dialog {background:#2f291f} & #inventory .bag-window {box-sizing:border-box;border-bottom:.3em solid white;border-radius:1.3em}}
+    @media (min-width:1001px) {& #inventory>dialog {background:#2f291f} & #inventory .bag-window {box-sizing:border-box;border-bottom:.3em solid white;border-radius:1.3em}}
 
   & #inventory :is(#bag-use,#bag-destroy) {font-size:14px;max-height:96dvh}
 
-  /* Sorts */
-  & #spells>dialog>header {height:3em}
+    & #spells>dialog>header {height:3em}
   & #spells .book-page :is(dl,small,time,.book-effect-note) {font-size:max(11.2px,.8em)}
   & #spells .book-ranks,& #spells .book-cost {flex-wrap:wrap}
 
-  /* Barre de raccourcis : au bas de l'écran sous le grimoire, et pendant qu'on glisse un objet du sac, pour les y déposer. */
-  & .game-playing {--range:34px;@media (orientation:landscape) and (max-height:520px) {--range:28px}}
+    & .game-playing {--range:34px;@media (orientation:landscape) and (max-height:520px) {--range:28px}}
   & .game-playing:has(#spells>dialog[open]) #game-hud #spell-bar,& .game-playing:has(#inventory>dialog[open]) #game-hud #action-items-slots {
     --slot:var(--range);position:fixed;inset:auto 0 0;z-index:62;margin:0 auto;width:max-content;box-sizing:border-box;padding:4px 6px;
     grid-template-columns:repeat(9,var(--range));gap:4px;background:#514a3c;border-radius:8px 8px 0 0
@@ -52,17 +45,37 @@
   & .game-playing:has(#spells>dialog[open]) #spell-bar,& .game-playing.holding-gear:has(#inventory>dialog[open]) #action-items-slots {visibility:visible}
   & .game-playing #spells>dialog {inset:0 0 calc(2*var(--range) + 12px) !important;max-height:calc(100dvh - 2*var(--range) - 12px)}
 
-  /* Caractéristiques */
-  & #hero-sheet header {height:2.8em}
+    & #alignment-panel {
+    --map-left:0px;--retro-game-width:100vw;inset:0 !important;margin:auto;width:min(100vw,30em);height:max-content;max-width:100vw;max-height:100dvh;font-size:14px;z-index:60;box-shadow:0 0 0 100vmax #2f291f;
+    & header {position:sticky;top:0;z-index:2;height:38px;& button {width:36px;height:36px}}
+    & .camp-banner {z-index:3;top:4px}
+    & header:has(+ .camp-banner) {padding-right:0}
+    & nav {height:40px}
+    & section {height:auto;padding-bottom:.6em}
+    & .camp-gauges {height:auto;grid-template-rows:auto 1.6em auto 1.6em 2.3em;& button::after {content:"";position:absolute;inset:-10px}}
+    & section :is(.camp-hunt,footer) button:not(.camp-gauges button) {height:38px}
+    & footer {height:46px}
+    & .camp-hunt {height:auto;min-height:8em;& button:not(.camp-gauges button) {width:100%}}
+    & #camp-regions:not([hidden]) {grid-template-rows:46px 1.9em 2em max(9em,40dvh) 1.9em 2em auto}
+    & .camp-filter select {height:38px;font-size:14px}
+    & :is(.camp-list,.camp-villages) li {height:38px;grid-template-columns:1fr 1.7em 1.9em 5.6em}
+    & .camp-villages {overflow:visible;& li {grid-template-columns:1fr 1.9em 2em 2em}}
+    & .camp-list .camp-region {line-height:38px}
+    & section .camp-list li button:not(.camp-gauges button) {height:36px}
+    & .camp-state {height:auto;min-height:2.8em}
+    & #camp-neutral:not([hidden]) {height:auto;padding-block:1em;& > img {height:min(7em,20dvh)}}
+  }
+
+    & #hero-sheet header {height:2.8em}
   & #hero-sheet :is(dt,dd) {min-height:36px}
   & #hero-sheet dd.hero-rating {min-height:0;height:1.6em;font-size:11.5px}
+  & #hero-sheet .hero-advanced>div {--head:34px}
   & #hero-sheet .hero-advanced thead th {font-size:11px}
   & #hero-sheet .hero-resists small {font-size:11px}
   & .game-playing #hud-tools #hero-sheet :is(.hero-plus,.hero-reset,.hero-more,header button):not(#lineage-toggle) {
     width:36px;height:36px;background-size:22px;font-size:1.5em}
 
-  /* Options */
-  & #map-settings-panel:popover-open {--p:1.35px !important;display:flex;flex-direction:column}
+    & #map-settings-panel:popover-open {--p:1.35px !important;display:flex;flex-direction:column}
   & #map-settings-panel :is(header,nav,footer) {flex:none}
   & #map-settings-panel header {height:42px}
   & #map-settings-panel nav {flex-wrap:wrap;margin-inline:8px}
@@ -77,26 +90,17 @@
 
   & :is(#settings-detail,#shortcut-reset) {--p:1.35px;inset:0 !important;margin:auto;transform:none;max-width:96vw;max-height:96dvh;overflow:auto}
 
-  /* Carte du monde */
-  & #world-atlas [type=checkbox] {position:relative;width:26px;height:26px}
-  & #world-atlas [type=checkbox]::after {content:"";position:absolute;inset:-4px}
+    & #world-atlas [type=checkbox] {position:relative;width:26px;height:26px}
+  & #world-atlas [type=checkbox]::before {content:"";position:absolute;inset:-4px}
 
-  @media (max-width:750px) {& #atlas-filters {grid-template-columns:repeat(3,26px)}}
+  & #atlas-filters {grid-auto-flow:row;grid-template-columns:repeat(10,26px)}
+  & #atlas-strip {grid-template-columns:auto 1fr auto}
+  @media (max-width:750px) {& #atlas-filters {grid-template-columns:repeat(5,26px)}}
 
-  /* Métiers, debout : le nom de la recette sur toute la ligne, le nombre de cases en dessous. */
-  @media (max-aspect-ratio:4/5) {
-    & #jobs-dialog .jobs-recipes .jobs-row {flex-wrap:wrap;& span:not(.item-initials) {flex:1 1 calc(100% - 3.4em)} & small {flex-basis:100%;text-align:right}}
-    & #jobs-dialog .jobs-product {flex-wrap:wrap;& strong {flex:1} & small {flex-basis:100%;text-align:right}}
-  }
-  /* Couché, les ingrédients défilent sous la quantité et « Fabriquer », toujours visibles. */
-  & #jobs-dialog .jobs-detail>.jobs-action {position:sticky;bottom:-.55em;padding-block:.3em;background:#e4dab9}
-
-  /* Hôtel de vente : la ligne d'une offre a la hauteur de son bouton. */
-  & #market-dialog .hdv-price {height:42px}
+    & #market-dialog .hdv-price {height:42px}
   & #market-dialog .hdv-prices {background:repeating-linear-gradient(var(--hdv-a) 0 42px,var(--hdv-b) 42px 84px)}
 
-  /* Atelier d'équipement de Kelav : le script le réduit à l'échelle du terrain ; ici, plein écran et colonnes empilées. */
-  & .equipment-dialog {
+    & .equipment-dialog {
     & .equipment-close {width:36px;height:36px}
     & .equipment-header {min-height:44px}
     & :is(.equipment-tab,.equipment-detail-button) {min-height:36px}
@@ -111,8 +115,7 @@
     & .equipment-details {grid-row:2;grid-column:1/-1}
     & .equipment-shop {height:max(420px,calc(100dvh - 110px))}
     & :is(button,select,input:not([type=checkbox],[type=radio],[type=range])) {min-height:36px;font-size:max(12px,1em)}
-    /* La croix d'une case reste dans son coin : toucher la case ouvre la fiche. */
-    & button.equipment-forge-remove {min-height:0}
+        & button.equipment-forge-remove {min-height:0}
     & button.equipment-item-set-equip {width:36px}
     & small {font-size:max(11px,.85em)}
     @media (orientation:portrait) and (max-width:760px) {
@@ -123,8 +126,7 @@
     }
   }
 
-  /* Zaaps : les colonnes posées au dixième d'unité deviennent une grille. */
-  & #zaap-menu {width:min(48em,100vw);height:min(36em,100dvh);padding:0;background:#d5cfaa;border:2px solid white;border-radius:.9em;overflow:hidden}
+    & #zaap-menu {width:min(48em,100vw);height:min(36em,100dvh);padding:0;background:#d5cfaa;border:2px solid white;border-radius:.9em;overflow:hidden}
   & #zaap-menu[open] {display:flex;flex-flow:row wrap}
   & #zaap-menu>section {position:static;flex:0 0 100%;height:calc(100% - 52px);min-height:0;border:0;border-radius:0;display:flex;flex-direction:column}
   & #zaap-menu :is(header,#zaap-tabs,.zaap-columns,#zaap-list,footer,footer span,#zaap-search) {position:static;width:auto;height:auto;flex:none}
@@ -148,15 +150,13 @@
   & #zaap-menu #zaap-search {order:2;flex:1;font-size:16px}
   & #zaap-menu>button {position:static;flex:1;width:auto;height:42px;margin:.4em;transform:none;border-radius:1.4em;border-width:1px}
 
-  /* Création du personnage : sur tablette le dessin reste entier, seules les zones tactiles grandissent. */
-  & #character-form :is(.class-navigation,#class-story,#creation-colors) button::after,& #character-form>button::after {content:"";position:absolute;inset:-7px -5px}
+    & #character-form :is(.class-navigation,#class-story,#creation-colors) button::after,& #character-form>button::after {content:"";position:absolute;inset:-7px -5px}
   & #character-form .swatches button {position:relative}
   & #character-form #creation-colors #creation-reset::after {inset:-9px}
   & #creation-detail>#creation-more::after,& #creation-detail header button::after {content:"";position:absolute;inset:-7px}
   & #creation-detail>#creation-more {position:relative}
 
-  /* Boutique du Gladiatrool */
-  & #gladiatrool-shop {width:min(46em,100vw) !important;height:min(44em,100dvh) !important}
+    & #gladiatrool-shop {width:min(46em,100vw) !important;height:min(44em,100dvh) !important}
   & #gladiatrool-shop .shop-card {width:100%;max-width:none;max-height:100%;font-size:14px}
   & #gladiatrool-shop .shop-card header button {width:38px;height:38px}
   & #gladiatrool-shop .shop-card button {min-height:36px;white-space:nowrap}
@@ -164,29 +164,21 @@
   & #gladiatrool-shop .shop-card :is(small,.shop-offers p) {font-size:max(11.2px,.82em)}
   & #gladiatrool-shop .shop-tonics :is(strong,button) {font-size:11.5px}
 
-  /* Coffre et concasseur */
-  & :is(#bank-dialog,#crusher-dialog,#craft-dialog) {width:min(44em,100vw) !important;height:min(40em,100dvh) !important}
-  & :is(#bank-dialog,#crusher-dialog,#craft-dialog)[open] {padding:.3em;gap:.4em;align-items:stretch}
-  & :is(#bank-dialog,#crusher-dialog,#craft-dialog)>section {flex:1 1 0;width:auto;height:auto;max-width:none;max-height:none;min-height:0;
+    & #bank-dialog {width:min(44em,100vw) !important;height:min(40em,100dvh) !important}
+  & #bank-dialog[open] {padding:.3em;gap:.4em;align-items:stretch}
+  & #bank-dialog>section {flex:1 1 0;width:auto;height:auto;max-width:none;max-height:none;min-height:0;
     grid-template-rows:auto auto auto minmax(0,1fr) auto}
-  & :is(#bank-dialog,#crusher-dialog,#craft-dialog) section>header {min-height:40px;font-size:1em;& span {font-size:1em}}
-  & :is(#bank-dialog,#crusher-dialog,#craft-dialog) .market-icons {overflow-x:auto;padding-block:.2em;& button {flex:none;width:36px;height:36px} & img {pointer-events:none}}
-  & :is(#bank-dialog,#crusher-dialog,#craft-dialog) .market-tools {padding-block:.1em .3em;& button {flex:none}}
-  & :is(#bank-dialog,#crusher-dialog,#craft-dialog) .bank-grid ul {grid-template-columns:repeat(auto-fill,minmax(42px,1fr));grid-auto-rows:44px !important}
-  & :is(#bank-dialog,#crusher-dialog,#craft-dialog) .bank-grid b {font-size:12px}
-  & #craft-dialog>section.craft-box {grid-template-rows:40px minmax(0,1fr) auto auto auto}
-  & #craft-dialog .craft-basket ul {grid-template-columns:repeat(6,minmax(0,1fr));max-height:none;& li:nth-child(n+7)[aria-hidden=true] {display:none}}
-  & #craft-dialog .craft-basket h4 {min-height:24px;&:has(.craft-kamas) {min-height:40px}}
-  & #craft-dialog .craft-kamas {height:36px;min-height:36px}
-  & #craft-dialog .craft-box>small {display:none}
-  & #craft-dialog .craft-useful {min-height:36px;& input {width:22px;height:22px}}
-  & :is(#bank-dialog,#crusher-dialog,#craft-dialog) .bank-scroll {display:none}
+  & #bank-dialog section>header {min-height:40px;font-size:1em;& span {font-size:1em}}
+  & #bank-dialog .market-icons {overflow-x:auto;padding-block:.2em;& button {flex:none;width:36px;height:36px} & img {pointer-events:none}}
+  & #bank-dialog .market-tools {padding-block:.1em .3em;& button {flex:none}}
+  & #bank-dialog .bank-grid ul {grid-template-columns:repeat(auto-fill,minmax(42px,1fr));grid-auto-rows:44px !important}
+  & #bank-dialog .bank-grid b {font-size:12px}
+  & #bank-dialog .bank-scroll {display:none}
   & #bank-dialog .bank-amount :is(input,button) {height:36px}
   & #bank-dialog .bank-amount input {font-size:16px}
-  & :is(#bank-dialog,#crusher-dialog,#craft-dialog) aside {width:min(24em,96vw);max-height:94%;font-size:1em}
+  & #bank-dialog aside {width:min(24em,96vw);max-height:94%;font-size:1em}
 
-  /* Marchands et hôtel de vente */
-  & #market-dialog:not([data-mode=auction]) {width:min(46em,100vw);height:min(40em,100dvh);max-height:100dvh}
+    & #market-dialog:not([data-mode=auction]) {width:min(46em,100vw);height:min(40em,100dvh);max-height:100dvh}
   & #market-dialog[open]:not([data-mode=auction]) {display:flex;align-items:stretch;justify-content:center;gap:.4em;padding:.3em}
   & #market-dialog .market-portrait {display:none}
   & #market-dialog:not([data-mode=auction])>:is(.market-main,.market-card) {flex:1 1 0;width:auto;height:auto;max-height:none;display:flex;flex-direction:column}
@@ -199,8 +191,7 @@
   & #market-dialog[data-mode=own] aside {position:static;margin:0;box-shadow:none}
   & #market-dialog .hdv {height:100dvh;max-height:100dvh}
 
-  /* Échange : les cadres posés sur le terrain se rangent dans la page. */
-  & dialog#trade-request[data-trading] {width:100vw;height:100dvh;margin:0;border:0;pointer-events:auto;background:#514a3c;overflow:auto;padding:.35em}
+    & dialog#trade-request[data-trading] {width:100vw;height:100dvh;margin:0;border:0;pointer-events:auto;background:#514a3c;overflow:auto;padding:.35em}
   & #trade-request>section:not([hidden]) {
     display:grid;gap:.4em;min-height:100%;box-sizing:border-box;padding-bottom:3.4em;
     grid-template:"peer" auto "mine" auto "bag" minmax(18em,1fr) / minmax(0,1fr);
@@ -231,8 +222,7 @@
   & #trade-request :is(#trade-wallet,#trade-local-money) {min-height:36px;box-sizing:border-box;line-height:34px}
   & #trade-local-money {font-size:16px;min-width:6em}
 
-  /* Proposition de match : trente secondes pour répondre, au pouce. */
-  & .game-playing #hud-tools #matchmaking>#koli-offer:not([hidden]) {
+    & .game-playing :is(#hud-tools #matchmaking,dialog)>#koli-offer:not([hidden]) {
     visibility:visible;position:fixed;inset:.5em 0 auto;margin:0 auto;box-sizing:border-box;width:min(94vw,420px);height:auto;padding-bottom:.6em;z-index:70;font-size:14px;
     & header {height:auto;min-height:44px;& button {width:44px;height:44px;font-size:20px}}
     & #koli-deadline {margin-top:.4em}
@@ -241,41 +231,42 @@
     & .koli-actions button {flex:1;width:auto;height:46px;font-size:15px;border-radius:1.5em}
   }
 
-  /* Présence à confirmer et match annoncé d'un tournoi, à la même place. */
-  & .game-playing #hud-tools #tour-alert:not([hidden]) {
+    & .game-playing :is(#hud-tools,dialog) #tour-alert:not([hidden]) {
     visibility:visible;inset:.5em 0 auto;margin:0 auto;box-sizing:border-box;width:min(94vw,420px);padding-bottom:.6em;z-index:70;font-size:14px;
     & header {height:auto;min-height:44px;& button {width:44px;height:44px;font-size:20px}}
     &>button {min-height:44px;padding:.3em 1.2em;font-size:15px;border-radius:1.5em}
   }
 
-  /* Invitation de guilde : elle reste devant la fenêtre ouverte, comme la proposition de match. */
-  & .game-playing #hud-tools #matchmaking #guild-alert:not([hidden]) {
+    & .game-playing :is(#hud-tools #matchmaking,dialog)>#guild-alert:not([hidden]) {
     visibility:visible;right:0;left:0;margin:0 auto;width:min(94vw,420px);padding:.7em;z-index:69;font-size:14px;
     & button {min-width:0;min-height:44px;margin:.2em;padding:.3em .9em;font-size:14px;border-radius:1.5em}
   }
 
-  /* Demandes d'échange et de défi : une petite question, pas une page. */
-  & .game-playing :is(#duel-request,dialog#trade-request:not([data-trading]),#craft-request,#soul-request,#wedding-request,#assault-request,#party-alert) {
+    & .game-playing :is(#duel-request,dialog#trade-request:not([data-trading]),#craft-request,#soul-request,#wedding-request,#assault-request,#party-alert) {
     --p:calc(min(94vw,410px)/344) !important;inset:0 !important;margin:auto;transform:none;transform-origin:50% 50%;width:calc(344*var(--p));height:fit-content;z-index:70;
     border:3px solid white;border-radius:.9em;box-shadow:0 3px 14px #20180d87;font-size:14px;
     & header {font-size:15px;height:36px}
     & p {padding:0 .6em}
     & button {height:44px;border-radius:22px;font-size:14px;min-width:0}
+    & header button {width:34px;height:34px;border-radius:.5em}
   }
-  /* En combat, l'invitation de groupe se pose en haut : Prêt, Passer et le terrain restent libres. L'identifiant doublé passe devant la règle du dessus. */
-  & .game-playing #party-alert#party-alert.party-aside {inset:.5em 0 auto !important;margin:0 auto}
-
-  /* Refus du serveur pendant que la discussion est cachée. */
-  & #touch-refusal {
-    inset:auto 0 calc(60px + env(safe-area-inset-bottom));margin:0 auto;box-sizing:border-box;width:max-content;max-width:min(94vw,420px);padding:.7em 1em;pointer-events:none;
-    font:14px/1.35 Verdana,sans-serif;text-align:center;color:white;background:#942400;border:2px solid white;border-radius:.7em;box-shadow:0 3px 14px #20180d87
+  & .game-playing #craft-request#craft-request p {padding:.8em 1em 0}
+    & :is(#server-notice,#private-message) form {
+    --p:calc(min(94vw,410px)/344);left:50% !important;top:50% !important;
+    & button {height:44px;border-radius:22px;font-size:14px}
   }
+    & #private-message form {
+    width:min(96vw,420px);top:calc(4px + env(safe-area-inset-top)) !important;translate:-50% 0;
+    & textarea {font-size:16px}
+    & footer {grid-template-columns:1fr auto 1fr;gap:6px}
+    & button {padding:0 10px}
+  }
+    & .game-playing #party-alert#party-alert.party-aside {inset:.5em 0 auto !important;margin:0 auto}
+    & .game-playing dialog[open][data-aside]:not(#fight-results):not(#fight-results-light) {inset:.5em 0 auto !important;margin:0 auto;z-index:calc(70 + var(--aside,0))}
 
-  /* Kolizéum : pseudo et personnage s'écrivent en entier, sur deux lignes s'il le faut. */
-  & #koli-panel .koli-contact > :first-child {display:block;height:auto;min-height:36px;white-space:normal;overflow-wrap:anywhere;line-height:1.2;align-content:center;& span {display:inline;white-space:normal}}
+    & #koli-panel .koli-contact > :first-child {display:block;height:auto;min-height:36px;white-space:normal;overflow-wrap:anywhere;line-height:1.2;align-content:center;& span {display:inline;white-space:normal}}
 
-  /* Poutch d'entraînement : les réglages posés au dixième d'unité s'enchaînent dans une page qui défile. */
-  & #poutch-training[open] {
+    & #poutch-training[open] {
     width:min(56em,100vw);height:fit-content;display:flex;flex-direction:column;
     & > header {position:static;flex:none;height:44px;margin:.2em .2em 0;padding-right:3px;justify-content:space-between}
     & #poutch-close {position:static;width:38px;height:38px;font-size:1.4em}
@@ -305,8 +296,7 @@
     }
   }
 
-  /* Création d'une guilde : trois colonnes couché, une seule debout avec le nom en premier. */
-  & #social-panel #guild-create {
+    & #social-panel #guild-create {
     font-size:13px;overflow:hidden auto;
     & section:nth-child(2) :is(input,button) {width:100%;box-sizing:border-box}
     & section:nth-child(2) label {width:100%}
@@ -314,13 +304,10 @@
     @media (max-height:520px) {gap:.6em;padding:.5em;& section:nth-child(2) {gap:.5em;padding:0;justify-content:start} & .map-crest {width:auto;height:min(96px,100dvh - 230px);aspect-ratio:1}}
   }
 
-  /* Combats en cours */
-  & #spectate-directory :is(.spectate-row strong,.spectate-versus) {font-size:max(11.2px,.8em)}
-  /* La règle des petits textes, plus haut, ferait revenir le niveau que la liste étroite écrit déjà sans « Niv. ». */
-  @container (max-width:36em) {& #spectate-directory .spectate-team.solo>span:not(.spectate-slot) small {font-size:0;&::after {font-size:11.2px}}}
+    & #spectate-directory :is(.spectate-row strong,.spectate-versus) {font-size:max(11.2px,.8em)}
+    @container (max-width:36em) {& #spectate-directory .spectate-team.solo>span:not(.spectate-slot) small {font-size:0;&::after {font-size:11.2px}}}
 
-  /* Cartes : la liste et l'aperçu tiennent dans l'écran, « S'y rendre » reste au bas. */
-  & #arena-picker {
+    & #arena-picker {
     & :is(#arena-pagination,#arena-count,#arena-hint) {font-size:11.5px}
     & #arena-list button span {font-size:11.2px}
     @media (orientation:landscape) and (max-height:520px) {
@@ -333,10 +320,8 @@
     }
   }
 
-  /* Mes héros */
-  & #heroes-panel .heroes-slots button>span:last-child,& #heroes-panel .heroes-slot-level,& #heroes-panel h3 .heroes-create {font-size:11px}
-  /* Guilde de Hakef : la fiche d'un membre et la personnalisation du percepteur au doigt. */
-  & [data-world="3"].game-playing #social-action[data-rights] {
+    & #heroes-panel .heroes-slots button>span:last-child,& #heroes-panel .heroes-slot-level,& #heroes-panel h3 .heroes-create {font-size:11px}
+    & [data-world="3"].game-playing #social-action[data-rights] {
     inset:0;margin:auto;width:min(100vw,34em);max-width:none;max-height:100dvh;font-size:14px;overflow:hidden;
     & form {display:flex;flex-direction:column;max-height:calc(100dvh - 3.4em);box-sizing:border-box;gap:.5em;padding:.5em .8em}
     & section {display:flex;flex-direction:column;gap:.5em;min-height:0;margin:0}
@@ -348,17 +333,15 @@
 }
 }
 
-/* Sous 1 000 px de large, la fenêtre prend tout l'écran et ses colonnes se replient. */
 @media (pointer:coarse) and (max-width:1000px) and (max-height:1100px) {
 :is(:root,#tactile#tactile#tactile#tactile#tactile) {
   & .game-playing :is(
     #inventory>dialog,#spells>dialog,#hero-sheet,#social-panel,#koli-party,#koli-panel,#hud-directory,#world-atlas,
-    #quest-journal,#jobs-dialog,#crafters-book,#encyclopedia-dialog,#pvm-ranking,#pvm-achievements,#pvp-achievements,#server-stats,#pvm-profile,#market-dialog,#bank-dialog,#crusher-dialog,#craft-dialog,#gladiatrool-shop,
+    #quest-journal,#encyclopedia-dialog,#pvm-ranking,#pvm-achievements,#pvp-achievements,#server-stats,#pvm-profile,#market-dialog,#bank-dialog,#gladiatrool-shop,
     #zaap-menu,#fight-results,#heroes-panel,#spectate-directory,#trade-request,#arena-picker,#map-settings-panel,#poutch-training
   ) {width:100vw;height:100dvh;margin:0;border-width:2px;border-radius:.9em}
 
-  /* Inventaire */
-  & #inventory>dialog[open] {display:flex;flex-direction:column;gap:0;align-items:stretch;overflow:auto;background:#514a3c;border:0;border-radius:0}
+    & #inventory>dialog[open] {display:flex;flex-direction:column;gap:0;align-items:stretch;overflow:auto;background:#514a3c;border:0;border-radius:0}
   & #inventory .bag-window {flex:none;order:-1;height:calc(100dvh - 2.9em);display:flex;flex-direction:column;border-radius:.9em}
   & #inventory .bag-window>header {flex:none}
   & .inventory-columns {flex:1;height:auto;min-height:0;margin:.5em;display:flex;flex-direction:column;gap:.5em}
@@ -369,24 +352,22 @@
   & #inventory #inventory-items {grid-template-columns:repeat(auto-fill,minmax(42px,1fr))}
   & .bag-sidebar {flex:none;max-height:none;margin:.4em .5em}
   @media (orientation:portrait) {
-    /* Kelav : les bonus Pandala passent sous le titre, sinon ils poussent la croix hors de l'écran. */
-    & #inventory .bag-window>header:has(.bag-bonuses:not([hidden])) {flex-wrap:wrap;height:auto;min-height:3em;padding-block:2px;
+        & #inventory .bag-window>header:has(.bag-bonuses:not([hidden])) {flex-wrap:wrap;height:auto;min-height:3em;padding-block:2px;
       & #inventory-title {flex:1} & .bag-bonuses {order:9;flex:0 0 100%;margin:0;justify-content:center;padding-bottom:4px}}
   }
   @media (orientation:landscape) {
     & .inventory-columns {display:grid;grid-template:minmax(0,1fr)/31.6em minmax(0,1fr);overflow:hidden}
     & .bag-fittings {grid-area:1/1;margin:0;height:100%;overflow:auto}
     & .bag-inspector {grid-area:1/1;max-height:none;z-index:2}
-    /* La fiche couvre l'équipement : sa croix le rend, et un objet qu'on glisse aussi. */
-    & #inventory #inventory-item.item-sheet header .sheet-close {display:block;flex:none;width:32px;height:32px;margin-right:-.4em}
+        & #inventory #inventory-item.item-sheet header .sheet-close {display:block;flex:none;width:32px;height:32px;margin-right:-.4em}
     & .game-playing.holding-gear .bag-inspector {visibility:hidden}
     & #inventory .inventory-center {grid-area:1/2}
     & .bag-sidebar {display:grid;grid-template-columns:1fr 1fr}
   }
 
-  /* Sorts */
-  & .game-playing #spells>dialog {height:calc(100dvh - 2*var(--range) - 12px)}
-  & #spells #spell-list {grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:3.6em}
+    & .game-playing #spells>dialog {height:calc(100dvh - 2*var(--range) - 12px)}
+  & #spells #spell-list {--plus:22px;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:3.6em}
+    & #spells #spell-list li>button.spell-plus {top:calc(.3em - 7px);right:calc(1.55em - 7px);width:36px;height:36px;background-size:22px;&::before {inset:0}}
   & #spells #spell-filters {height:auto;flex-wrap:wrap;gap:.35em}
   & #spells #spell-filters input {flex:1;width:9em;margin:0}
   & #spells #spell-invest #spell-refund {width:auto}
@@ -400,8 +381,7 @@
     & .spell-book-columns {grid-template:minmax(0,1fr) minmax(0,1.15fr)/minmax(0,1fr)}
   }
 
-  /* Caractéristiques */
-  & #hero-sheet[open] {pointer-events:auto;overflow:auto;gap:.5em;padding:.35em;background:#514a3c}
+    & #hero-sheet[open] {pointer-events:auto;overflow:auto;gap:.5em;padding:.35em;background:#514a3c}
   & #hero-sheet>section {flex:1 1 0;width:auto;margin:0;border-bottom:.25em solid white;border-radius:1em}
   @media (orientation:portrait) {
     & #hero-sheet[open] {flex-direction:column}
@@ -409,8 +389,7 @@
     & #hero-sheet>.hero-summary {order:-1}
   }
 
-  /* Résultat de combat */
-  & #fight-results {height:auto;margin:auto;border:0;border-radius:0}
+    & #fight-results {height:auto;margin:auto;border:0;border-radius:0}
   & #fight-results table {min-width:38em}
   & .game-playing #fight-results th:nth-child(2) {width:3.2em}
   & #fight-results header {height:auto;min-height:2.2em;flex-wrap:nowrap;& strong {max-width:none} & span {font-size:1em}}
@@ -418,15 +397,13 @@
   & #fight-results .result-list section>div {overflow-x:auto}
   & #fight-results .result-close {position:static;margin:.4em auto}
 
-  /* Vente : une colonne debout, la fiche par-dessus la liste. */
-  @media (orientation:portrait) {
+    @media (orientation:portrait) {
     & #market-dialog[open]:not([data-mode=auction]) {flex-direction:column}
     & #market-dialog.has-detail:not([data-mode=own])>.market-main {display:none}
-    & :is(#bank-dialog,#crusher-dialog,#craft-dialog)[open] {flex-direction:column}
+    & #bank-dialog[open] {flex-direction:column}
   }
 
-  /* Kolizéum */
-  & #koli-panel[open] {display:flex;flex-direction:column}
+    & #koli-panel[open] {display:flex;flex-direction:column}
   & #koli-panel>* {flex:none}
   & #koli-panel :is(#koli-filters,#koli-cards) {height:auto;padding:.35em .5em;flex-wrap:wrap}
   & #koli-panel #koli-cards {align-items:stretch}
@@ -435,8 +412,7 @@
   & #koli-panel #koli-data {flex:1;height:auto !important;min-height:0;overflow:auto;padding:.4em .5em}
   & #koli-panel #koli-data section {flex:1;width:auto !important;height:auto !important;overflow:visible}
   & #koli-panel :is(.koli-scroll,p,.koli-gain) {height:auto !important}
-  /* Une liste à pages défile seule : ses boutons de page restent toujours visibles. */
-  & #koli-panel #koli-data:has(>.koli-scroll+.koli-pages) {display:flex;flex-direction:column;overflow:hidden}
+    & #koli-panel #koli-data:has(>.koli-scroll+.koli-pages) {display:flex;flex-direction:column;overflow:hidden}
   & #koli-panel #koli-data>.koli-scroll:has(+.koli-pages) {flex:0 1 auto;min-height:0;overflow:auto}
   & #koli-panel #koli-data>.koli-pages {flex:none}
   & #koli-panel .koli-top>div {height:auto;min-height:36px;grid-template-columns:2em 1.9em minmax(0,1fr) 5em;padding:0 .3em;& > b:last-child {display:flex;align-items:center;justify-content:end;& svg {float:none;margin:0 .3em 0 0}}}
@@ -446,8 +422,7 @@
     & #koli-panel #koli-data section {flex:none}
     & #koli-panel #koli-data>small {grid-column:auto}
     & #koli-panel[data-view=C] #koli-data {align-content:start}
-    /* Classement : sans la classe (le profil la donne) ni le niveau, le nom et la cote ont la place qu'il leur faut. */
-    & #koli-panel .koli-ladder {
+        & #koli-panel .koli-ladder {
       & :is(col,th,td):is(:nth-child(4),:nth-child(5)) {display:none}
       & col {width:auto !important;&:first-child {width:50px !important} &:nth-child(2) {width:84px !important} &:nth-child(n+6) {width:36px !important}}
       & th {font-size:12.5px} & td:first-child {text-align:center}
@@ -461,19 +436,17 @@
     }
   }
 
-  & :is(#bank-dialog,#crusher-dialog,#craft-dialog) {width:100vw !important;height:100dvh !important}
+  & #bank-dialog {width:100vw !important;height:100dvh !important}
   & #market-dialog:not([data-mode=auction]) {width:100vw;height:100dvh}
 
-  /* Boutique du Gladiatrool : trois offres par ligne couché, deux debout. */
-  & #gladiatrool-shop {width:100vw !important;height:100dvh !important}
+    & #gladiatrool-shop {width:100vw !important;height:100dvh !important}
   & #gladiatrool-shop .shop-card {height:100dvh;border-radius:0}
   @media (orientation:portrait) {
     & #gladiatrool-shop .shop-card .shop-offers {grid-template-columns:repeat(2,minmax(0,1fr))}
     & #gladiatrool-shop .shop-card .shop-tonics {grid-template-columns:repeat(3,minmax(0,1fr))}
   }
 
-  /* Profil de Kelav */
-  & #hud-directory .online-worlds span {font-size:11px}
+    & #hud-directory .online-worlds span {font-size:11px}
   & #hud-directory[data-profile][open] {display:flex;flex-direction:column;overflow:hidden auto}
   & #hud-directory[data-profile]>header {position:sticky;top:0;z-index:1}
   & #hud-directory[data-profile] {& >* {flex:none} & nav {overflow-x:auto;height:auto;& button {flex:1 0 auto}}
@@ -489,8 +462,7 @@
       & .profile-cards section {height:auto;min-height:5em;padding-bottom:.4em}}
   }
 
-  /* Tournois, debout : l'état et le vainqueur passent sous le nom du tournoi. */
-  @media (orientation:portrait) {
+    @media (orientation:portrait) {
     & #hud-directory[data-tour] .tour-panel {
       grid-template-rows:auto minmax(0,1fr) auto;
       & > div {margin:.4em}
@@ -500,8 +472,7 @@
     }
   }
 
-  /* L'enveloppe garde son dessin au milieu d'une zone plus grande : étirée, elle ressemblait à une flèche. */
-  & .game-playing :is(#koli-panel,#social-panel) .koli-contact button.mail {
+    & .game-playing :is(#koli-panel,#social-panel) .koli-contact button.mail {
     width:36px;height:36px;border:0;background:none;
     &::before {
       flex:none;width:1.75em;height:1.2em;box-sizing:border-box;transform:none;border:.1em solid #514a3c;border-radius:.22em;
@@ -510,13 +481,11 @@
     }
   }
 
-  /* Amis, guilde, groupe */
-  & #social-panel header {height:auto;min-height:3em}
+    & #social-panel header {height:auto;min-height:3em}
   & #social-panel header button:last-child {flex:none}
   & #social-panel nav button {height:auto}
   & #contact-add {flex-wrap:wrap}
-  /* Debout, un ami ou un membre de guilde de Hakef passe sur deux lignes. */
-  @media (orientation:portrait) and (max-width:600px) {
+    @media (orientation:portrait) and (max-width:600px) {
     & #social-panel .contact-list > .social-row {
       grid-template-columns:minmax(0,1fr) auto;padding-block:.3em;
       & > :first-child {grid-area:1/1}
@@ -549,7 +518,6 @@
 }
 }
 
-/* Création du personnage sur téléphone : les mêmes éléments, rangés dans une grille au lieu d'un dessin réduit. */
 @media (pointer:coarse) and (max-width:800px) and (orientation:portrait), (pointer:coarse) and (max-height:520px) {
 :is(:root,#tactile#tactile#tactile#tactile#tactile) {
   & #gateway:has(#character-form:not([hidden]))::after {display:none}
@@ -632,7 +600,6 @@
 }
 }
 
-/* Boutons du haut de la carte et onglets du chat : à la taille du doigt. */
 @media (pointer:coarse) and (max-width:1100px) and (max-height:1100px) {
 :is(:root,#tactile#tactile#tactile#tactile#tactile) {
   & .game-playing.hud-icons #game-tools:not([data-folded]) {--map-tools-font:25px;gap:0;padding:2px 2px 3px 14px;align-items:center;
@@ -641,7 +608,6 @@
 }
 }
 
-/* Téléphone debout, en combat : Prêt, Passer et Quitter sortent de la barre réduite, sous elle, de chaque côté de la poignée du chat. */
 @media (pointer:coarse) and (orientation:portrait) and (max-width:600px) {
 :is(:root,#tactile#tactile#tactile#tactile#tactile) {
   & .game-playing.hud-icons #game-view.touch-chat:not(.chat-fits-side):has(#game-hud[data-fighting]) {
@@ -660,8 +626,7 @@
     & #leave:not([hidden]) {right:auto;left:5px;background:linear-gradient(#6b6250,#514a3c)}
     & #launch[aria-pressed=true]::after {left:12px;top:9px;width:20px;height:20px}
   }
-  /* L'arme, les raccourcis et leurs onglets suivent, à la taille du doigt. L'étoile ouvre la liste de tous les sorts. */
-  & .game-playing.hud-icons #game-view.touch-chat:not(.chat-fits-side):has(#game-hud[data-player-fight]) {
+    & .game-playing.hud-icons #game-view.touch-chat:not(.chat-fits-side):has(#game-hud[data-player-fight]) {
     --range:calc((100vw - 64px)/10);--below:calc(64px + 2*var(--range));
     grid-template-rows:var(--retro-map-height) auto max(var(--below),var(--touch-chat-size));
     & #chat #chat-logs {margin-top:var(--below);height:calc(100% - var(--below))}
@@ -673,7 +638,6 @@
 }
 }
 
-/* Réactions du public, au téléphone : ni sur le terrain, ni sur un bouton. Debout, une rangée entre « Quitter » et la discussion. */
 @media (pointer:coarse) and (orientation:portrait) and (max-width:600px) {
 :is(:root,#tactile#tactile#tactile#tactile#tactile) {
   & .game-playing :is(#reactions,#reaction-bubbles) {position:fixed;transform:none}
@@ -690,7 +654,6 @@
 }
 }
 @keyframes reaction-time-row {to {transform:scaleX(0)}}
-/* Couché : elles prennent la place de la mini-carte, inutile à un spectateur, et laissent les effets d'un combattant s'afficher. */
 @media (pointer:coarse) and (orientation:landscape) and (max-height:520px) {
 :is(:root,#tactile#tactile#tactile#tactile#tactile) {
   & .game-playing #reactions {
@@ -698,11 +661,9 @@
     inset:calc(100% + 22px) auto auto calc(4px - var(--map-gutter,0px));z-index:4;transform:none;flex-direction:row;padding:1px;border-width:2px;
     &[data-cooling]::after {inset:auto 8px 0;width:auto;height:3px;transform-origin:left;animation-name:reaction-time-row}
   }
-  /* Masquées, elles rendent la mini-carte : leur bouton descend dans la marge du plateau. */
-  & .game-playing #reactions[data-muted] {inset:auto auto 4px calc(20px - var(--map-gutter,0px));--reaction:34px}
+    & .game-playing #reactions[data-muted] {inset:auto auto 4px calc(20px - var(--map-gutter,0px));--reaction:34px}
   @media (min-width:761px) {& .game-playing .chat-folded #reactions[data-muted] {left:calc(36px - var(--map-gutter,0px))}}
-  /* Petit écran, sans mini-carte : sur deux rangées, entre le portrait et les raccourcis. */
-  @media (max-width:760px) {& .game-playing #reactions {
+    @media (max-width:760px) {& .game-playing #reactions {
     --reaction:calc(.0725*var(--retro-game-width) - 3.5px);box-sizing:content-box;flex-wrap:wrap;gap:0;width:calc(4*var(--reaction));
     inset:calc(100% + .115*var(--retro-game-width)) auto auto calc(.225*var(--board) - var(--map-gutter,0px));
     & svg {width:92%} &[data-muted] {width:auto;--reaction:calc(.0725*var(--retro-game-width) - 3.5px);inset:calc(100% + .115*var(--retro-game-width)) auto auto calc(.225*var(--board) - var(--map-gutter,0px))}
@@ -710,16 +671,12 @@
   & .game-playing:has(#reactions:not([hidden])) #game-hud[data-spectating] #hud-secondary {display:none}}
   & .game-playing:has(#reactions:not([hidden],[data-muted])) #game-hud[data-spectating] :is(#hud-map,.minimap-home,#hud-secondary) {display:none}
   & .game-playing:has(#fighter-effects:not([hidden])) #reactions {visibility:hidden}
-  /* Dans la marge à gauche du plateau, sous l'illustration de début de tour. */
-  & .game-playing #reaction-bubbles,& .game-playing #reactions:not([hidden])+#reaction-bubbles {--bubble:40px;left:calc(18px - var(--map-gutter,0px));top:34%;transform:none;gap:3px}
-  & .game-playing .chat-folded #reaction-bubbles,& .game-playing .chat-folded #reactions:not([hidden])+#reaction-bubbles {left:calc(36px - var(--map-gutter,0px))} /* À côté de la poignée. */
-  /* Petit écran avec la discussion ouverte : la marge est trop fine, elles passent sur le journal. */
-  @media (max-width:760px) {& .game-playing .chat-fits-side:not(.chat-folded) #reactions:not([hidden])+#reaction-bubbles,& .game-playing .chat-fits-side:not(.chat-folded) #reaction-bubbles {
+    & .game-playing #reaction-bubbles,& .game-playing #reactions:not([hidden])+#reaction-bubbles {--bubble:40px;left:calc(18px - var(--map-gutter,0px));top:34%;transform:none;gap:3px}
+  & .game-playing .chat-folded #reaction-bubbles,& .game-playing .chat-folded #reactions:not([hidden])+#reaction-bubbles {left:calc(36px - var(--map-gutter,0px))}     @media (max-width:760px) {& .game-playing .chat-fits-side:not(.chat-folded) #reactions:not([hidden])+#reaction-bubbles,& .game-playing .chat-fits-side:not(.chat-folded) #reaction-bubbles {
     position:fixed;inset:38px auto auto 8px;flex-direction:row;z-index:5}}
 }
 }
 
-/* Téléphone couché : la mini-carte (à ouvrir par le bouton Carte) laisse sa place aux menus et aux raccourcis. */
 @media (pointer:coarse) and (orientation:landscape) and (max-height:520px) {
 :is(:root,#tactile#tactile#tactile#tactile#tactile) {
   & .game-playing.hud-icons #game-hud:not([data-spectating]) {
@@ -727,8 +684,7 @@
     & #hud-chat-tools button {width:calc(46*var(--u));height:calc(32*var(--u));position:relative;&::after {content:"";position:absolute;inset:-5px 0}}
     & :is(#spell-bar,#action-items-slots) {gap:calc(3*var(--u))}
   }
-  /* Hors combat : menus sur deux rangées à gauche, raccourcis à droite. */
-  & .game-playing.hud-icons #game-hud:not([data-fighting],[data-spectating]) {
+    & .game-playing.hud-icons #game-hud:not([data-fighting],[data-spectating]) {
     --u:calc(var(--retro-game-width)/742);--hud-size:calc(118*var(--u));
     position:relative;display:grid;grid-template:minmax(0,1fr)/calc(318*var(--u)) var(--hud-size) minmax(0,1fr);height:calc(124*var(--u));min-height:0;background:#d5cfaa;align-items:center;
     & #hud-info {position:absolute;left:0;bottom:100%;margin:0;background:none;z-index:2}
@@ -749,15 +705,13 @@
     }
   }
   @media (min-width:761px) {
-  /* En combat : les effets gardent leur panneau, plus étroit, et les sorts doublent presque de taille. */
-  & .game-playing.hud-icons #game-hud[data-player-fight] {
+    & .game-playing.hud-icons #game-hud[data-player-fight] {
     --case:min(43*var(--u),(330*var(--u) + var(--side-gain,0px))/9);
     grid-template-columns:minmax(0,1fr) calc(113*var(--u)) calc(138*var(--u)) calc(10*var(--case) + 74*var(--u));background:linear-gradient(white 0 calc(6*var(--u)),var(--hud-light) 0);
     & #hud-menu {--slot:var(--case);gap:0;justify-content:space-between}
     & #hud-tools {height:calc(30*var(--u));min-height:0;align-items:center;margin-left:0}
     & #hud-tools button[data-menu-art] {position:relative;&::after {content:"";position:absolute;inset:-4px -9px}}
-    /* La fiche du combattant part du cadran : elle couvre « Passer », qu'elle masque. */
-    & #fighter-details:not([hidden]) {width:calc(100% + 30*var(--u))}
+        & #fighter-details:not([hidden]) {width:calc(100% + 30*var(--u))}
   }
   }
 }
