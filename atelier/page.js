@@ -24,7 +24,7 @@ if (location.protocol === 'file:') throw new Error('page ouverte sans adresse we
 if (!navigator.serviceWorker) { rater('Ce navigateur bloque l’atelier. Ouvre la page dans une fenêtre normale (pas privée), avec un navigateur à jour.'); throw new Error('service worker absent'); }
 navigator.serviceWorker.onmessage = (e) => { for (const k in compte) compte[k] += e.data[k] ?? 0; };
 // Nouvelle version : le site donne son numéro dans donnees/version.json, jamais gardé par le navigateur. À l'ouverture, elle s'installe toute seule ; ensuite, la page la propose.
-const VERSION = '1.3.0', rang = (v) => String(v).split('.').reduce((s, n) => s * 1000 + Number(n), 0); let majVue = 0, majRefusee = '';
+const VERSION = '1.4.0', rang = (v) => String(v).split('.').reduce((s, n) => s * 1000 + Number(n), 0); let majVue = 0, majRefusee = '';
 const majTentee = (v) => { try { if (v) sessionStorage.setItem('atelier:maj', v); return sessionStorage.getItem('atelier:maj'); } catch { return null; } };
 async function derniere() { majVue = Date.now(); const r = await fetch(BASE + 'donnees/version.json?t=' + majVue, { cache: 'no-store', signal: AbortSignal.timeout(4000) }), v = r.ok ? (await r.json()).version : ''; return rang(v) > rang(VERSION) ? v : null; }
 // Comme un Ctrl+F5 : les images gardées sont jetées et la page est reprise sur le site. Favoris et styles ne bougent pas.
@@ -48,7 +48,8 @@ const coder = (x) => btoa(encodeURIComponent(JSON.stringify(x))).replace(/\+/g, 
 const lien = new URLSearchParams(location.hash.slice(1)); let reglage = donnees.reglage ?? structuredClone(STYLE_DEPART); try { const r = decoder(lien.get('style')); if (bonTactique(r)) reglage = r; } catch {} nue = lien.has('nue');
 let ici = null, voulue = null, enCours = false, pions = [], actif = 5, ciel = null, heure = null;
 let attenteLien = 0; const adresse = () => { const p = new URLSearchParams({ carte: ici ?? DEPART, style: coder({ style: reglage.style, options: reglage.options[reglage.style] ? { [reglage.style]: reglage.options[reglage.style] } : {} }) }); if (ciel !== MIDI.ciel || heure !== MIDI.heure) { p.set('ciel', ciel ?? 'auto'); p.set('heure', heure ?? 720); } if (nue) p.set('nue', 1); return location.href.split('#')[0] + '#' + p; };
-const retenir = () => { clearTimeout(attenteLien); attenteLien = setTimeout(() => history.replaceState(null, '', adresse()), 300); }; addEventListener('hashchange', () => location.reload());
+// Écrit dès le premier changement, puis au plus toutes les 300 ms : un F5 juste après un clic ne perd rien.
+let lienEcrit = 0; const ecrireLien = () => { clearTimeout(attenteLien); lienEcrit = Date.now(); history.replaceState(null, '', adresse()); }, retenir = () => { clearTimeout(attenteLien); const reste = 300 - (Date.now() - lienEcrit); if (reste > 0) attenteLien = setTimeout(ecrireLien, reste); else { lienEcrit = Date.now(); queueMicrotask(ecrireLien); } }; addEventListener('hashchange', () => location.reload());
 $('partager').onclick = async () => { const a = adresse(), b = $('partager'); try { await navigator.clipboard.writeText(a); b.textContent = 'Lien copié !'; setTimeout(() => { b.textContent = 'Partager'; }, 1800); } catch { prompt('Copie ce lien :', a); } };
 
 // ---------- Cartes ----------
@@ -322,7 +323,7 @@ let zone = false, coin = 0, coins = 1, variations = null, tirage = Date.now() % 
 // Des cousins du bord affiché, du plus proche au plus osé. Les cases du bord y restent toujours lisibles.
 function cousins(style, plein) {
   let n = (tirage += 7) * 2654435761 >>> 0; const r = () => { n = Math.imul(n ^ n >>> 15, n | 1); n ^= n + Math.imul(n ^ n >>> 7, n | 61); return ((n ^ n >>> 14) >>> 0) / 4294967296; }, l = style.options.filter((o) => DU_BORD.has(o.id) && !o.choix && visible(o, plein)), forts = new Set(['bordLoin', 'bordDehors', 'bordSemis', 'bordGarde']), rares = new Set(['halo', 'brume', 'bordEclats', 'bordTrait', 'bordParCase']);
-  return Array.from({ length: 6 }, (_, i) => { const b = { fondu: plein.fondu }; for (const o of l) { let v = plein[o.id]; if (r() < (forts.has(o.id) ? 0.85 : rares.has(o.id) ? 0.15 + 0.05 * i : 0.5)) v += (r() * 2 - 1) * (0.2 + 0.07 * i) * (o.max - o.min); v = Math.max(o.id === 'bordCases' ? 60 : o.min, Math.min(o.max, Math.round(v / o.pas) * o.pas)); b[o.id] = v; } return b; });
+  return Array.from({ length: 6 }, (_, i) => { const b = { fondu: plein.fondu }; for (const o of l) { let v = plein[o.id]; if (r() < (forts.has(o.id) ? 0.85 : rares.has(o.id) ? 0.15 + 0.05 * i : 0.5)) v += (r() * 2 - 1) * (0.2 + 0.07 * i) * (o.max - o.min); v = Math.max(o.id === 'bordCases' ? 60 : o.min, Math.min(o.max, Math.round(v / o.pas) * o.pas)); b[o.id] = v; } for (const id of ['bordEntre', 'bordEau']) { const o = style.options.find((x) => x.id === id); b[id] = o && r() < 0.15 + 0.08 * i ? o.choix[Math.floor(r() * o.choix.length)][0] : plein[id]; } return b; });
 }
 function changerBord(x, redessiner = true) { if (Date.now() - geste > 900) { passe.push(reglage); if (passe.length > 40) passe.shift(); $('bords-annuler').disabled = false; } geste = Date.now(); changer(x, redessiner); if (!redessiner) marquerBords(); }
 const marquerBords = () => { const plein = completer(reglage).options; for (const b of $('reglages').querySelectorAll('.vignette')) b.setAttribute('aria-pressed', String(memeBord(b.bord, plein))); };
