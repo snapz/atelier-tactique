@@ -24,7 +24,7 @@ if (location.protocol === 'file:') throw new Error('page ouverte sans adresse we
 if (!navigator.serviceWorker) { rater('Ce navigateur bloque l’atelier. Ouvre la page dans une fenêtre normale (pas privée), avec un navigateur à jour.'); throw new Error('service worker absent'); }
 navigator.serviceWorker.onmessage = (e) => { for (const k in compte) compte[k] += e.data[k] ?? 0; };
 // Nouvelle version : le site donne son numéro dans donnees/version.json, jamais gardé par le navigateur. À l'ouverture, elle s'installe toute seule ; ensuite, la page la propose.
-const VERSION = '1.4.0', rang = (v) => String(v).split('.').reduce((s, n) => s * 1000 + Number(n), 0); let majVue = 0, majRefusee = '';
+const VERSION = '1.4.1', rang = (v) => String(v).split('.').reduce((s, n) => s * 1000 + Number(n), 0); let majVue = 0, majRefusee = '';
 const majTentee = (v) => { try { if (v) sessionStorage.setItem('atelier:maj', v); return sessionStorage.getItem('atelier:maj'); } catch { return null; } };
 async function derniere() { majVue = Date.now(); const r = await fetch(BASE + 'donnees/version.json?t=' + majVue, { cache: 'no-store', signal: AbortSignal.timeout(4000) }), v = r.ok ? (await r.json()).version : ''; return rang(v) > rang(VERSION) ? v : null; }
 // Comme un Ctrl+F5 : les images gardées sont jetées et la page est reprise sur le site. Favoris et styles ne bougent pas.
@@ -323,7 +323,7 @@ let zone = false, coin = 0, coins = 1, variations = null, tirage = Date.now() % 
 // Des cousins du bord affiché, du plus proche au plus osé. Les cases du bord y restent toujours lisibles.
 function cousins(style, plein) {
   let n = (tirage += 7) * 2654435761 >>> 0; const r = () => { n = Math.imul(n ^ n >>> 15, n | 1); n ^= n + Math.imul(n ^ n >>> 7, n | 61); return ((n ^ n >>> 14) >>> 0) / 4294967296; }, l = style.options.filter((o) => DU_BORD.has(o.id) && !o.choix && visible(o, plein)), forts = new Set(['bordLoin', 'bordDehors', 'bordSemis', 'bordGarde']), rares = new Set(['halo', 'brume', 'bordEclats', 'bordTrait', 'bordParCase']);
-  return Array.from({ length: 6 }, (_, i) => { const b = { fondu: plein.fondu }; for (const o of l) { let v = plein[o.id]; if (r() < (forts.has(o.id) ? 0.85 : rares.has(o.id) ? 0.15 + 0.05 * i : 0.5)) v += (r() * 2 - 1) * (0.2 + 0.07 * i) * (o.max - o.min); v = Math.max(o.id === 'bordCases' ? 60 : o.min, Math.min(o.max, Math.round(v / o.pas) * o.pas)); b[o.id] = v; } for (const id of ['bordEntre', 'bordEau']) { const o = style.options.find((x) => x.id === id); b[id] = o && r() < 0.15 + 0.08 * i ? o.choix[Math.floor(r() * o.choix.length)][0] : plein[id]; } return b; });
+  return Array.from({ length: 6 }, (_, i) => { const b = { fondu: plein.fondu }; for (const o of l) { let v = plein[o.id]; if (r() < (forts.has(o.id) ? 0.85 : rares.has(o.id) ? 0.15 + 0.05 * i : 0.5)) v += (r() * 2 - 1) * (0.2 + 0.07 * i) * (o.max - o.min); v = Math.max(o.id === 'bordCases' ? 60 : o.min, Math.min(o.max, Math.round(v / o.pas) * o.pas)); b[o.id] = v; } return b; });
 }
 function changerBord(x, redessiner = true) { if (Date.now() - geste > 900) { passe.push(reglage); if (passe.length > 40) passe.shift(); $('bords-annuler').disabled = false; } geste = Date.now(); changer(x, redessiner); if (!redessiner) marquerBords(); }
 const marquerBords = () => { const plein = completer(reglage).options; for (const b of $('reglages').querySelectorAll('.vignette')) b.setAttribute('aria-pressed', String(memeBord(b.bord, plein))); };
