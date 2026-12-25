@@ -22,6 +22,8 @@
       if (terrain && gdm) { const g = gdm.split('|'), monde = a.stage.children[0].children[0], q = c.width / a.screen.width, p = monde.toGlobal({ x: -40, y: -30 }), r = monde.toGlobal({ x: (+g[4] - 1) * 53 + 40, y: (+g[5] - 1) * 27 + 26 }); x = Math.max(0, Math.round(p.x * q)); y = Math.max(0, Math.round(p.y * q)); l = Math.min(c.width, Math.round(r.x * q)) - x; h = Math.min(c.height, Math.round(r.y * q)) - y; }
       const t = D.createElement('canvas'); t.width = l; t.height = h; const g = t.getContext('2d'); g.fillStyle = '#14181a'; g.fillRect(0, 0, l, h); g.drawImage(c, x, y, l, h, 0, 0, l, h); return t;
     },
+    // Un coin du bord avec un autre réglage, dessiné à part.
+    vignette: (r, coin) => t.vignette(r, coin),
     // Des photos de la même carte, l'une après l'autre, chacune avec son réglage (« nue » : sans mode tactique). Tout est remis comme avant.
     async vues(liste, terrain) {
       const voulait = voulu, etait = nue, mode = () => D.querySelector('canvas[data-terrain-mode]')?.dataset.terrainMode, pause = (ms) => new Promise((r) => setTimeout(r, ms)), l = [], OFF = { style: 'officiel', options: {} };
@@ -48,7 +50,7 @@
   // La case sous la souris, ou -1 hors du plateau.
   const sousSouris = (e) => {
     const c = D.querySelector('canvas[data-terrain-mode]'), a = atelier.applis.find((x) => x.canvas === c), monde = a?.stage.children[0]?.children[0]; if (!monde || !gdm) return -1; const g = gdm.split('|'); cases ??= Plateau.lire(g[11], +g[4]);
-    const b = c.getBoundingClientRect(), p = monde.toLocal({ x: (e.clientX - b.left) * a.screen.width / b.width, y: (e.clientY - b.top) * a.screen.height / b.height }); return cases.findIndex((k) => k.genre === Plateau.SOL && Math.abs(p.x - k.x) / 26.5 + Math.abs(p.y - k.y) / 13.5 <= 1);
+    const b = c.getBoundingClientRect(), p = monde.toLocal({ x: (e.clientX - b.left) * a.screen.width / b.width, y: (e.clientY - b.top) * a.screen.height / b.height }); return Plateau.dedans(cases, p.x, p.y);
   };
   // Tous les persos se prennent et se glissent à la souris ou au doigt : la page décide, le clic n'arrive pas au jeu.
   for (const n of ['pointerdown', 'pointermove', 'pointerup', 'mousedown', 'mouseup', 'click']) window.addEventListener(n, (e) => {

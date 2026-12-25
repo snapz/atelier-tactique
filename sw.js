@@ -1,11 +1,11 @@
 // Le jeu demande ses fichiers à la racine du site (« /converted/… ») ; ils sont en fait dans « jeu/ », à côté de la page. Rien ne part ailleurs.
 const BASE = new URL('./', self.location).pathname, ICI = new Set(['', 'index.html', 'jeu.html', 'sw.js', 'apercu.jpg', 'atelier', 'programme', 'donnees', 'local', 'jeu']), SON = /\/audio\/|\.(?:mp3|ogg|wav|m4a|mp4|webm)$/i;
-const DEDANS = ['liaison.js', 'plateau.js', 'tactique-jeu.js', 'jeu.js'].map((f) => `<script src="${BASE}atelier/${f}?v=1.2.0"></script>`).join('');
+const DEDANS = ['liaison.js', 'plateau.js', 'tactique-jeu.js', 'jeu.js'].map((f) => `<script src="${BASE}atelier/${f}?v=1.3.0"></script>`).join('');
 const REGLES = "default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; media-src 'none'; worker-src 'self' blob:; object-src 'none'; frame-ancestors 'self'; base-uri 'none'; form-action 'self'";
 self.addEventListener('install', () => self.skipWaiting()); self.addEventListener('activate', (e) => e.waitUntil(Promise.all([self.clients.claim(), caches.keys().then((l) => Promise.all(l.filter((n) => n.startsWith('jeu-') && n !== RESERVE).map((n) => caches.delete(n))))])));
 async function page() { const r = await fetch(BASE + 'jeu/index.html', { cache: 'no-cache' }); return new Response((await r.text()).replace('<head>', () => '<head>' + DEDANS), { status: r.status, headers: { 'Content-Type': 'text/html; charset=utf-8', 'Content-Security-Policy': REGLES } }); }
 // Images et cartes du jeu déjà vues : gardées dans le navigateur, la visite suivante est bien plus rapide. Rien en local ; tout est repris quand le jeu ou l'atelier change de version.
-const RESERVE = 'jeu-ba0c7fe4-1.2.0';
+const RESERVE = 'jeu-ba0c7fe4-1.3.0';
 // Un décor qui manque devient une image vide : sinon le jeu renonce à toute la carte. Pas pour les « ~99 », que le jeu sait remplacer.
 const VIDE = Uint8Array.from(atob('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAAC0lEQVR4nGNgAAIAAAUAAXpeqz8AAAAASUVORK5CYII='), (c) => c.charCodeAt(0));
 // La page suit le chargement : fichiers demandés, finis, et octets reçus, par petits paquets.
