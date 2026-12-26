@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="fr" data-client="native" data-release="ba0c7fe4" data-mode="arena">
+<html lang="fr" data-client="native" data-release="e8edebfd" data-mode="arena" data-bar="compact">
 <head><meta name="robots" content="noindex, nofollow">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -69,12 +69,17 @@
   <script defer src="/gm.js"></script>
   <script type="module" src="/client.js"></script>
   <link rel="stylesheet" href="/small-touch.css">
+  <link rel="stylesheet" href="/dark-hud.css">
+  <link rel="stylesheet" href="/retro-view.css">
+  <link rel="stylesheet" href="/light-hud.css">
+  <link rel="stylesheet" href="/compact-bar.css">
+  <link rel="stylesheet" href="/masteries.css">
 <link rel="modulepreload" href="/m-PNRR65R6.js">
 <link rel="modulepreload" href="/m-RUSPRM2Y.js">
-<link rel="modulepreload" href="/m-3LCUIYUN.js">
-<link rel="modulepreload" href="/m-34MOCVPM.js">
-<link rel="modulepreload" href="/m-L6QTKO3X.js">
-<link rel="modulepreload" href="/m-65PVIOZU.js">
+<link rel="modulepreload" href="/m-J7IQUCEW.js">
+<link rel="modulepreload" href="/m-QUBI2FHF.js">
+<link rel="modulepreload" href="/m-RSZNTF3Z.js">
+<link rel="modulepreload" href="/m-LH6RRICR.js">
 </head>
 <body class="login-active">
   <dialog id="incarnam-intro" aria-label="Les origines d’Incarnam">
@@ -88,7 +93,7 @@
       <filter id="map-storm-light-east" color-interpolation-filters="sRGB"><feColorMatrix type="matrix"/></filter>
       <g id="hero-orb">
         <circle cx="50" cy="50" r="49.5" fill="var(--rim)"/>
-        <circle cx="50" cy="50" r="47" fill="var(--ink)"/>
+        <circle cx="50" cy="50" r="47" fill="var(--hue)"/>
         <circle cx="50" cy="50" r="44" fill="var(--orb)"/>
       </g>
       <linearGradient id="hero-glass" x1=".2" y1="0" x2=".8" y2="1">
@@ -609,6 +614,7 @@
             <label class="screen-choice">Fluidité<select id="frame-limit">
               <option value="display" selected>Fréquence de l’écran</option><option value="60">60 FPS</option>
             </select></label>
+            <label><input type="checkbox" id="dark-hud">Mode sombre de l’interface</label>
             <label class="screen-choice">Style d'affichage<select id="screen-style">
               <option value="classic">Classique (4/3)</option><option value="modern" selected>Moderne (16/9)</option>
             </select></label>
@@ -626,7 +632,7 @@
             <label class="kelav-only"><input type="checkbox" id="crowd-reactions" checked>Afficher les réactions des spectateurs</label>
             <label><input type="checkbox" id="damage-colors" checked>Afficher la couleur des dégâts</label>
             <label class="point-choice">Mode tactique<select id="tactical-style">
-              <option value="map" selected>Sur la carte</option><option value="retro">Rétro coloré</option>
+              <option value="map">Sur la carte</option><option value="retro" selected>Rétro coloré</option>
               <option value="grey">Rétro gris</option><option value="forever">Plateau Forever</option>
             </select></label>
             <label><input type="checkbox" id="display-points" checked>Afficher les valeurs au-dessus des personnages</label>
@@ -802,12 +808,11 @@
           <div role="log"></div>
           <form><input type="text" aria-label="Commande" autocomplete="off" spellcheck="false" maxlength="256" autofocus><button>Envoyer</button></form>
         </dialog>
-        <dialog id="leave-confirm" aria-labelledby="leave-title" aria-describedby="leave-description">
+        <dialog id="leave-confirm" aria-labelledby="leave-title">
           <header id="leave-title">Abandonner le combat ?</header>
           <div class="session-actions">
-            <p id="leave-description">Si tu abandonnes, tu seras considéré comme perdant du combat. Le veux-tu vraiment ?</p>
-            <button type="button" data-stay autofocus>Annuler</button>
-            <button type="button" data-abandon>Abandonner</button>
+            <button type="button" data-abandon>Oui</button>
+            <button type="button" data-stay autofocus>Non</button>
           </div>
         </dialog>
         <dialog id="game-session-menu" aria-labelledby="game-session-title">
@@ -1119,6 +1124,7 @@
           </footer>
         </div>
         <div id="hud-secondary" aria-label="Raccourcis supplémentaires">
+          <div id="hud-extra" role="group" aria-label="Tes raccourcis du menu"></div>
           <div id="spell-reserve" role="group" aria-label="Sorts supplémentaires"></div>
           <div id="item-reserve" role="group" aria-label="Objets supplémentaires"></div>
         </div>
@@ -1163,7 +1169,7 @@
           <div id="hud-tools">
             <button type="button" id="hero-stats" data-menu-art="stats" title="Caractéristiques" aria-label="Caractéristiques"><span>Caractéristiques</span></button>
             <dialog id="hero-sheet" aria-labelledby="hero-name">
-              <section class="hero-advanced">
+              <section class="hero-advanced" hidden>
                 <header>Caractéristiques avancées<button type="button" aria-label="Fermer les caractéristiques avancées">×</button></header>
                 <div>
                   <table>

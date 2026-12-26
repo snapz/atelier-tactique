@@ -155,7 +155,7 @@
   border:0;background:transparent;color:#514a3c;color-scheme:only light;
   max-width:none;max-height:none;box-shadow:none;overflow:hidden;font-family:Verdana,sans-serif;
 }
-#bank-dialog[open] {display:flex;align-items:end;justify-content:space-between;padding:0 1.6% 1.9vh}
+#bank-dialog[open] {display:flex;align-items:center;justify-content:space-between;padding:0 1.6%}
 #game-view:has(> #bank-dialog[open]) :is(#map-location,#game-tools) {visibility:hidden}
 #bank-dialog::backdrop {background:transparent}
 #bank-dialog [hidden],#bank-dialog :is(output,.bank-empty):empty {display:none!important}
@@ -207,11 +207,11 @@
 }
 #bank-dialog .bank-scroll input {
   writing-mode:vertical-lr;flex:1;min-height:0;width:.75em;appearance:none;
-  cursor:pointer;background:var(--scroll-rail);padding:0;margin:0;border:0;border-radius:.4em;
+  cursor:pointer;background:var(--scroll-rail);padding:0;margin:0;border:0;border-radius:.4em;box-shadow:var(--scroll-cut);
 }
-#bank-dialog .bank-scroll input::-webkit-slider-thumb {appearance:none;height:var(--thumb);width:.75em;background:var(--scroll-thumb);border-radius:.4em}
+#bank-dialog .bank-scroll input::-webkit-slider-thumb {appearance:none;height:var(--thumb);width:.75em;background:var(--scroll-thumb);border-radius:.4em;box-shadow:var(--scroll-lift)}
 #bank-dialog .bank-scroll input::-webkit-slider-thumb:is(:hover,:active) {background:var(--scroll-grip)}
-#bank-dialog .bank-scroll input::-moz-range-thumb {height:var(--thumb);width:100%;background:var(--scroll-thumb);border:0;border-radius:.4em}
+#bank-dialog .bank-scroll input::-moz-range-thumb {height:var(--thumb);width:100%;background:var(--scroll-thumb);border:0;border-radius:.4em;box-shadow:var(--scroll-lift)}
 #bank-dialog .bank-scroll input:disabled {visibility:hidden}
 #bank-dialog .bank-empty,#bank-dialog output {
   position:absolute;left:50%;transform:translateX(-50%);border-radius:.48em;

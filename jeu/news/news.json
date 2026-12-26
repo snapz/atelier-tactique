@@ -1,6 +1,105 @@
 {
   "news": [
     {
+      "title": "Une barre de sorts sans cases vides",
+      "date": "25/12/2026",
+      "lines": [
+        "Sur ordinateur, les cases vides de ta barre de sorts laissent la place à une barre plus serrée de 31 cases. Le corps à corps reste seul en haut à gauche.",
+        "Au-dessus de la rangée de gauche, quatre ronds accueillent des icônes du menu. Glisse dedans celles que tu veux garder sous la main.",
+        "Si tes sorts ou tes objets occupent plus de 31 cases, l’ancienne barre revient toute seule et rien ne disparaît."
+      ]
+    },
+    {
+      "title": "L’ancien plateau tactique revient",
+      "date": "25/12/2026",
+      "lines": [
+        "Sur tous les mondes, le mode tactique reprend par défaut le plateau « Rétro coloré », avec ses cases unies et sans décor devant les combattants.",
+        "Tu préfères te battre sur la vraie carte ? Choisis « Sur la carte » dans Options → Affichage → Mode tactique. Si tu avais déjà fait un choix dans cette liste, il est gardé."
+      ]
+    },
+    {
+      "title": "Des fenêtres sans bouton déjà choisi",
+      "date": "25/12/2026",
+      "lines": [
+        "Quand une fenêtre s’ouvre, aucun bouton n’est plus entouré ou éclairé d’avance. Le repère revient dès que tu navigues avec Tab ou les flèches.",
+        "« Abandonner le combat ? » devient une petite fenêtre avec « Oui » et « Non » côte à côte. Entrée répond « Non ».",
+        "Dans la fenêtre d’un cadeau reçu sur ton compte, Entrée répond « Plus tard » au lieu de donner l’objet au premier personnage."
+      ]
+    },
+    {
+      "title": "Tes maîtrises réunies en un seul sort",
+      "date": "25/12/2026",
+      "lines": [
+        "Dans la fenêtre des sorts et dans ta barre, toutes les maîtrises d’armes apprises par parchemin tiennent en un seul sort, « Maîtrise ».",
+        "Un clic dessus affiche celles que tu connais et leur niveau. Tu peux les monter depuis la fenêtre des sorts.",
+        "En combat, la touche du raccourci et le clic droit prennent directement la maîtrise de ton arme équipée.",
+        "Sans arme équipée, la maîtrise reste grisée en combat. Si tu essaies de la prendre, un message rouge te le dit dans le chat, avec le son d’erreur."
+      ]
+    },
+    {
+      "title": "Le bandeau du mode clair se met au bronze",
+      "date": "25/12/2026",
+      "lines": [
+        "En mode clair, toute l'interface du bas prend le dessin du mode sombre et garde ses teintes claires. La carte et les raccourcis ont leur cadre bronze.",
+        "Le minuteur autour de ton portrait est cerclé de bronze et creusé d'une ombre.",
+        "Ton cœur a le même contour bronze et des chiffres blancs. La vie perdue s'y voit en jaune clair.",
+        "Dans ton inventaire en mode clair, les cases où tu équipes tes objets sont légèrement creusées, comme en mode sombre."
+      ]
+    },
+    {
+      "title": "Un jeu plus fluide sur Safari",
+      "date": "25/12/2026",
+      "lines": [
+        "La page se fige moins longtemps à l’arrivée sur une carte.",
+        "Les personnages qui marchent autour de toi ne font presque plus sauter d’images.",
+        "Passer la souris sur un joueur ou un monstre pour lire son nom ralentit moins le jeu.",
+        "Quand ton personnage marche vers un bord de carte, le jeu ne marque presque plus d’arrêt.",
+        "La première pluie de ta partie ne fige presque plus le jeu.",
+        "En combat, passer la souris sur un combattant et changer de tour ralentissent moins le jeu."
+      ]
+    },
+    {
+      "title": "Une fenêtre des sorts plus calme",
+      "date": "25/12/2026",
+      "lines": [
+        "Quand tu ouvres tes sorts, aucun n’est choisi d’avance. La fiche de droite affiche « Aucun sort n’est sélectionné ».",
+        "Passe la souris sur un sort pour voir ses détails, clique dessus pour les garder affichés."
+      ]
+    },
+    {
+      "title": "Plus d’effets visibles sur tes objets",
+      "date": "25/12/2026",
+      "lines": [
+        "Dans l’inventaire, la fiche d’un objet montre plus d’effets d’un coup : six lignes au lieu de quatre sur ordinateur.",
+        "La description est masquée. Passe la souris sur la catégorie, par exemple « (Catégorie : Ceinture) », pour la lire.",
+        "Sur téléphone, touche la catégorie pour ouvrir la description, puis touche-la encore pour la refermer."
+      ]
+    },
+    {
+      "title": "Tes fenêtres restent ouvertes en voyage",
+      "date": "25/12/2026",
+      "lines": [
+        "Quand tu changes de carte, ton sac, tes sorts, tes quêtes, tes métiers, l’encyclopédie, le classement et ton classeur de cartes restent ouverts.",
+        "La carte du monde reste ouverte aussi et se recentre sur ta nouvelle position.",
+        "Les fenêtres liées à un lieu, comme une boutique, une banque, un atelier ou un personnage, se ferment toujours quand tu pars."
+      ]
+    },
+    {
+      "title": "Kelav garde sa musique à ton arrivée",
+      "date": "25/12/2026",
+      "monde": "kelav",
+      "lines": [
+        "À la première entrée d’un personnage sur Kelav, tu entends la musique du village. L’introduction d’Incarnam ne se lance plus."
+      ]
+    },
+    {
+      "title": "Une fiche de personnage plus légère",
+      "date": "25/12/2026",
+      "lines": [
+        "Les caractéristiques avancées sont fermées par défaut quand tu ouvres ta fiche. Le bouton à côté de « Caractéristiques » les affiche, et elles restent ouvertes jusqu’à ce que tu les refermes ou que tu recharges le jeu."
+      ]
+    },
+    {
       "title": "Puissance Sylvestre protège mieux",
       "date": "25/12/2026",
       "lines": [
@@ -12,6 +111,19 @@
       ]
     },
     {
+      "title": "Un sac et des fenêtres plus nets",
+      "date": "25/12/2026",
+      "lines": [
+        "Dans le sac, les objets de ta panoplie sont bien au centre de leur cadre, et la barre de défilement n'apparaît que s'il y a quelque chose à faire défiler.",
+        "Ton inventaire s'ouvre d'un coup, sans défiler depuis le bas de l'écran.",
+        "Les caractéristiques avancées restent nettes pendant qu'elles montent et descendent, et le sac pendant qu'il descend.",
+        "Les textes de tes fenêtres ne s'étirent plus à l'ouverture ni à la fermeture.",
+        "En mode sombre, les barres de progression ont du relief : succès, cote du Kolizéum, pods, métiers, quêtes…",
+        "Tes caractéristiques et ton inventaire se ferment de la même façon. Le petit panneau part en premier, puis la grande fenêtre redescend.",
+        "En mode sombre, l'onglet choisi entre tes sorts et tes objets est creusé. Les deux onglets ont leur propre cadre, à côté de la barre."
+      ]
+    },
+    {
       "title": "Les équipements rapides gardent toute ta tenue",
       "date": "25/12/2026",
       "monde": "hakef",
@@ -19,6 +131,87 @@
         "L’équipement rapide garde aussi les objets pris au catalogue de test, familier compris. Un clic sur « Équiper » te les remet.",
         "Ranger un objet à la main ne casse plus la tenue qui le contient, même si tu en as un autre identique dans ton sac.",
         "Pour une tenue déjà enregistrée sans ses objets du catalogue, enregistre-la une fois de plus."
+      ]
+    },
+    {
+      "title": "Les jets théoriques avec Maj",
+      "date": "25/12/2026",
+      "lines": [
+        "Passe la souris sur un équipement et maintiens Maj, ses jets théoriques s’affichent entre crochets à côté des siens. Relâche, ils disparaissent.",
+        "La fiche d’un objet du sac n’affiche plus ces crochets à côté de chaque effet. Reclique sur « Effets » pour voir ses jets théoriques."
+      ]
+    },
+    {
+      "title": "Des icônes d’éléments aux contours nets",
+      "date": "25/12/2026",
+      "lines": [
+        "Dans l’inventaire, les quatre pastilles du bonus Pandala prennent le dessin des résistances, avec un contour lisse. Un anneau orange entoure celles que tu as choisies.",
+        "En mode sombre, les liserés blancs autour des résistances et de plusieurs champs et cadres disparaissent, et chaque jauge de résistance reprend la couleur de son élément.",
+        "En mode sombre, les textes qui se perdaient dans leur fond se lisent bien : la fenêtre pour abandonner un combat, tes métiers, les artisans, la forge et les ateliers, les fiches de monstres de l’encyclopédie."
+      ]
+    },
+    {
+      "title": "Les fenêtres se ferment comme elles s’ouvrent",
+      "date": "25/12/2026",
+      "lines": [
+        "Quand tu fermes ton sac ou tes caractéristiques avancées, la fenêtre redescend derrière la barre du bas.",
+        "Sur les deux mondes, les autres fenêtres repartent avec le même petit pop qu’à l’ouverture, à l’envers et à la même vitesse. Le résultat d’un combat aussi, au lieu de disparaître d’un coup.",
+        "Quand tu passes d’une fenêtre à une autre, l’ancienne s’efface aussitôt. Même en allant très vite, elles ne s’empilent plus."
+      ]
+    },
+    {
+      "title": "Une eau sans losanges",
+      "date": "24/12/2026",
+      "lines": [
+        "En mer, sur les lacs et dans les marais, les bleus et les verts du fond se fondent les uns dans les autres, au lieu de dessiner de grands losanges immobiles sous les vagues.",
+        "La nuit, l’eau au pied des berges a la même couleur que le reste du lac, sans zigzags clairs autour des îlots."
+      ]
+    },
+    {
+      "title": "Une interface retouchée",
+      "date": "24/12/2026",
+      "lines": [
+        "Les caractéristiques avancées sortent de derrière la barre du bas et montent jusqu’à leur place.",
+        "Quand tu ouvres une fenêtre, ses textes et ses icônes ne bougent plus d’un pixel à la fin de l’animation.",
+        "Les fenêtres s’ouvrent bien au milieu, entre le haut du jeu et la barre du bas, sur tous les écrans : amis et guilde, sorts, alignement, banque, avis de recherche et les autres.",
+        "Sur Hakef, la forge, les ateliers, le concasseur, les métiers, le livre des artisans, les recettes et les machines à cartes s’ouvrent aussi au milieu.",
+        "En mode sombre, les bonus d’un objet sont en vert, ses exos en bleu et ses malus en rouge. Un jet qui dépasse le maximum est encadré. Sur ta fiche, les valeurs sont en blanc et les zéros éteints.",
+        "Le sac s’ouvre et se ferme sur deux bruits de cuir. Ils suivent le volume des effets.",
+        "La grille de l’inventaire ne se rétracte plus quand tu survoles la dernière case, et la silhouette de ton équipement a un contour net, sans trait au milieu.",
+        "En mode sombre, le cœur est redessiné, la carte du bandeau a un cadre, et les onglets Sorts et Objets font corps avec le panneau qu’ils ouvrent. Dans le sac, c’est l’onglet ouvert qui s’enfonce entre les boutons orange.",
+        "Les barres de défilement ont du relief dans toutes les fenêtres : le rail est creusé et le curseur dépasse, en mode clair comme en mode sombre.",
+        "Les sorts se lisent plus vite. Leur nom, les PA, la portée et le critique ont chacun leur couleur, dans le grimoire, les infobulles et le chat de combat.",
+        "Dans l’inventaire, l’infobulle d’un objet reste en place au lieu de suivre ta souris."
+      ]
+    },
+    {
+      "title": "Un mode sombre pour l’interface",
+      "date": "24/12/2026",
+      "lines": [
+        "Dans Options → Affichage, coche « Mode sombre de l’interface ». Le bandeau du bas, la barre du haut et le chat passent en bois foncé avec des filets dorés, sur la carte comme en combat.",
+        "En mode sombre, le médaillon et le cœur sont redessinés en haute définition. Les icônes du menu restent celles de Rétro, sur leurs boutons orange.",
+        "Dans les deux modes, le rond orange d’une icône du menu s’assombrit au survol et l’icône garde ses couleurs.",
+        "Toutes les fenêtres du jeu suivent, de l’inventaire aux sorts, des options aux quêtes et à l’hôtel de vente : bois foncé, encre claire et cadre doré. Les parchemins, les avis de recherche et les cartes gardent leur papier. Décoche l’option et tout redevient clair aussitôt."
+      ]
+    },
+    {
+      "title": "Une seule tête pour ta dragodinde",
+      "date": "24/12/2026",
+      "lines": [
+        "Sur tous les mondes, ta dragodinde n’a plus deux têtes superposées quand elle marche ou court de profil, vers la gauche ou vers la droite."
+      ]
+    },
+    {
+      "title": "Des cartes qui s’enchaînent mieux",
+      "date": "24/12/2026",
+      "lines": [
+        "Au bord de la carte, deux sols différents se rejoignent par une limite irrégulière qui contourne les pavés, au lieu d’une coupure droite de haut en bas.",
+        "Une maison, une grange ou une tour posée au bord de la carte reste visible quand tu passes sur la carte voisine : plus de trou dans la muraille d’Astrub. Elle devient transparente quand quelqu’un passe derrière.",
+        "Les falaises, les murailles et les ponts posés sur la limite entre deux cartes sont entiers des deux côtés : plus de trou vert dans la montagne près de l’exploitation minière d’Astrub ni dans les massifs de Cania. Les falaises voisines se rejoignent au lieu de s’arrêter net dans l’herbe, aussi chez les Craqueleurs, les Bworks et les Koalaks. Au bord des Calanques, la colline se termine par des rochers.",
+        "Quand tu marches au pied d’une colline, ton ombre reste en bas avec toi au lieu de se dessiner sur l’herbe d’en haut.",
+        "À Pandala, l’eau d’une carte se fond dans celle de sa voisine.",
+        "Près des bois sombres, l’herbe et le sable s’éteignent en douceur dans l’obscurité. Au bord de l’eau, la rive reste nette.",
+        "À Sufokia, les quais gardent leur reflet dans l’eau jusque sur la carte d’à côté."
       ]
     },
     {

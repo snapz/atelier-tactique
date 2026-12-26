@@ -1,5 +1,5 @@
 // La page de l'atelier : choisir une carte, régler le style, placer les persos. Le dessin est celui du vrai jeu, dans la fenêtre du milieu ; son serveur est dans la page (serveur.js).
-import { BORDS, DEPART as STYLE_DEPART, IDEES, REGLAGES_BORD, STYLES, bonTactique, completer, visible } from '../programme/tactique.mjs';
+import { BORDS, COULEURS_MAP, DEPART as STYLE_DEPART, IDEES, REGLAGES_BORD, RENDUS, STYLES, bonTactique, carteEnCouleurs, completer, visible } from '../programme/tactique.mjs';
 import { SKIES, hourText } from '../programme/meteo.mjs';
 import { Monde, Vue } from './monde.js';
 import { DONJONS } from './donjons.js';
@@ -24,7 +24,7 @@ if (location.protocol === 'file:') throw new Error('page ouverte sans adresse we
 if (!navigator.serviceWorker) { rater('Ce navigateur bloque l’atelier. Ouvre la page dans une fenêtre normale (pas privée), avec un navigateur à jour.'); throw new Error('service worker absent'); }
 navigator.serviceWorker.onmessage = (e) => { for (const k in compte) compte[k] += e.data[k] ?? 0; };
 // Nouvelle version : le site donne son numéro dans donnees/version.json, jamais gardé par le navigateur. À l'ouverture, elle s'installe toute seule ; ensuite, la page la propose.
-const VERSION = '1.4.2', rang = (v) => String(v).split('.').reduce((s, n) => s * 1000 + Number(n), 0); let majVue = 0, majRefusee = '';
+const VERSION = '1.5.0', rang = (v) => String(v).split('.').reduce((s, n) => s * 1000 + Number(n), 0); let majVue = 0, majRefusee = '';
 const majTentee = (v) => { try { if (v) sessionStorage.setItem('atelier:maj', v); return sessionStorage.getItem('atelier:maj'); } catch { return null; } };
 async function derniere() { majVue = Date.now(); const r = await fetch(BASE + 'donnees/version.json?t=' + majVue, { cache: 'no-store', signal: AbortSignal.timeout(4000) }), v = r.ok ? (await r.json()).version : ''; return rang(v) > rang(VERSION) ? v : null; }
 // Comme un Ctrl+F5 : les images gardées sont jetées et la page est reprise sur le site. Favoris et styles ne bougent pas.
@@ -140,7 +140,7 @@ async function aller(id) {
       let r; try { r = await serveur.carte({ id: but }); } catch (e) { if (voulue === but) { voulue = null; $('titre').lastChild.textContent = e.message; $('charge').hidden = true; if (part < 100) rater(e.message); } continue; }
       jeu().carte(r.gdm); r.jouer(); ici = but; pions = r.pions; actif = r.actif; const g = r.gdm.split('|'); terrain = [(g[4] - 1) * 53, (g[5] - 1) * 27]; if (ecran === 'entiere') cadrer(); if (jeu2()?.pret) await suivre2(); if (voulue === but) voulue = null;
       $('titre').lastChild.textContent = c.x + ', ' + c.y + ' · n° ' + c.id + ' · ' + (r.pions.length ? SOURCES[r.source] : 'pas de place pour un combat'); montrerPions(); retenir(); montrerMonde();
-      recentes = [ici, ...recentes.filter((i) => i !== ici)].slice(0, 20); ecrireListe('atelier:vues', recentes); montrerEtoile(); lister(); guetter(but, c); if (zone) { coin = 0; coins = 1; montrerTheme(); }
+      recentes = [ici, ...recentes.filter((i) => i !== ici)].slice(0, 20); ecrireListe('atelier:vues', recentes); montrerEtoile(); lister(); guetter(but, c); if (zone) { coin = 0; coins = 1; montrerTheme(); } else refaireCouleurs();
     }
   } finally { enCours = false; }
 }
@@ -298,7 +298,7 @@ function montrerCiels() {
 const montrerBascule = () => { [...$('bascule').children].forEach((n, i) => n.classList.toggle('la', nue === (i === 0))); $('bascule').setAttribute('aria-label', nue ? 'Map à nu affichée. Passer à mon style' : 'Mon style affiché. Passer à la map à nu'); }, basculerNue = () => changer(reglage, true, !nue);
 $('bascule').onclick = basculerNue; montrerBascule();
 const appliquer = () => { montrerBascule(); jeu()?.regler?.(completer(reglage)); if (jeu()?.pret) jeu().nue(nue); $('utiliser').disabled = $('garder').querySelector('button').disabled = nue; dire(''); retenir(); };
-function changer(x, redessiner = true, nu = false) { reglage = x; nue = nu; appliquer(); if (redessiner) { montrerTheme(); montrerCiels(); } }
+function changer(x, redessiner = true, nu = false) { reglage = x; nue = nu; appliquer(); if (redessiner) { montrerTheme(); montrerCiels(); } else { clearTimeout(attenteCouleurs); attenteCouleurs = setTimeout(refaireCouleurs, 700); } }
 const avec = (id, v) => ({ ...reglage, options: { ...reglage.options, [reglage.style]: { ...reglage.options[reglage.style], [id]: v } } }), replies = new Set((() => { try { return JSON.parse(localStorage.getItem('atelier:replies')) ?? []; } catch { return []; } })()); // groupes repliés ou dépliés à la main
 function pliable(cle, nom, ouvert, contenu, sorte = 'volet') { const d = h('details', { class: sorte, 'data-g': nom, open: ouvert !== replies.has(cle), ontoggle: () => { if (d.open === ouvert) replies.delete(cle); else replies.add(cle); try { localStorage.setItem('atelier:replies', JSON.stringify([...replies])); } catch {} } }, h('summary', {}, nom), contenu); return d; }
 // Un réglage et son aide. faire : ce qui change le style, avec ou sans redessin du panneau.
@@ -309,13 +309,26 @@ function ligneReglage(o, plein, style, faire = changer) {
   const s = h('output', {}, v + (o.unite ?? '')), n = h('input', { id, class: o.arc ? 'arc' : null, type: 'range', min: o.min, max: o.max, step: o.pas, oninput: (e) => { s.textContent = e.target.value + (o.unite ?? ''); faire(avec(o.id, Number(e.target.value)), false); } }); n.value = v; return h('div', { class: 'reglage' }, h('label', { for: id }, o.nom, s), n, aide);
 }
 function montrerTheme() {
-  const style = STYLES.find((s) => s.id === reglage.style) ?? STYLES[0], plein = completer(reglage).options, bords = !nue && aBords(style); if (zone && !nue) return montrerBords(style, plein); zone = false;
+  const style = STYLES.find((s) => s.id === reglage.style) ?? STYLES[0], plein = completer(reglage).options, bords = !nue && aBords(style), couleurs = !nue && aCouleurs(style); if (zone && !nue) return montrerBords(style, plein); zone = false;
   const haut = $('reglages').scrollTop, foyer = document.activeElement?.id;
-  const options = nue ? [] : style.options.filter((o) => o.id !== 'flaques' && !(bords && DU_BORD.has(o.id)) && visible(o, plein)); // les flaques sont avec la météo, les bords dans leur zone
-  $('reglages').replaceChildren(bords ? h('div', {}, h('button', { id: 'vers-bords', class: 'large', onclick: () => { zone = true; variations = null; passe.length = 0; montrerTheme(); $('reglages').scrollTop = 0; } }, h('b', {}, 'Travailler les bords'), h('small', {}, 'Des bords tout prêts en images, et tous leurs réglages.'))) : '', h('section', {}, h('h2', {}, 'Style'), h('div', { class: 'styles', role: 'radiogroup', 'aria-label': 'Style' }, STYLES.map((s) => h('label', {}, h('input', { id: 's-' + s.id, type: 'radio', name: 'style', checked: !nue && s.id === style.id, onchange: () => changer({ ...reglage, style: s.id }) }), h('span', {}, s.nom), h('small', {}, s.aide))), h('label', {}, h('input', { id: 's-nue', type: 'radio', name: 'style', checked: nue, onchange: () => changer(reglage, true, true) }), h('span', {}, NUE), h('small', {}, 'La carte comme en dehors des combats, sans aucun mode tactique.')))),
+  const options = nue ? [] : style.options.filter((o) => o.id !== 'flaques' && o.groupe !== COULEURS_MAP && !(bords && DU_BORD.has(o.id)) && visible(o, plein)); // les flaques sont avec la météo, les couleurs de la map tout en haut, les bords dans leur zone
+  const teintes = couleurs && style.options.find((o) => o.id === 'renduForce');
+  $('reglages').replaceChildren(couleurs ? h('section', { id: 'couleurs' }, h('h2', {}, COULEURS_MAP), h('small', {}, plein.rendu === 'aucun' ? 'Cinq techniques, calculées pour chaque map. Clique pour essayer.' : RENDUS.find(([k]) => k === plein.rendu).slice(1).join(' : ')), vignettesCouleurs(), visible(teintes, plein) && ligneReglage(teintes, plein, style)) : '', bords ? h('div', {}, h('button', { id: 'vers-bords', class: 'large', onclick: () => { zone = true; variations = null; passe.length = 0; montrerTheme(); $('reglages').scrollTop = 0; } }, h('b', {}, 'Travailler les bords'), h('small', {}, 'Des bords tout prêts en images, et tous leurs réglages.'))) : '', h('section', {}, h('h2', {}, 'Style'), h('div', { class: 'styles', role: 'radiogroup', 'aria-label': 'Style' }, STYLES.map((s) => h('label', {}, h('input', { id: 's-' + s.id, type: 'radio', name: 'style', checked: !nue && s.id === style.id, onchange: () => changer({ ...reglage, style: s.id }) }), h('span', {}, s.nom), h('small', {}, s.aide))), h('label', {}, h('input', { id: 's-nue', type: 'radio', name: 'style', checked: nue, onchange: () => changer(reglage, true, true) }), h('span', {}, NUE), h('small', {}, 'La carte comme en dehors des combats, sans aucun mode tactique.')))),
     h('section', {}, h('h2', {}, 'Idées toutes prêtes'), [...grouper(IDEES, (t) => t.groupe)].map(([g, l], i) => pliable('idees:' + g, g, i < 3, h('div', { class: 'idees' }, l.map((t) => h('button', { 'aria-pressed': String(!nue && pareil(t.reglage, reglage)), onclick: () => changer({ style: t.reglage.style, options: { ...reglage.options, ...structuredClone(t.reglage.options) } }) }, t.nom)))))),
     ...(options.length ? [h('section', {}, h('h2', {}, 'Régler les détails'), h('div', { class: 'groupes' }, [...new Set(options.map((o) => o.groupe))].map((g) => pliable(g, g, true, h('div', {}, options.filter((o) => o.groupe === g).map((o) => ligneReglage(o, plein, style))), 'groupe')))), h('button', { onclick: () => changer({ ...reglage, options: { ...reglage.options, [style.id]: {} } }) }, 'Remettre ce style comme au départ')] : []));
-  $('reglages').scrollTop = haut; if (foyer) $(foyer)?.focus({ preventScroll: true });
+  $('reglages').scrollTop = haut; if (foyer) $(foyer)?.focus({ preventScroll: true }); peindreVignettes();
+}
+// « Couleurs de la map » : la même carte avec chaque technique. En choisir une retire la couleur fixe, qui les cacherait.
+let attenteCouleurs; const aCouleurs = (s) => s.options.some((o) => o.id === 'rendu');
+function vignettesCouleurs() {
+  const plein = completer(reglage).options, pris = new Set(), carte = carteEnCouleurs(plein), autre = (k) => ({ rendu: k, ...(carte || k === 'aucun' ? {} : { teinte: 'carte' }) });
+  return h('div', { class: 'vignettes' }, RENDUS.map(([k, nom, aide]) => uneVignette('r-' + k, nom, aide, avecBord(autre(k)), 0, plein.rendu === k && (carte || k === 'aucun'), () => changer(avecBord(autre(k))), pris)));
+}
+function refaireCouleurs() { const l = $('couleurs')?.querySelector('.vignettes'); if (!l) return; const foyer = l.contains(document.activeElement) && document.activeElement.id; l.replaceWith(vignettesCouleurs()); if (foyer) $(foyer)?.focus({ preventScroll: true }); peindreVignettes(); }
+// Un bouton avec son image, gardée d'une fois sur l'autre. pris : les images déjà placées, une image ne peut pas être à deux endroits.
+function uneVignette(id, nom, aide, x, ou, choisie, choisir, pris) {
+  const r = completer(x), cle = ici + '|' + ou + '|' + JSON.stringify(r); let c = images.get(cle); if (!c || pris.has(cle)) { c = document.createElement('canvas'); c.width = 424; c.height = 248; c.attente = { cle, r, ou }; } pris.add(cle);
+  return h('button', { id, class: 'vignette', title: aide, 'aria-pressed': String(choisie), onclick: choisir }, c, h('span', {}, nom));
 }
 // La zone « Bords » : elle prend la place des réglages, à droite. Seul le bord change, le reste du style ne bouge pas.
 const DU_BORD = new Set(REGLAGES_BORD.flatMap(([, l]) => l)), aBords = (s) => s.options.some((o) => o.id === 'fondu'), avecBord = (b) => ({ ...reglage, options: { ...reglage.options, [reglage.style]: { ...reglage.options[reglage.style], ...b } } }), memeBord = (b, plein) => Object.entries(b).every(([k, v]) => plein[k] === v);
@@ -331,7 +344,7 @@ function montrerBords(style, plein) {
   const dedans = aBords(style), haut = $('reglages').scrollTop, foyer = document.activeElement?.id, pris = new Set(), retour = h('button', { id: 'bords-retour', onclick: () => { zone = false; tourVignettes++; montrerTheme(); $('reglages').scrollTop = 0; $('vers-bords')?.focus(); } }, '◀ Tous les réglages');
   if (!dedans) return $('reglages').replaceChildren(retour, h('h2', {}, 'Travailler les bords'), h('p', { class: 'doux' }, 'Le style « ' + style.nom + ' » a son propre bord. Cette zone sert aux carreaux.'), h('button', { class: 'fort', onclick: () => changer(structuredClone(STYLE_DEPART)) }, 'Prendre le style de l’atelier'));
   variations ??= cousins(style, plein);
-  const une = (id, nom, aide, b, choisir) => { const r = completer(avecBord(b)), cle = ici + '|' + coin + '|' + JSON.stringify(r); let c = images.get(cle); if (!c || pris.has(cle)) { c = document.createElement('canvas'); c.width = 424; c.height = 248; c.attente = { cle, r }; } pris.add(cle); const n = h('button', { id, class: 'vignette', title: aide, 'aria-pressed': String(memeBord(b, plein)), onclick: choisir }, c, h('span', {}, nom)); n.bord = b; return n; };
+  const une = (id, nom, aide, b, choisir) => { const n = uneVignette(id, nom, aide, avecBord(b), coin, memeBord(b, plein), choisir, pris); n.bord = b; return n; };
   const groupes = [...grouper(BORDS, (b) => b.groupe)].map(([g, l], i) => { const d = pliable('bords:' + g, g, i === 0, h('div', { class: 'vignettes' }, l.map((b) => une('b-' + BORDS.indexOf(b), b.nom, b.aide, b.bord, () => { variations = null; changerBord(avecBord(b.bord)); })))); d.addEventListener('toggle', peindreVignettes); return d; });
   $('reglages').replaceChildren(h('div', { class: 'ligne tete-bords' }, retour, h('button', { id: 'bords-annuler', disabled: !passe.length, title: 'Revenir au bord d’avant', onclick: () => { const x = passe.pop(); if (x) { geste = 0; changer(x); } } }, 'Annuler')), h('div', {}, h('h2', {}, 'Travailler les bords'), h('small', {}, 'Seul le bord change, le reste de ton style ne bouge pas. Les images montrent un coin de cette carte.')),
     h('button', { id: 'bords-coin', onclick: () => { coin = (coin + 1) % coins; montrerTheme(); } }, 'Voir un autre coin de la carte'), ...groupes,
@@ -341,10 +354,10 @@ function montrerBords(style, plein) {
 }
 // Les vignettes se dessinent une par une, quand la carte est posée et que personne ne touche aux réglages : le jeu reste fluide.
 async function peindreVignettes() {
-  const moi = ++tourVignettes, la = () => moi === tourVignettes && zone; await pause(60); let rate = 0;
+  const moi = ++tourVignettes, la = () => moi === tourVignettes; await pause(60); let rate = 0;
   while (la()) {
     const c = [...$('reglages').querySelectorAll('.vignette canvas')].find((n) => n.attente && n.offsetParent); if (!c) return; if (enCours || Date.now() - geste < 500 || document.hidden || !jeu()?.pret || jeu().affichee() !== 'oui') { await pause(150); continue; }
-    let v = null; try { v = jeu().vignette(c.attente.r, coin); } catch {} if (!v) { if (++rate > 20) return; await pause(200); continue; } coins = v.coins; c.getContext('2d').drawImage(v.c, 0, 0, c.width, c.height); images.set(c.attente.cle, c); c.attente = null; if (images.size > 70) images.delete(images.keys().next().value); await pause(40);
+    let v = null; try { v = jeu().vignette(c.attente.r, c.attente.ou); } catch {} if (!v) { if (++rate > 20) return; await pause(200); continue; } coins = v.coins; c.getContext('2d').drawImage(v.c, 0, 0, c.width, c.height); images.set(c.attente.cle, c); c.attente = null; if (images.size > 70) images.delete(images.keys().next().value); await pause(40);
   }
 }
 const montrerThemes = () => { $('themes').replaceChildren(...memoire.themes.map((t, i) => h('div', { class: 'ligne' }, h('button', { title: 'Essayer ce style', onclick: () => changer(structuredClone(t.reglage)) }, t.nom), h('button', { 'aria-label': 'Effacer ' + t.nom, title: 'Effacer', onclick: () => { if (confirm('Effacer le style « ' + t.nom + ' » ?')) { memoire.themes.splice(i, 1); garder(); montrerThemes(); } } }, '×')))); montrerAutres(); };

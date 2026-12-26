@@ -1,0 +1,36 @@
+#spell-masteries {
+  position:fixed; inset:auto; z-index:50; margin:0; padding:.3em; overflow:auto; max-height:calc(100dvh - 8px); max-width:calc(100vw - 8px);
+  color:#514a3c; background:#d5cfaa; font:clamp(12px,1.14vw,19px)/1.25 Verdana,sans-serif;
+  border:1px solid #514a3c; border-radius:.35em; box-shadow:0 .2em .6em #0004;
+}
+.mastery-list { list-style:none; margin:0; padding:0; }
+.mastery-list li { position:relative; }
+#spells .mastery-list li > button:not(.mastery-plus),#spell-masteries li > button {
+  display:grid; grid-template-columns:2.2em minmax(0,1fr) auto; align-items:center; column-gap:.55em; width:100%; min-height:2.7em; margin:0; padding:.2em .5em .2em .3em;
+  font:inherit; text-align:left; color:inherit; background:transparent; border:0; border-radius:.3em; cursor:pointer;
+}
+#spells .mastery-list li > button:not(.mastery-plus):is(:hover,:focus-visible),#spell-masteries li > button:is(:hover,:focus-visible) { background:#b5ad8e; filter:none; }
+#spell-masteries li > button[aria-pressed=true] { background:#c0b691; }
+#spell-masteries li > button[data-unavailable] .spell-icon { filter:grayscale(1); opacity:.6; }
+.mastery-list li .spell-icon.spell-icon,#spells #spell-details .mastery-list .spell-icon { width:2.2em; font-size:inherit; }
+.mastery-list strong,.mastery-list small { display:block; }
+.mastery-list small { font-size:.8em; }
+.mastery-list b { white-space:nowrap; font-size:.9em; }
+#spells .mastery-page { flex:1; min-height:0; overflow:auto; padding:.4em; font-size:.92em; }
+#spells .mastery-page p { margin:0; padding:.1em .3em .5em; font-size:.9em; line-height:1.35; }
+#spells .mastery-page li[data-raise] > button:not(.mastery-plus) { padding-right:2.1em; }
+#spells .mastery-page .mastery-plus {
+  position:absolute; right:.5em; top:50%; translate:0 -50%; width:1.2em; height:1.2em; margin:0; padding:0; border:0; border-radius:0;
+  background:url("/converted/hud/stats-plus.png") center/contain no-repeat;
+}
+#spells .mastery-page .mastery-plus:active { background-image:url("/converted/hud/stats-plus-down.png"); }
+.mastery-plus::before { content:""; position:absolute; inset:-.35em; }
+#spells #spell-details h3 .mastery-back { flex:none; margin:0; padding:0 .35em; border:0; background:transparent; color:inherit; font:inherit; cursor:pointer; }
+@media (pointer:coarse) {
+  #spells .mastery-list li > button:not(.mastery-plus),#spell-masteries li > button { min-height:max(44px,2.7em); }
+  #spells .mastery-page .mastery-plus { width:36px; height:36px; background-size:22px; }
+  #spells .mastery-page li[data-raise] > button:not(.mastery-plus) { padding-right:46px; }
+}
+.dark-hud #spell-masteries { color:#f0e4c3; background:#211d18; border-color:#c5a167; box-shadow:0 .25em .8em #000a; }
+.dark-hud :is(#spell-masteries li,#spells .mastery-list li) > button:not(.mastery-plus):is(:hover,:focus-visible) { background:#4a3d2e; }
+.dark-hud #spell-masteries li > button[aria-pressed=true] { background:#3a3027; }

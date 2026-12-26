@@ -1,0 +1,38 @@
+#hud-extra { display:none; }
+@media (width > 760px) {
+  :root.compact-bar .game-playing.hud-icons #game-hud #hud-menu #action-bar { --slot:calc(22.78 * var(--u)); margin-top:calc(2.2 * var(--u)); }
+  :root.compact-bar .game-playing #game-hud :is(#spell-bar,#action-items-slots) { grid-template-columns:repeat(10,var(--slot)); column-gap:calc(2.6 * var(--u)); }
+    :root.compact-bar .game-playing #game-hud :is(#spell-bar,#action-items-slots) button:nth-child(10) { grid-column-start:1; }
+  :root.compact-bar .game-playing #game-hud #action-bar :is(#spells,#action-items)::before { right:calc(var(--slot) - 2.4 * var(--u)); border-bottom-right-radius:0; }
+  :root.compact-bar .game-playing #game-hud #action-bar :is(#spell-bar,#action-items-slots)::after {
+    content:""; position:absolute; z-index:-1; bottom:0; right:calc(-5 * var(--u)); width:calc(var(--slot) + 2.6 * var(--u) + var(--edge)); height:calc(var(--slot) + 10 * var(--u));
+    box-sizing:border-box; pointer-events:none; background:var(--bar-fill); border:var(--edge) solid var(--bar-line); border-left:0; border-radius:0 calc(4 * var(--u)) calc(4 * var(--u)) 0;
+  }
+  :root.compact-bar .game-playing #game-hud #hud-secondary { padding-top:calc(8 * var(--u)); row-gap:calc(12.6 * var(--u)); }
+  :root.compact-bar .game-playing #game-hud #hud-secondary > #hud-extra {
+    display:grid; grid-template-columns:repeat(4,var(--slot)); column-gap:calc(2.1 * var(--u)); height:calc(24 * var(--u)); place-items:center;
+  }
+    .tool-slot {
+    position:relative; display:grid; place-items:center; box-sizing:border-box; width:calc(22.6 * var(--u)); aspect-ratio:1; padding:0; border-radius:50%; font:inherit;
+    border:max(1px,calc(.8 * var(--u))) solid transparent; background:none; touch-action:none; user-select:none; -webkit-user-select:none;
+  }
+  .tool-slot[data-filled] { border:0; cursor:pointer; }
+  .tool-slot > .tool-art { width:100%; background:none; }   .tool-slot > span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); }
+  .tool-slot[data-filled]:enabled:hover { filter:brightness(1.15); }
+  .tool-slot:disabled { filter:grayscale(.85); cursor:default; }
+    #hud-extra[data-ready] .tool-slot:not([data-filled]) { border:max(1px,calc(.8 * var(--u))) dashed #ff8a00; }
+  .tool-slot[data-moving] { opacity:.28; cursor:grabbing; }
+  #hud-extra .tool-slot[data-drop] { filter:brightness(1.12) drop-shadow(0 0 3px #ff8a00) drop-shadow(0 0 1px #ff6a00); }
+    :root.compact-bar .game-playing.hud-icons #game-hud:not([data-spectating]) #hud-tools#hud-tools {
+    --pitch:min(calc(40 * var(--u)),calc(100% / var(--shown,7))); --icon:min(calc(28 * var(--u)),calc(.84 * var(--pitch)));
+    justify-content:center; gap:0; padding-inline:calc(6 * var(--u));
+    & > :is(#matchmaking,#inventory):not([hidden]),& > #matchmaking > .koli-toolbar { display:contents; }
+    & > button[data-menu-art],& :is(#koli-toggle,#inventory-open)[data-menu-art] {
+      flex:none; box-sizing:border-box; inline-size:var(--icon); block-size:auto; aspect-ratio:1; margin:0 calc((var(--pitch) - var(--icon)) / 2);
+    }
+  }
+    :root.compact-bar .game-playing #game-hud[data-player-fight] #hud-secondary {
+    --slot:calc(23.4 * var(--u)); margin-top:0; padding:calc(8 * var(--u)) 0 0; place-content:start; align-self:start; row-gap:calc(9.5 * var(--u));
+  }
+  :root.compact-bar .game-playing #game-hud[data-player-fight] #hud-secondary > #hud-extra { padding-inline:calc(3 * var(--u)); }
+}

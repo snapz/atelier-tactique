@@ -95,8 +95,8 @@ html.va-open :is(#koli-offer, #tour-alert, #party-alert, #guild-alert) { z-index
   background: #514a3c; color: #fff; }
 .va-bar-actions { display: flex; gap: .5em; }
 .va-root ::-webkit-scrollbar { width: 13px; height: 13px; }
-.va-root ::-webkit-scrollbar-track { margin-block: 5px; background: var(--scroll-rail, #51381430) padding-box; border: solid transparent; border-width: 0 2px; border-radius: 7px; }
-.va-root ::-webkit-scrollbar-thumb { background: var(--scroll-thumb, #82683f) padding-box; border: solid transparent; border-width: 0 2px; border-radius: 7px; }
+.va-root ::-webkit-scrollbar-track { margin-block: 5px; background: var(--scroll-rail, #51381430) padding-box; border: solid transparent; border-width: 0 2px; border-radius: 7px; box-shadow: var(--scroll-cut); }
+.va-root ::-webkit-scrollbar-thumb { background: var(--scroll-thumb, #82683f) padding-box; border: solid transparent; border-width: 0 2px; border-radius: 7px; box-shadow: var(--scroll-lift); }
 .va-root ::-webkit-scrollbar-thumb:hover { background-color: var(--scroll-grip, #6b5230); }
 .va-toasts { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); z-index: 2147483001; display: flex; flex-direction: column;
   gap: 8px; align-items: center; pointer-events: none; font: 14px/1.4 Verdana, Tahoma, Geneva, sans-serif; }

@@ -1,0 +1,297 @@
+@layer retro {
+
+.retro-view .game-playing :is(dialog,[popover],.bag-window,.bag-sidebar,.hero-advanced):not(#fight-results-light,.npc-bubble) { animation:none !important; transition:none !important; }
+.retro-view .game-playing dialog::backdrop { animation:none !important; transition:none !important; }
+.retro-view { --scroll-rail:#beb998 !important; --scroll-thumb:#514a3c !important; --scroll-grip:#514a3c !important; }
+
+.retro-view .game-playing dialog button:is(.orange,[type=submit],.action,.primary):enabled {
+  background:#ff6100 !important; box-shadow:inset 0 1px #eca272 !important; text-shadow:none !important;
+}
+.retro-view .game-playing dialog button:is(.orange,[type=submit],.action,.primary):enabled:active { background:#514a3c !important; box-shadow:inset 0 -1px #afa085 !important; }
+
+.retro-view .game-playing .hero-resists { background:#d5cfaa !important; }
+
+.retro-view .game-playing #game-view.retro-banner {
+  --u:calc(var(--retro-game-width) / 742);
+  grid-template:var(--retro-map-height) calc(124 * var(--u)) / minmax(0,1fr) !important; align-content:start !important;
+}
+.retro-view .retro-banner :is(#game-hud,#chat,#chat-dock):not([hidden]) {
+  grid-area:2 / 1 !important; justify-self:center !important; align-self:start !important;
+  width:var(--retro-game-width) !important; height:calc(124 * var(--u)) !important; min-height:0 !important; box-sizing:border-box !important;
+}
+.retro-view .retro-banner #game-hud {
+  display:block !important; position:relative !important; margin:0 !important; padding:0 !important; border:0 !important; pointer-events:none;
+  background:
+    linear-gradient(#fff,#fff) calc(415 * var(--u)) 0 / calc(327 * var(--u)) calc(40 * var(--u)) no-repeat,
+    linear-gradient(#d5cfaa,#d5cfaa) calc(412 * var(--u)) 0 / calc(330 * var(--u)) 100% no-repeat !important;
+}
+.retro-view .retro-banner #game-hud > * { pointer-events:auto; }
+.retro-view .retro-banner #game-hud::before,.retro-view .retro-banner #game-hud::after { content:none !important; }
+
+.retro-view .retro-banner #hud-character:not([hidden]) {
+  position:absolute !important; z-index:auto !important; left:calc(357.5 * var(--u)) !important; top:calc(6 * var(--u)) !important;
+  width:calc(119 * var(--u)) !important; height:calc(119 * var(--u)) !important; margin:0 !important; pointer-events:none;
+}
+.retro-view .retro-banner #hud-character > * { pointer-events:auto; }
+.retro-view .retro-banner #hud-character::before {
+  content:"" !important; position:absolute !important; inset:0 calc(-5 * var(--u)) !important; z-index:2; border-radius:50% !important;
+  background:none !important; box-shadow:none !important;
+  border-image:none !important; pointer-events:none;
+  background:radial-gradient(circle closest-side at calc(59.5 * var(--u)) 50%,#0003 98%,#0000),radial-gradient(circle closest-side at calc(100% - 59.5 * var(--u)) 50%,#0003 98%,#0000) !important;
+}
+.retro-view .game-playing.hud-icons .retro-banner #game-hud #hud-medallion#hud-medallion {
+  position:relative !important; z-index:3 !important; width:100% !important; height:100% !important; margin:0 !important; box-sizing:border-box !important;
+  border:calc(4 * var(--u)) solid #fff !important; border-radius:50% !important; box-shadow:none !important; --dial:#514a3c;
+}
+.retro-view .game-playing.hud-icons .retro-banner #game-hud:not([data-fighting]) #hud-medallion#hud-medallion {
+  background:conic-gradient(#ff9900 var(--ring-at,0turn),#514a3c 0) !important;
+}
+.retro-view .game-playing.hud-icons .retro-banner #game-hud[data-fighting] #hud-medallion#hud-medallion {
+  background:conic-gradient(#ff6100 calc(var(--turn-progress,0) * 1turn),#514a3c 0) !important;
+}
+.retro-view .game-playing.hud-icons .retro-banner #game-hud[data-player-fight] #hud-medallion#hud-medallion { background:conic-gradient(#ff6100 var(--arc,0turn),#514a3c 0) !important; }
+.retro-view .game-playing.hud-icons .retro-banner #game-hud #hud-medallion#hud-medallion::after {
+  content:"" !important; position:absolute !important; inset:0 !important; border:0 !important; box-shadow:none !important; clip-path:none !important; mask:none !important; z-index:1;
+  background:center / 100% 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='-55.5 -55.5 111 111'%3E%3Cg stroke='%23fff' fill='none'%3E%3Cpath d='M0-55.5V-38M0 38v17.5M-55.5 0H-38M38 0h17.5M-39.2-39.2-27-27M39.2 39.2 27 27M39.2-39.2 27-27M-39.2 39.2-27 27'/%3E%3Ccircle r='38.5' stroke-width='3'/%3E%3C/g%3E%3C/svg%3E") !important;
+}
+.retro-view .game-playing.hud-icons .retro-banner #hud-medallion#hud-medallion > :is(#hud-portrait,#turn-finale) {
+  position:absolute !important; inset:0 !important; margin:auto !important; width:67.5% !important; height:67.5% !important; border:0 !important; box-shadow:none !important; clip-path:circle(50%) !important;
+}
+.retro-view .game-playing.hud-icons .retro-banner #hud-medallion#hud-medallion > #hud-portrait { background:#202f3e !important; }
+
+.retro-view .retro-banner #hud-counters { position:absolute !important; z-index:13 !important; inset:0 !important; width:auto !important; display:block !important; pointer-events:none; }
+.retro-view .retro-banner #hud-counters > span { position:absolute !important; margin:0 !important; translate:-50% -50%; pointer-events:auto; filter:none !important; }
+.retro-view .game-playing.hud-icons .retro-banner #game-hud #hud-counters > [data-hud-stat="hp"] {
+  left:50% !important; top:calc(9 * var(--u)) !important; --hud-stat-icon:url("/converted/hud/hp.png") !important; background-image:url("/converted/hud/hp-empty.png") !important; color:#fff !important; text-shadow:none !important;
+}
+.retro-view .game-playing.hud-icons .retro-banner #game-hud #hud-counters > [data-hud-stat="hp"] [data-max-hp] { color:#fff !important; }
+.retro-view .game-playing.hud-icons .retro-banner #game-hud #hud-counters > :is([data-hud-stat="pa"],[data-hud-stat="pm"]) {
+  top:calc(16 * var(--u)) !important; width:calc(32 * var(--u)) !important; height:calc(35 * var(--u)) !important; text-shadow:none !important;
+}
+.retro-view .game-playing.hud-icons .retro-banner #game-hud #hud-counters > [data-hud-stat="pa"] { left:calc(18.7 * var(--u)) !important; --hud-stat-icon:url("/converted/hud/pa.png") !important; color:#0000ff !important; }
+.retro-view .game-playing.hud-icons .retro-banner #game-hud #hud-counters > [data-hud-stat="pm"] { left:calc(99.7 * var(--u)) !important; --hud-stat-icon:url("/converted/hud/pm.png") !important; color:#006600 !important; }
+
+.retro-view .game-playing #hud-counters > [data-hud-stat="hp"] { color:#fff !important; }
+
+.retro-view .retro-banner #hud-menu {
+  position:absolute !important; left:calc(425 * var(--u)) !important; top:0 !important; width:calc(317 * var(--u)) !important; height:100% !important; display:block !important; margin:0 !important; pointer-events:none;
+  --slot:calc(25 * var(--u)) !important;
+}
+.retro-view .retro-banner #hud-menu > * { pointer-events:auto; }
+.retro-view .retro-banner #hud-tools {
+  position:absolute !important; left:calc(51 * var(--u)) !important; right:calc(8 * var(--u)) !important; top:0 !important; width:auto !important; height:calc(40 * var(--u)) !important; min-height:0 !important;
+  margin:0 !important; padding:0 !important; display:flex !important; flex-wrap:nowrap !important; align-items:center !important; justify-content:flex-start !important; gap:calc(5.25 * var(--u)) !important; background:none !important; box-shadow:none !important;
+}
+.retro-view .retro-banner #hud-tools:has(> :nth-child(10 of :not([hidden]))) { justify-content:space-between !important; gap:0 !important; }
+.retro-view .game-playing.hud-icons .retro-banner #hud-tools button[data-menu-art] {
+  flex:none !important; inline-size:calc(24 * var(--u)) !important; block-size:calc(24 * var(--u)) !important; margin:0 !important; background-image:url("/converted/hud/round.png") !important; filter:none !important; box-shadow:none !important;
+}
+.retro-view .game-playing.hud-icons .retro-banner #hud-tools button[data-menu-art]:enabled:active { background-image:url("/converted/hud/round-down.png") !important; }
+
+.retro-view .retro-banner #hud-menu #action-bar:not([hidden]) {
+  position:absolute !important; left:calc(39 * var(--u)) !important; top:calc(49 * var(--u)) !important; width:calc(270 * var(--u)) !important; height:calc(64 * var(--u)) !important; display:block !important;
+  margin:0 !important; padding:0 !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; isolation:isolate;
+  background:none !important;
+}
+.retro-view .retro-banner #hud-menu #action-bar::before {
+  content:"" !important; position:absolute !important; z-index:-1; inset:0 auto 0 0 !important; width:calc(252 * var(--u)) !important; border:0 !important; border-radius:0 !important; box-shadow:none !important;
+  background:center / 100% 100% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 252 64' preserveAspectRatio='none'%3E%3Cpath fill='%23b7b08e' d='M10.7 0H252v64H53q-4.5 0-4.5-4.5V35H10Q15.5 17 10.7 0Z'/%3E%3C/svg%3E") !important;
+}
+.retro-view .retro-banner #hud-menu #action-bar::after,
+.retro-view .retro-banner #action-bar :is(#spells,#action-items)::before,.retro-view .retro-banner #action-bar :is(#spells,#action-items)::after { content:none !important; }
+.retro-view .retro-banner #action-bar :is(#spells,#action-items):not([hidden]) { position:static !important; display:block !important; overflow:visible !important; margin:0 !important; padding:0 !important; }
+.retro-view .retro-banner :is(#spell-bar,#action-items-slots) {
+  position:absolute !important; left:calc(54 * var(--u)) !important; top:calc(5.3 * var(--u)) !important; margin:0 !important; padding:0 !important; width:max-content !important; background:none !important; box-shadow:none !important; overflow:visible !important;
+  display:grid !important; grid-template-columns:repeat(7,var(--slot)) !important; grid-template-rows:repeat(2,var(--slot)) !important; gap:calc(4 * var(--u)) calc(3 * var(--u)) !important;
+}
+.retro-view .retro-banner #spell-weapon:not([hidden]) { position:absolute !important; inset:calc(5.3 * var(--u)) auto auto calc(22.9 * var(--u)) !important; }
+.retro-view .game-playing.hud-icons .retro-banner :is(#spell-bar button,#spell-weapon,#action-items-slots button,#spell-reserve button,#item-reserve button) {
+  width:var(--slot) !important; height:var(--slot) !important; padding:0 !important; border:0 !important; border-radius:0 !important; box-shadow:none !important;
+  background:center / 100% 100% no-repeat url("/converted/hud/slot-background.png") !important;
+}
+.retro-view .retro-banner :is(#spell-bar button,#spell-weapon,#action-items-slots button,#spell-reserve button,#item-reserve button)::before {
+  inset:0 !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; background:center / 100% 100% no-repeat url("/converted/hud/slot-border.png") !important;
+}
+.retro-view .retro-banner :is(#spells,#spell-reserve) button[aria-pressed=true]::before,
+.retro-view .retro-banner :is(#spell-bar,#action-items-slots,#spell-reserve,#item-reserve) button[data-over]::before { background-image:url("/converted/hud/slot-selected.png") !important; }
+@media (hover:hover) { .retro-view .retro-banner :is(#spell-bar button,#spell-weapon,#action-items-slots button,#spell-reserve button,#item-reserve button):hover::before { background-image:url("/converted/hud/slot-selected.png") !important; } }
+.retro-view .retro-banner #action-tabs {
+  position:absolute !important; left:calc(252 * var(--u)) !important; top:0 !important; width:calc(22 * var(--u)) !important; height:calc(64 * var(--u)) !important; display:flex !important; flex-direction:column !important; gap:0 !important; margin:0 !important; border:0 !important; border-radius:0 !important; background:none !important; box-shadow:none !important;
+}
+.retro-view .retro-banner #action-tabs::after { content:none !important; }
+.retro-view .retro-banner #action-tabs button { flex:1 !important; margin:0 !important; border:0 !important; border-radius:0 !important; background:none !important; box-shadow:none !important; }
+.retro-view .retro-banner #action-tabs [aria-selected=true] { background:#b7b08e !important; }
+.retro-view .retro-banner #action-tabs img { filter:none !important; opacity:1 !important; }
+
+.retro-view .game-playing.hud-icons .retro-banner #pass:not([hidden]) {
+  left:calc(105.5 * var(--u)) !important; right:auto !important; top:calc(83 * var(--u)) !important; bottom:auto !important; transform:none !important; width:calc(41 * var(--u)) !important; height:calc(26 * var(--u)) !important; margin:0 !important;
+}
+.retro-view .game-playing.hud-icons .retro-banner #game-hud #leave-clip { z-index:4 !important; inset:18.5% !important; }
+
+.retro-view .retro-banner :is(#chat,#chat-dock):not([hidden]) { position:relative !important; z-index:auto !important; margin:0 !important; background:none !important; font-size:calc(10 * var(--u)) !important; container-type:normal !important; }
+.retro-view .retro-banner #chat #chat-logs#chat-logs {
+  --paper:#d5cfaa; --compose:#fff; --lift:#fff; --field:#fff; --ink:#000; --hint:#93866c; --send:#ff6100; --shine:#ff6100; --accent:#006600; --stamp:#514a3c;
+  display:block !important; position:absolute !important; left:0 !important; top:0 !important; width:calc(420 * var(--u)) !important; height:100% !important; margin:0 !important;
+  background:
+    linear-gradient(#d5cfaa,#d5cfaa) 0 calc(16 * var(--u)) / calc(412 * var(--u)) calc(88 * var(--u)) no-repeat,
+    linear-gradient(#8c8368,#8c8368) 0 calc(6 * var(--u)) / calc(415 * var(--u)) calc(98 * var(--u)) no-repeat,#fff !important;
+  border:0 !important; border-radius:0 calc(10 * var(--u)) 0 0 !important; font:calc(10 * var(--u))/1.25 Verdana,sans-serif !important; overflow:hidden;
+}
+.retro-view .retro-banner #chat :is(#fight-messages,#chat-grip,#chat-side,#chat-fold,#chat-expand,#chat-resize,.chat-scenery) { display:none !important; }
+.retro-view .retro-banner #chat :is(.chat-discussion,.chat-combat,.chat-combat header) { display:contents !important; }
+.retro-view .retro-banner #chat .chat-discussion header {
+  position:absolute !important; right:calc(100 * var(--u)) !important; top:calc(5.5 * var(--u)) !important; height:calc(11 * var(--u)) !important; width:auto !important; padding:0 !important; border:0 !important; background:none !important; display:flex !important; align-items:center !important; gap:calc(3 * var(--u)) !important; font-size:calc(8 * var(--u)) !important;
+}
+.retro-view .retro-banner #chat #chat-filters { flex:none !important; max-width:none !important; gap:calc(2 * var(--u)) !important; padding:0 !important; border:0 !important; }
+.retro-view .retro-banner #chat #chat-filters button {
+  flex:none !important; width:calc(10.5 * var(--u)) !important; height:calc(10.5 * var(--u)) !important; border:max(1px,calc(1 * var(--u))) solid #d5cfaa !important; border-radius:0 !important; box-shadow:none !important; background:var(--channel-color) !important; opacity:1 !important; box-sizing:border-box;
+}
+.retro-view .retro-banner #chat #chat-filters button[aria-pressed=true]::after { border-color:#fff !important; filter:none !important; }
+.retro-view .retro-banner #chat #chat-tools { position:absolute !important; right:calc(70 * var(--u)) !important; top:calc(5.5 * var(--u)) !important; margin:0 !important; display:flex !important; gap:calc(2 * var(--u)) !important; }
+.retro-view .retro-banner #chat #chat-online:not([hidden]) { display:block !important; flex:none !important; width:calc(8 * var(--u)) !important; height:calc(8 * var(--u)) !important; padding:0 !important; margin:0 !important; overflow:hidden !important; font-size:0 !important; }
+.retro-view .retro-banner #chat #chat-online::before { display:block !important; margin:0 !important; width:calc(7 * var(--u)) !important; height:calc(7 * var(--u)) !important; box-sizing:border-box !important; }
+.retro-view .retro-banner #chat #chat-tools button { width:calc(11 * var(--u)) !important; height:calc(11 * var(--u)) !important; padding:calc(1 * var(--u)) !important; border:0 !important; border-radius:0 !important; background:none !important; box-shadow:none !important; }
+.retro-view .retro-banner #chat #messages {
+  position:absolute !important; left:0 !important; top:calc(18 * var(--u)) !important; width:calc(355 * var(--u)) !important; height:calc(85 * var(--u)) !important; box-sizing:border-box !important; margin:0 !important;
+  padding:0 calc(2 * var(--u)) 0 calc(4 * var(--u)) !important; background:none !important; font:calc(10 * var(--u))/1.25 Verdana,sans-serif !important; --scroll-size:calc(9 * var(--u)); --scroll-rail:#beb998;
+}
+.retro-view .retro-banner #chat #messages li { margin:0 !important; padding:0 !important; }
+.retro-view .retro-banner #chat #messages li::before,.retro-view .retro-banner #chat #messages li > svg { display:none !important; }
+.retro-view .retro-banner #chat #chat-search:not([hidden]) { position:absolute !important; z-index:2; left:calc(4 * var(--u)) !important; top:calc(18 * var(--u)) !important; width:calc(200 * var(--u)) !important; height:calc(16 * var(--u)) !important; margin:0 !important; border-radius:0 !important; font-size:calc(10 * var(--u)) !important; }
+.retro-view .retro-banner #chat #chat-form {
+  position:absolute !important; left:0 !important; bottom:0 !important; width:calc(358 * var(--u)) !important; height:calc(20 * var(--u)) !important; box-sizing:border-box !important; padding:0 !important; background:#fff !important; border:0 !important; font-size:calc(10 * var(--u)) !important; gap:calc(2 * var(--u)) !important;
+}
+.retro-view .retro-banner #chat #chat-form .chat-picker { width:calc(27 * var(--u)) !important; height:calc(19 * var(--u)) !important; border:max(1px,var(--u)) solid #4e4028 !important; border-left:0 !important; border-radius:0 calc(9 * var(--u)) calc(9 * var(--u)) 0 !important; background:#beb998 !important; color:#514a3c !important; font-weight:normal !important; }
+.retro-view .retro-banner #chat #chat-form #chat-input { height:calc(18 * var(--u)) !important; color:#000 !important; font:calc(10 * var(--u)) Verdana,sans-serif !important; border-radius:0 !important; }
+.retro-view .retro-banner #chat #chat-form #chat-input::placeholder { color:#93866c !important; font-style:normal !important; }
+.retro-view .retro-banner #chat #chat-form #chat-smileys { display:none !important; }
+.retro-view .retro-banner #chat #chat-form .chat-submit { width:calc(18 * var(--u)) !important; height:calc(16 * var(--u)) !important; background:none !important; color:#ff6100 !important; border-radius:0 !important; padding:calc(2 * var(--u)) !important; }
+.retro-view .retro-banner #smileys-toggle { display:none !important; }
+
+.retro-view .retro-banner #hud-info {
+  position:absolute !important; z-index:1 !important; left:0 !important; top:0 !important; width:calc(205 * var(--u)) !important; height:calc(16 * var(--u)) !important; display:block !important; margin:0 !important; padding:0 !important; background:none !important; pointer-events:none;
+}
+.retro-view .retro-banner #hud-info > :not(footer) { display:none !important; }
+.retro-view .retro-banner #hud-info footer { position:absolute !important; inset:0 auto auto 0 !important; width:100% !important; height:calc(16 * var(--u)) !important; min-height:0 !important; padding:0 !important; margin:0 !important; display:flex !important; align-items:flex-start !important; gap:calc(4 * var(--u)) !important; background:none !important; color:#fff !important; font:calc(7.5 * var(--u))/1 Verdana,sans-serif !important; }
+.retro-view .retro-banner #hud-info footer output { padding-top:calc(7 * var(--u)); }
+.retro-view .retro-banner #hud-info :is(#hud-online,#timing) { display:none !important; }
+.retro-view .retro-banner #hud-chat-tools { display:flex !important; align-items:flex-start !important; gap:calc(2 * var(--u)) !important; height:calc(14 * var(--u)) !important; margin:0 !important; transform:none !important; pointer-events:auto; }
+.retro-view .retro-banner #hud-chat-tools button { width:calc(20 * var(--u)) !important; height:calc(14 * var(--u)) !important; padding:0 !important; border:0 !important; border-radius:0 0 calc(5 * var(--u)) calc(5 * var(--u)) !important; background-color:#fff !important; box-shadow:none !important; }
+.retro-view .retro-banner #hud-chat-tools #retro-panel-toggle { order:-1; width:calc(17 * var(--u)) !important; border-bottom-left-radius:0 !important; background:center / calc(8 * var(--u)) no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Cpath fill='%23ff6100' d='M3 0h2v3h3v2H5v3H3V5H0V3h3Z'/%3E%3C/svg%3E") #fff !important; }
+:root:not(.retro-view) #retro-panel-toggle,.retro-view #game-view:not(.retro-banner) #retro-panel-toggle { display:none !important; }
+
+.retro-view .retro-banner #chat-dock:not([hidden]) {
+  background:
+    linear-gradient(#d5cfaa,#d5cfaa) 0 calc(16 * var(--u)) / calc(412 * var(--u)) calc(88 * var(--u)) no-repeat,
+    linear-gradient(#8c8368,#8c8368) 0 calc(6 * var(--u)) / calc(415 * var(--u)) calc(98 * var(--u)) no-repeat,#fff !important;
+}
+.retro-view .chat-layout.retro-banner { --u:calc(var(--retro-game-width) / 742); }
+.retro-view .chat-layout.retro-banner #chat #chat-logs#chat-logs {
+    mask-image:
+    radial-gradient(circle at calc(417 * var(--u)) calc(65.5 * var(--u)),#0000 calc(64 * var(--u)),#000 calc(64.5 * var(--u))),
+    radial-gradient(circle at calc(376 * var(--u)) calc(21.6 * var(--u)),#0000 calc(17 * var(--u)),#000 calc(17.5 * var(--u))),
+    linear-gradient(#000,#000),linear-gradient(#000,#000) !important;
+  mask-position:0 0,0 0,calc(92 * var(--u)) 0,0 calc(16 * var(--u)) !important;
+  mask-repeat:no-repeat !important;
+  mask-composite:intersect,intersect,add,add !important;
+}
+
+.retro-view .game-playing .retro-banner #spells dialog[open] {
+  display:block !important; width:calc(719.5 * var(--p)) !important; height:calc(402 * var(--p)) !important; max-width:none !important; max-height:none !important;
+  padding:0 !important; border:0 !important; border-radius:0 !important; background:none !important; box-shadow:none !important; overflow:visible !important; pointer-events:none;
+}
+.retro-view .retro-banner #spells .spell-book-columns { display:block !important; margin:0 !important; }
+.retro-view .retro-banner #spells .spell-book-columns > section {
+  position:absolute !important; box-sizing:border-box !important; top:0 !important; height:100% !important; margin:0 !important; overflow:hidden !important; pointer-events:auto;
+  background:#d5cfaa !important; border:calc(3 * var(--p)) solid #fff !important; border-radius:calc(13 * var(--p)) !important; box-shadow:none !important; color:#514a3c !important;
+}
+.retro-view .retro-banner #spells .spell-book-columns > section:first-child { right:0 !important; width:calc(320 * var(--p)) !important; }
+.retro-view .retro-banner #spells .spell-book-columns > .book-page { left:0 !important; width:calc(388 * var(--p)) !important; height:calc(393 * var(--p)) !important; --book-line:#93866c; --book-ink:#514a3c; --book-paper:#c9bf9d; }
+.retro-view .retro-banner #spells .book-page:has(> #spell-details > .book-empty) { display:none !important; }
+
+.retro-view .retro-banner #spells dialog > header {
+  position:absolute !important; z-index:1; top:calc(3 * var(--p)) !important; right:calc(3 * var(--p)) !important; width:calc(314 * var(--p)) !important; height:calc(22 * var(--p)) !important; min-height:0 !important; box-sizing:border-box !important;
+  margin:0 !important; padding:0 calc(10 * var(--p)) !important; border:0 !important; border-radius:calc(10 * var(--p)) calc(10 * var(--p)) 0 0 !important; background:#514a3c !important; box-shadow:none !important; pointer-events:auto;
+}
+.retro-view .retro-banner #spells dialog > header h2 { margin:0 !important; font:bold calc(11 * var(--p))/1 Verdana,sans-serif !important; color:#fff !important; }
+.retro-view .retro-banner #spells dialog > header [data-close] { margin-left:auto !important; width:calc(12 * var(--p)) !important; height:calc(12 * var(--p)) !important; font-size:calc(11 * var(--p)) !important; }
+.retro-view .retro-banner #spell-capital { position:absolute !important; left:calc(10 * var(--p)) !important; top:calc(28 * var(--p)) !important; margin:0 !important; font:bold calc(10 * var(--p))/1.6 Verdana,sans-serif !important; color:#514a3c !important; }
+.retro-view .retro-banner #spell-capital b { color:#514a3c !important; }
+
+.retro-view .retro-banner #spell-filters { position:absolute !important; inset:calc(48 * var(--p)) calc(7 * var(--p)) auto !important; height:calc(20 * var(--p)) !important; gap:calc(4 * var(--p)) !important; margin:0 !important; }
+.retro-view .retro-banner #spells #spell-filters input { position:absolute !important; right:0 !important; top:calc(-21 * var(--p)) !important; width:calc(150 * var(--p)) !important; height:calc(17 * var(--p)) !important; margin:0 !important; box-sizing:border-box !important; border:max(1px,var(--p)) solid #514a3c !important; border-radius:0 !important; background-color:#fff !important; font-size:calc(10 * var(--p)) !important; }
+.retro-view .retro-banner #spells #spell-filters button { flex:1 !important; height:calc(18 * var(--p)) !important; padding:0 !important; border:max(1px,var(--p)) solid #4e4028 !important; border-radius:calc(9 * var(--p)) !important; background:#ff6100 !important; box-shadow:inset 0 max(1px,var(--p)) #eca272 !important; color:#fff !important; font:calc(10 * var(--p))/1 Verdana,sans-serif !important; }
+.retro-view .retro-banner #spells #spell-filters button[aria-pressed=true] { background:#514a3c !important; box-shadow:inset 0 calc(-1 * max(1px,var(--p))) #afa085 !important; }
+
+.retro-view .retro-banner #spell-list {
+  position:absolute !important; inset:calc(72 * var(--p)) calc(7 * var(--p)) calc(12 * var(--p)) !important; display:block !important; margin:0 !important; padding:0 !important; max-height:none !important; overflow:hidden auto !important; --plus:calc(12 * var(--p)); --scroll-size:calc(10 * var(--p));
+}
+.retro-view .retro-banner #spell-list li { height:calc(30 * var(--p)) !important; margin:0 !important; padding:0 !important; }
+.retro-view .retro-banner #spells #spell-list li > button:not(.spell-plus) {
+  display:grid !important; grid-template:calc(15 * var(--p)) calc(13 * var(--p)) / calc(24 * var(--p)) minmax(0,1fr) auto !important; gap:0 calc(4 * var(--p)) !important; align-content:center !important; align-items:center !important;
+  width:100% !important; height:100% !important; margin:0 !important; padding:0 calc(6 * var(--p)) 0 calc(3 * var(--p)) !important; border:0 !important; border-radius:0 !important; box-shadow:none !important; color:#514a3c !important;
+}
+.retro-view .retro-banner #spells #spell-list li:nth-child(odd) > button:not(.spell-plus) { background:#c9bf9d !important; }
+.retro-view .retro-banner #spells #spell-list li:nth-child(even) > button:not(.spell-plus) { background:#b4ac8d !important; }
+@media (hover:hover) { .retro-view .retro-banner #spells #spell-list li > button:not(.spell-plus):hover { background:#93866c !important; } }
+.retro-view .retro-banner #spells #spell-list li > button[aria-pressed=true]:not(.spell-plus) { background:#ff9911 !important; }
+.retro-view .retro-banner #spells #spell-list .spell-icon { grid-area:1 / 1 / 3 / 2 !important; width:calc(24 * var(--p)) !important; height:calc(24 * var(--p)) !important; margin:0 !important; }
+.retro-view .retro-banner #spells #spell-list strong { font:bold calc(10.5 * var(--p))/1.2 Verdana,sans-serif !important; color:#514a3c !important; white-space:nowrap !important; overflow:hidden !important; }
+.retro-view .retro-banner #spells #spell-list button > span:last-of-type { font:calc(9 * var(--p))/1.2 Verdana,sans-serif !important; }
+.retro-view .retro-banner #spells #spell-list :is(.fact-pa,.fact-po) { color:inherit !important; }
+.retro-view .retro-banner #spells #spell-list .spell-rank { align-self:center !important; margin:0 !important; padding:0 !important; min-width:0 !important; font:calc(9 * var(--p))/1.2 Verdana,sans-serif !important; }
+.retro-view .retro-banner #spells #spell-list .spell-rank::before { content:"Niveau "; }
+.retro-view .retro-banner #spells #spell-list li > button.spell-plus { top:auto !important; bottom:calc(2 * var(--p)) !important; right:calc(6 * var(--p)) !important; }
+
+.retro-view .retro-banner #spells .book-page > #spell-details:not(:has(> .book-empty)),.retro-view .retro-banner #spells .book-page > .book-edit { display:contents !important; }
+.retro-view .retro-banner #spells #spell-details h3 {
+  order:0; flex:none !important; display:flex !important; align-items:center !important; gap:calc(8 * var(--p)) !important; height:calc(48 * var(--p)) !important; min-height:0 !important; box-sizing:border-box !important; margin:0 !important; padding:calc(6 * var(--p)) calc(10 * var(--p)) 0 !important; background:none !important; font:bold calc(12 * var(--p))/1.1 Verdana,sans-serif !important;
+}
+.retro-view .retro-banner #spells #spell-details h3 :is(.spell-label,.book-title-name) { color:#514a3c !important; flex:none !important; width:calc(150 * var(--p)) !important; white-space:normal !important; }
+.retro-view .retro-banner #spells #spell-details h3 .spell-icon { flex:none !important; width:calc(40 * var(--p)) !important; height:calc(40 * var(--p)) !important; box-sizing:border-box !important; outline:max(1px,var(--p)) solid #514a3c; }
+.retro-view .retro-banner #spells .book-cost { position:absolute !important; right:calc(10 * var(--p)) !important; top:calc(27 * var(--p)) !important; margin:0 !important; padding:0 !important; font:bold calc(9.5 * var(--p))/1.4 Verdana,sans-serif !important; }
+.retro-view .retro-banner #spells .book-cost :is(.fact-pa,.fact-po) { color:#514a3c !important; }
+.retro-view .retro-banner #spells .book-ranks { position:absolute !important; right:calc(8 * var(--p)) !important; top:calc(5 * var(--p)) !important; margin:0 !important; gap:calc(2 * var(--p)) !important; font-size:calc(9.5 * var(--p)) !important; }
+.retro-view .retro-banner #spells .book-ranks button { width:calc(18 * var(--p)) !important; height:calc(17 * var(--p)) !important; border:max(1px,var(--p)) solid #4e4028 !important; border-radius:calc(8 * var(--p)) !important; background:#ff6100 !important; box-shadow:inset 0 max(1px,var(--p)) #eca272 !important; color:#fff !important; font-size:calc(9.5 * var(--p)) !important; }
+.retro-view .retro-banner #spells .book-ranks button[aria-pressed=true] { background:#514a3c !important; box-shadow:none !important; }
+.retro-view .retro-banner #spells #spell-description:not([hidden]) { order:1; flex:none !important; display:block !important; box-sizing:border-box; height:calc(38 * var(--p)) !important; max-height:none !important; margin:calc(5 * var(--p)) calc(10 * var(--p)) !important; padding:0 !important; overflow:auto !important; font:calc(9.5 * var(--p))/1.25 Verdana,sans-serif !important; }
+.retro-view .retro-banner #spells #spell-description .book-open-book { display:none !important; }
+.retro-view .retro-banner #spells .book-scroll { order:2; flex:1 !important; min-height:0 !important; margin:0 calc(6 * var(--p)) !important; overflow:auto !important; }
+.retro-view .retro-banner #spells .book-scroll .book-section { border-radius:0 !important; background:#514a3c !important; color:#fff !important; }
+.retro-view .retro-banner #spells :is(.book-comparison,.book-conditions dl,.book-states) { border-radius:0 !important; }
+.retro-view .retro-banner #spells .book-comparison thead :is(td,th) { background:#93866c !important; color:#fff !important; }
+.retro-view .retro-banner #spells .book-comparison tbody :is(td,th) { background-color:#c9bf9d !important; color:#514a3c !important; }
+.retro-view .retro-banner #spells .book-conditions dl > div { background:#c9bf9d !important; }
+.retro-view .retro-banner #spells .book-conditions dl > div:is(:nth-child(4n+3),:nth-child(4n+4)) { background:#b4ac8d !important; }
+.retro-view .retro-banner #spells #spell-invest:not([hidden]) { order:3; flex:none !important; margin:calc(4 * var(--p)) calc(10 * var(--p)) calc(8 * var(--p)) !important; padding:0 !important; border:0 !important; display:flex !important; flex-direction:row-reverse; justify-content:space-between; align-items:center; }
+.retro-view .retro-banner #spells #spell-invest > div { margin:0 !important; }
+.retro-view .retro-banner #spells #spell-invest > div + div { width:calc(200 * var(--p)) !important; border-radius:calc(11 * var(--p)) !important; background:#514a3c !important; }
+
+::view-transition-old(root),::view-transition-new(root) { animation-duration:.28s !important; }
+
+.retro-view .retro-banner #hud-secondary { display:none !important; }
+.retro-view .retro-banner.retro-panel #chat { visibility:hidden !important; }
+.retro-view .retro-banner.retro-panel #game-hud {
+  background:
+    linear-gradient(#fff,#fff) calc(415 * var(--u)) 0 / calc(327 * var(--u)) calc(40 * var(--u)) no-repeat,
+    linear-gradient(#8c8368,#8c8368) 0 calc(6 * var(--u)) / calc(415 * var(--u)) calc(10 * var(--u)) no-repeat,
+    linear-gradient(#fff,#fff) 0 0 / calc(415 * var(--u)) calc(6 * var(--u)) no-repeat,#d5cfaa !important;
+}
+.retro-view .retro-banner.retro-panel #hud-info { height:100% !important; width:calc(200 * var(--u)) !important; pointer-events:auto; }
+.retro-view .retro-banner.retro-panel #game-hud:not([data-fighting]) #hud-info > #hud-map { display:block !important; position:absolute !important; left:0 !important; top:calc(16 * var(--u)) !important; width:calc(200 * var(--u)) !important; height:calc(108 * var(--u)) !important; min-height:0 !important; border-radius:0 !important; outline:0 !important; filter:none !important; }
+.retro-view .retro-banner.retro-panel #hud-info > .minimap-home:not([hidden]) { display:grid !important; position:absolute !important; left:calc(3 * var(--u)); bottom:calc(3 * var(--u)); margin:0 !important; box-shadow:none !important; }
+.retro-view .retro-banner.retro-panel #hud-info > #fighter-effects:not([data-away]) { display:block !important; position:absolute !important; inset:calc(16 * var(--u)) 0 0 0 !important; overflow:auto !important; background:#c9bf9d !important; }
+.retro-view .retro-banner.retro-panel #hud-info > #summon-count:not(:empty) { display:block !important; position:absolute !important; right:0; top:calc(16 * var(--u)); }
+.retro-view .retro-banner.retro-panel #hud-secondary {
+  --slot:calc(24 * var(--u)) !important; display:block !important; position:absolute !important; left:calc(210 * var(--u)) !important; top:calc(19 * var(--u)) !important; width:auto !important; height:auto !important; margin:0 !important; padding:0 !important; background:none !important;
+}
+.retro-view .retro-banner.retro-panel #hud-secondary > div { padding:0 !important; border:0 !important; background:none !important; box-shadow:none !important; gap:calc(2 * var(--u)) !important; }
+.retro-view .retro-banner :is(#spell-bar,#action-items-slots) > button:is(:nth-of-type(9n+8),:nth-of-type(9n+9)) { display:none !important; }
+.retro-view .retro-banner.retro-panel :is(#spell-bar,#action-items-slots) > button:is(:nth-of-type(9n+8),:nth-of-type(9n+9)) {
+  display:grid !important; position:absolute !important; width:calc(24 * var(--u)) !important; height:calc(24 * var(--u)) !important; left:calc((210 + 4 * 26 - 518) * var(--u)) !important; top:calc((19 - 54.3) * var(--u)) !important;
+}
+.retro-view .retro-banner.retro-panel :is(#spell-bar,#action-items-slots) > button:nth-of-type(9) { top:calc((19 + 26 - 54.3) * var(--u)) !important; }
+.retro-view .retro-banner.retro-panel :is(#spell-bar,#action-items-slots) > button:nth-of-type(17) { top:calc((19 + 52 - 54.3) * var(--u)) !important; }
+.retro-view .retro-banner.retro-panel :is(#spell-bar,#action-items-slots) > button:nth-of-type(18) { top:calc((19 + 78 - 54.3) * var(--u)) !important; }
+
+}

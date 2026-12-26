@@ -11,7 +11,7 @@
 #crafters-book button:focus-visible {outline:.15em solid #fff;outline-offset:-.1em;box-shadow:0 0 0 .1em #2b2620}
 #crafters-book ul {list-style:none;margin:0;padding:0}
 #crafters-book img {display:block;object-fit:contain;pointer-events:none}
-.crafters-stage {position:absolute;inset:0;translate:var(--shift,0) 0}
+.crafters-stage {position:absolute;inset:0;translate:var(--shift,0) var(--lift,0)}
 .crafters-stage>* {position:absolute}
 :is(.crafters-list,.crafters-card>div)>header {position:relative;display:flex;align-items:center;justify-content:space-between;height:2.2em;background:var(--brown);color:#fff;font-weight:700}
 :is(.crafters-list,.crafters-card>div)>header>span {font-size:1.1em}
@@ -139,8 +139,7 @@
 @media (prefers-reduced-motion:no-preference) {
   :is(.crafters-list,.crafters-tab,.crafters-card) {animation:trade-pop .14s ease-out}
   #crafters-book:not([open]) {
-    opacity:0;transition:all 0s .1s allow-discrete,opacity .07s ease-in .03s,pointer-events 0s;
-    & .crafters-stage>* {animation:none;scale:.965;transition:scale .1s ease-in}
+    animation:trade-fade .14s ease-in both;transition:all 0s .14s allow-discrete,pointer-events 0s;
   }
 }
 #crafters-book:not([open]),#crafters-book:not([open]) * {pointer-events:none!important}

@@ -5,7 +5,7 @@
 #item-recipes:focus {outline:none}
 #item-recipes::backdrop {background:transparent}
 #item-recipes [hidden] {display:none!important}
-.recipes-panel {position:absolute;left:calc(20.3em + var(--shift,0px));top:3.6em;box-sizing:border-box;width:33.6em;height:37em;border:.3em solid #fff;border-radius:1.3em;background:var(--sand)}
+.recipes-panel {position:absolute;left:calc(20.3em + var(--shift,0px));top:calc(3.6em + var(--lift,0px));box-sizing:border-box;width:33.6em;height:37em;border:.3em solid #fff;border-radius:1.3em;background:var(--sand)}
 .recipes-panel>header {flex:none;position:relative;box-sizing:border-box;display:flex;align-items:center;height:2.2em;padding:.2em 2em 0 .4em;border-radius:1em 1em 0 0;background:var(--brown);color:#fff}
 .recipes-panel>header b {font-size:1.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #item-recipes header button {position:absolute;right:.5em;top:.6em;width:1.2em;height:1.2em;background:url('/converted/hud/window-close.png') center/100% 100% no-repeat}
@@ -73,8 +73,7 @@ dialog :is(#item-menu,.forge-actions) button:is(:hover,:focus-visible) {outline:
 @media (prefers-reduced-motion:no-preference) {
   .recipes-panel {animation:trade-pop .14s ease-out}
   #item-recipes:not([open]) {
-    opacity:0;transition:all 0s .1s allow-discrete,opacity .07s ease-in .03s,pointer-events 0s;
-    & .recipes-panel {animation:none;scale:.965;transition:scale .1s ease-in}
+    animation:trade-fade .14s ease-in both;transition:all 0s .14s allow-discrete,pointer-events 0s;
   }
 }
 #item-recipes:not([open]),#item-recipes:not([open]) * {pointer-events:none!important}

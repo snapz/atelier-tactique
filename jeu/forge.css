@@ -15,7 +15,7 @@
 :is(#forge-dialog,#workshop-dialog) .forge-stage ul {list-style:none;margin:0;padding:0}
 :is(#forge-dialog,#workshop-dialog) .forge-stage img {display:block;object-fit:contain;pointer-events:none}
 :root:has(:is(#forge-dialog,#workshop-dialog,#crafters-book)[open]) :is(dialog[open]:not(#forge-dialog,#workshop-dialog,#crafters-book),#duel-menu,#action-bar:has(#spells>dialog[open])) {z-index:41}
-.forge-stage {position:absolute;inset:0;translate:var(--shift,0) 0}
+.forge-stage {position:absolute;inset:0;translate:var(--shift,0) var(--lift,0)}
 .forge-stage>* {position:absolute}
 .forge-panel {box-sizing:border-box;border:.3em solid #fff;border-radius:1.3em;background:var(--sand);overflow:hidden}
 .forge-panel>header {
@@ -321,8 +321,7 @@ body[data-world="3"][data-hide-item-marks] #bank-dialog .bank-grid [data-favorit
 @media (prefers-reduced-motion:no-preference) {
   .forge-stage>:is(.forge-panel:not(.forge-card),.forge-skill,.forge-work,.forge-lock,.forge-result,.forge-arrow) {animation:trade-pop .14s ease-out}
   :is(#forge-dialog,#workshop-dialog):not([open]) {
-    opacity:0;transition:all 0s .1s allow-discrete,opacity .07s ease-in .03s,pointer-events 0s;
-    & .forge-stage>* {animation:none;scale:.965;transition:scale .1s ease-in}
+    animation:trade-fade .14s ease-in both;transition:all 0s .14s allow-discrete,pointer-events 0s;
   }
 }
 :is(#forge-dialog,#workshop-dialog):not([open]),:is(#forge-dialog,#workshop-dialog):not([open]) * {pointer-events:none!important}

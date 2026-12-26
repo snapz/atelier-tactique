@@ -9,8 +9,7 @@
   @media (prefers-reduced-motion:no-preference) {
     & > .tcg-stage {animation:trade-pop .14s ease-out}
     &:not([open]) {
-      opacity:0;transition:all 0s .1s allow-discrete,opacity .07s ease-in .03s,pointer-events 0s;
-      & > .tcg-stage {animation:none;scale:.965;transition:scale .1s ease-in}
+      animation:trade-fade .14s ease-in both;transition:all 0s .14s allow-discrete,pointer-events 0s;
     }
   }
   &:not([open]),&:not([open]) * {pointer-events:none!important}

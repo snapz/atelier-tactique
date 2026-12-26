@@ -294,11 +294,10 @@
 body:has(#fight-results[open]) .quest-advance {display:none;}
 @media (prefers-reduced-motion:no-preference) {
   .quest-advance {animation:trade-pop .14s ease-out;}
-  .quest-advance.leaving {animation:quest-out .14s ease-in both;}
+  .quest-advance.leaving {animation:trade-fade .14s ease-in both;}
   .quest-advance strong {animation:quest-count .28s ease-out;}
   .quest-advance>div>i {animation:quest-gain .45s ease-out;}
 }
-@keyframes quest-out {30% {opacity:1;scale:1.005;} to {opacity:0;scale:.965;}}
 @keyframes quest-count {40% {scale:1.28;}}
 @keyframes quest-gain {from {scale:0 1;}}
 #quest-scroll {

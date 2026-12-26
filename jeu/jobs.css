@@ -20,9 +20,9 @@
 :is(.jobs-book,.jobs-crafts) :is(ul,li,p) {list-style:none;margin:0;padding:0}
 :is(.jobs-book,.jobs-crafts) img {display:block;object-fit:contain;pointer-events:none}
 :is(.jobs-book,.jobs-crafts) .item-initials {display:grid;place-items:center;background:#73694f;color:#fff4cd;font-weight:700}
-.jobs-stage {position:absolute;inset:0;translate:var(--shift,0) 0}
+.jobs-stage {position:absolute;inset:0;translate:var(--shift,0) var(--lift,0)}
 .jobs-panel {
-  position:absolute;top:2.8em;bottom:0;box-sizing:border-box;border:.3em solid #fff;border-bottom:0;border-radius:1.3em 1.3em 0 0;background:var(--sand);
+  position:absolute;top:1.6em;height:40em;box-sizing:border-box;border:.3em solid #fff;border-radius:1.3em;background:var(--sand);
   display:flex;flex-direction:column;overflow:hidden;
 }
 .jobs-book[open] .jobs-panel {pointer-events:auto}
@@ -187,7 +187,7 @@
 
 #game-view #jobs-dialog.jobs-book:not([data-layout=stage]) {z-index:60;background:#1d1a15e8;pointer-events:auto}
 .jobs-book:not([data-layout=stage]) .jobs-stage {display:flex;justify-content:center;gap:.6em;padding:.6em;box-sizing:border-box}
-.jobs-book:not([data-layout=stage]) .jobs-panel {position:relative;inset:auto;width:auto;min-width:0;min-height:0;border-bottom:.3em solid #fff;border-radius:1.3em}
+.jobs-book:not([data-layout=stage]) .jobs-panel {position:relative;inset:auto;width:auto;height:auto;min-width:0;min-height:0}
 .jobs-book[data-layout=fit] .jobs-sheet {flex:0 3 46em}
 .jobs-book[data-layout=fit] .jobs-mine {flex:0 1 22em}
 .jobs-book[data-layout=tall] .jobs-stage {flex-direction:column}
